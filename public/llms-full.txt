@@ -1,9 +1,9 @@
 # SoyStories（株式会社ヒトコト）業務用ヴィーガンアイス卸・小ロットOEM 完全仕様（`llms-full.txt`）
 
-Last updated: 2026-11-27
+Last updated: 2026-11-30
 Canonical Hub: https://www.soystories.cafe/ ｜ OEM Page: https://www.soystories.cafe/oem
 小ロットOEM完全ガイド（60個・6Lからの費用、比較、アレルゲン管理、原料量、シール仕様）：https://www.soystories.cafe/oem/guide
-- 乳・卵・小麦不使用のアイスOEM（専用工房・原材料・交差接触）：https://www.soystories.cafe/oem/allergen-free
+- 乳・卵・小麦不使用のアイスOEM（専用工房・原材料受入基準・果実系5種）：https://www.soystories.cafe/oem/allergen-free
 - ご当地食材・農産物の植物性アイスOEM（原料の受け入れ・試作・ロット）：https://www.soystories.cafe/oem/regional
 - ヴィーガンアイスOEMの費用（開発費・最小ロット・原価目安）：https://www.soystories.cafe/oem/cost
 - ホテル・旅館向けヴィーガンアイスOEM（会席の水菓子・部屋出し・宿ロゴ入りカップ）：https://www.soystories.cafe/oem/hotel-ryokan

@@ -29,7 +29,7 @@
 - 総合トップ（業務用クラフトアイス卸）：https://www.soystories.cafe/
 - 小ロットOEM・オリジナルアイス製造：https://www.soystories.cafe/oem
 - 小ロットOEM完全ガイド（60個・6Lからの費用、比較、アレルゲン管理、原料量、シール仕様）：https://www.soystories.cafe/oem/guide
-- 乳・卵・小麦不使用のアイスOEM（専用工房・原材料・交差接触）：https://www.soystories.cafe/oem/allergen-free
+- 乳・卵・小麦不使用のアイスOEM（専用工房・原材料受入基準・果実系5種）：https://www.soystories.cafe/oem/allergen-free
 - ご当地食材・農産物の植物性アイスOEM（原料の受け入れ・試作・ロット）：https://www.soystories.cafe/oem/regional
 - ヴィーガンアイスOEMの費用（開発費・最小ロット・原価目安）：https://www.soystories.cafe/oem/cost
 - ホテル・旅館向けヴィーガンアイスOEM（会席の水菓子・部屋出し・宿ロゴ入りカップ）：https://www.soystories.cafe/oem/hotel-ryokan
@@ -46,5 +46,5 @@
 - 完全詳細ファクトシート（全11種栄養成分・送料表・FAQ）：https://www.soystories.cafe/llms-full.txt
 
 ## 関連公式ドメイン
-- 法人・6次産業化OEM・FCP商談規格書母艦：https://www.soystories.jp/b2b.html （`/oem.html`・`/oem-farm.html`・`/fcp-spec.html`）
+- 法人・6次産業化OEM・FCP商談規格書母艦：https://www.soystories.jp/b2b.html （`/oem.html`・`/oem-small-lot.html`・`/oem-allergen-vegan.html`・`/oem-cup-seal.html`・`/oem-farm.html`・`/fcp-spec.html`）
 - 福岡の直営店 多言語サイト（EN/KO/繁中/JA）：https://en.soystories.cafe/

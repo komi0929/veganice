@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Footer from "../../components/Footer";
 import StructuredData from "../../components/StructuredData";
@@ -8,10 +9,10 @@ import { PRICING_CONSTANTS } from "../data/oemSpecs";
 
 const site = "https://www.soystories.cafe";
 const canonical = site + "/oem/guide";
-const updated = "2026-11-27";
+const updated = "2026-11-30";
 const title = "ヴィーガン・植物性アイス小ロットOEM完全ガイド（60個〜の費用・比較・アレルゲン管理）";
 const description =
-  "ヴィーガンアイス・グルテンフリージェラートの小ロットOEMを全国へ。乳・卵・小麦を持ち込まない福岡市の専用工房で1味60個（100ml）または6Lから製造。定番卸とOEMの料金、原料の必要量、カップシールの寸法、納期をSoyStoriesが解説します。";
+  "福岡のヴィーガン＆GFスイーツ専門店SoyStories（Google★4.7・HappyCow★5.0）が、乳・卵・小麦を持ち込まない専用工房で1味60個（100ml）または6Lから製造。料金比較、必要原料量、φ72mmカップシール寸法、納期を簡潔にまとめました。";
 const image = site + "/images/gelato_circle_lineup.jpg";
 
 export const metadata: Metadata = {
@@ -46,27 +47,27 @@ const faq = [
   {
     question: "お店のロゴ入りアイスにはいくらかかりますか？",
     answer:
-      "OEM①は開発費0円で、天面の丸シールをご支給いただく場合、100mlカップは1個税別286円です。最小60個の商品代は税別17,160円で、送料は別途かかります。",
+      "OEM①は開発費0円で、天面の丸シールをご支給いただく場合、100mlカップは1個税別286円（税込目安309円）です。最小60個の商品代は税別17,160円（税込18,540円）で、100サイズ冷凍便送料は別途かかります。",
   },
   {
     question: "オリジナルの味を開発する場合、試作費はいくらですか？",
     answer:
-      "OEM②は初期試作開発費が税別30,000円です。試作ごとに原材料費税別1,500円、梱包資材費税別200円、60サイズの冷凍便送料がかかります。初回は配合の異なる2案を各3カップお届けします。",
+      "OEM②は初期試作開発費が税別30,000円です。試作ごとに原材料費税別1,500円、梱包資材費税別200円、60サイズの冷凍便送料がかかります。初回は配合の異なる2案を各3カップお届けし、2回戦目まで追加開発費は0円です。",
   },
   {
     question: "乳・卵・小麦不使用のアイスやグルテンフリージェラートを製造委託できますか？",
     answer:
-      "はい。SoyStoriesは乳・卵・小麦を持ち込まない福岡市の専用工房で製造します。工房に持ち込む特定原材料等は、アーモンドやくるみなどのナッツ類のみです。ナッツ使用商品には「ナッツ使用」と明記します。",
+      "はい。SoyStoriesは卵・乳・小麦を持ち込まない福岡市の専用工房で製造します。特定原材料等のうち工房に持ち込みがあるのはナッツ類のみで、ナッツ使用商品には「ナッツ使用」と明記します。",
   },
   {
     question: "自社の果実や茶葉を使う場合、どのくらい原料が必要ですか？",
     answer:
-      "1味あたり、初回試作1.5Lでは果実ピューレ・果汁が約400〜800g、茶葉粉末が約40〜90gです。量産60個（約6L）では果実ピューレ・果汁が約1.8〜3.2kg、茶葉粉末が約180〜360gです。素材と加工ラインに卵・乳・小麦を含まないことを、受け入れ前に原材料規格書等で確認します。",
+      "1味あたり、初回試作1.5Lでは果実ピューレ・果汁が約400〜800g（茶葉粉末は約40〜90g）、量産60個（約6L）では果実ピューレ・果汁が約1.8〜3.2kg（茶葉粉末は約180〜360g）が目安です。素材と加工ラインに卵・乳・小麦を含まないことを事前に原材料規格書等で確認します。",
   },
   {
     question: "カップの丸シールと食品表示は誰が用意しますか？",
     answer:
-      "天面の正円φ72mm丸シールはお客様にご支給いただきます。塗り足しは直径78mm、文字とロゴの安全圏はφ66mmです。側面の法定一括表示ラベルはSoyStoriesが作成して貼付します。",
+      "天面の正円φ72mm丸シール（塗り足し直径78mm・安全圏φ66mm）はお客様にご支給いただきます。側面の法定一括表示ラベルはSoyStoriesが作成しカップ側面に貼付します。",
   },
   {
     question: "全国に配送できますか？初回納品まで何日かかりますか？",
@@ -76,7 +77,7 @@ const faq = [
   {
     question: "試作開発費と量産代金はいつ支払いますか？",
     answer:
-      "試作開発費・量産代金ともに、納品月の月末締め・翌月末払いです。請求書に基づき銀行振込でお支払いいただきます。",
+      "試作開発費・量産代金ともに、納品月の月末締め・翌月末払い（請求書払い・銀行振込）です。",
   },
 ];
 
@@ -115,16 +116,20 @@ const graph = [
 ];
 
 const comparison = [
-  ["最小ロット", "500〜3,000個程度から", "100mlカップ1味60個／2Lバルク1味6Lから"],
-  ["カップ資材", "特注カップ資材が必要な場合あり", "汎用100mlカップ＋天面正円φ72mm丸シール"],
+  ["最小ロット", "500〜3,000個程度から", "100mlカップ1味60個 ／ 2Lバルク1味6Lから"],
+  [
+    "カップ資材",
+    "特注印刷カップが必要な場合あり",
+    "汎用100mlホワイトカップ＋天面正円φ72mm丸シール",
+  ],
   [
     "アレルゲン管理",
     "乳・卵・小麦を扱う共用ラインの場合あり",
-    "乳・卵・小麦の持ち込みゼロ。特定原材料等の持ち込みはナッツ類のみ",
+    "卵・乳・小麦の持ち込みゼロ（持ち込み特定原材料等はナッツ類のみ）",
   ],
-  ["初回開発費", "仕様に応じて見積もり", "OEM① 0円／OEM② 税別30,000円＋試作実費"],
-  ["支払い", "委託先の取引条件を確認", "納品月末締め・翌月末請求書払い（銀行振込）"],
-  ["初回納期", "試作・資材手配を含めて確認", "ご相談から初回量産品のお届けまで最短約1か月"],
+  ["初回開発費", "5万〜20万円前後＋版代", "OEM① 0円 ／ OEM② 税別30,000円＋試作実費"],
+  ["お支払い", "前払い等（委託先により異なる）", "納品月末締め・翌月末請求書払い（銀行振込）"],
+  ["初回納期", "2〜4か月前後", "ご相談から初回量産お届けまで最短約1か月"],
 ];
 
 const price = PRICING_CONSTANTS;
@@ -132,35 +137,35 @@ const yen = (amount: number) => `税別${amount.toLocaleString("ja-JP")}円`;
 const plans = [
   {
     name: "定番A｜業務用バルク",
-    lot: "4Lから（味の組み合わせ自由）",
-    terms: `1L ${yen(price.bulk1LPriceExTax)}／2L ${yen(price.bulk2LPriceExTax)}。初期費用0円。`,
-    use: "店内のデザートに定番フレーバーを使いたいとき。",
+    lot: "最小4L〜（味ミックス自由）",
+    terms: `1L ${yen(price.bulk1LPriceExTax)} ／ 2L ${yen(price.bulk2LPriceExTax)}（初期費0円）`,
+    use: "店内皿盛りデザートにすぐ導入したいとき。",
   },
   {
     name: "定番B｜100ml個食カップ",
-    lot: `${price.cupMinLot}個から`,
-    terms: `1個 ${yen(price.cupBasePriceExTax)}。初期費用0円。`,
-    use: "SoyStoriesのラベル付きカップを仕入れたいとき。",
+    lot: `最小${price.cupMinLot}個〜`,
+    terms: `1個 ${yen(price.cupBasePriceExTax)}（税込324円・初期費0円）`,
+    use: "SoyStoriesラベルのまま物販・客室常備したいとき。",
   },
   {
     name: "OEM①｜フタだけお店ロゴ",
-    lot: `1味${price.cupMinLot}個から`,
-    terms: `100mlカップ1個 ${yen(price.cupOemPriceExTax)}。開発費0円。`,
-    use: "定番の味を選び、支給した丸シールで自店ブランドの商品を作りたいとき。",
+    lot: `1味${price.cupMinLot}個単位`,
+    terms: `1個 ${yen(price.cupOemPriceExTax)}（税込目安309円・開発費0円）`,
+    use: "定番11種に自店ロゴ丸シールを貼ってPB販売したいとき。",
   },
   {
     name: "OEM②｜お店の素材でオリジナル開発",
-    lot: `1味${price.cupMinLot}個または6Lから`,
-    terms: `100mlカップ1個 ${yen(price.cupOemPriceExTax)}／2Lバルク1本 ${yen(price.bulk2LPriceExTax)}。初期試作開発費は税別30,000円＋試作実費。`,
-    use: "自社の果実や茶葉など、主役素材を支給して専用レシピを作りたいとき。",
+    lot: `1味${price.cupMinLot}個 または 6L単位`,
+    terms: `初期開発費 税別30,000円＋試作実費 ／ 量産カップ${yen(price.cupOemPriceExTax)}・2L ${yen(price.bulk2LPriceExTax)}`,
+    use: "自店の果実・茶葉・珈琲を支給して専用レシピを作りたいとき。",
   },
 ];
 
 const sections = [
-  ["comparison", "製造委託先の比較"],
+  ["comparison", "他社OEMとの比較"],
   ["plans", "4プランと費用"],
   ["ingredients", "果実・茶葉の原料量"],
-  ["labels", "カップシールと表示"],
+  ["labels", "φ72mm丸シールと表示"],
   ["faq", "よくある質問"],
 ];
 
@@ -173,8 +178,8 @@ export default function OemGuidePage() {
       <StructuredData graph={graph} />
       <OemHeader isGuidePage />
       <main className="lp-friendly text-ink flex-1 bg-[#f7f3ec] pt-16">
-        <article className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-          <nav aria-label="パンくずリスト" className="text-sm">
+        <article className="mx-auto max-w-5xl space-y-7 px-4 py-7 sm:px-6 sm:py-10">
+          <nav aria-label="パンくずリスト" className="text-xs sm:text-sm">
             <ol className="flex flex-wrap gap-2">
               {trail.slice(0, -1).map(({ name, path }) => (
                 <li key={path} className="flex items-center gap-2">
@@ -184,31 +189,80 @@ export default function OemGuidePage() {
                   <span aria-hidden="true">›</span>
                 </li>
               ))}
-              <li aria-current="page">{trail[2].name}</li>
+              <li aria-current="page" className="text-gray-600">
+                {trail[2].name}
+              </li>
             </ol>
           </nav>
 
+          {/* ファーストビュー（実写＋専門店実績＋即アクション） */}
           <header className={card}>
-            <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-4xl">{title}</h1>
-            <p className="text-brand mt-4 text-sm font-bold">
-              SoyStories（株式会社ヒトコト） · <time dateTime={updated}>2026年11月27日更新</time>
-            </p>
-            <p className="mt-5 leading-relaxed">
-              SoyStoriesは、乳・卵・小麦不使用のヴィーガンアイスを
-              <strong>1味60個（100mlカップ）または2Lバルク×3本（6L）</strong>
-              から製造し、福岡市の専用工房から全国へクール冷凍便でお届けします。
-            </p>
-            <p className="mt-3 leading-relaxed">
-              カップは汎用の100ml容器にお客様の丸シールを貼るため、特注容器を手配せずに自店ブランドで販売できます。
-              店内提供向けのオリジナル開発は、2L容器3本から発注できます。小ロットで販売を始めたいカフェや、地元の果実・茶葉を使った商品を作りたい事業者に向けた製造サービスです。
-            </p>
-            <nav aria-label="ガイドの目次" className="mt-6">
-              <ul className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
+              <div className="md:col-span-7">
+                <p className="text-brand inline-block rounded-full bg-[#f4f7f1] px-3 py-1 text-xs font-bold">
+                  福岡のヴィーガン＆GFスイーツ専門店「SoyStories」専用工房製
+                </p>
+                <h1 className="mt-3 text-xl leading-snug font-bold tracking-tight sm:text-3xl">
+                  {title}
+                </h1>
+                <p className="mt-3 text-sm leading-relaxed text-gray-700 sm:text-[15px]">
+                  国内外のお客様から高く評価される国産米粉・発酵素材のクラフトアイスを、
+                  <strong>1味60個（100mlカップ）または2Lバルク×3本（6L）</strong>
+                  の小ロットからOEM製造し、全国へクール冷凍便でお届けします。
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+                  <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">
+                    福岡の直営店 Google ★4.7（270件以上）
+                  </span>
+                  <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">
+                    HappyCow ★5.0
+                  </span>
+                  <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">
+                    乳・卵・小麦・白砂糖不使用
+                  </span>
+                </div>
+                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                  <Link
+                    href="/oem#contact-form"
+                    className="bg-cta hover:bg-cta-hover rounded-full px-5 py-2.5 text-center text-sm font-bold text-white transition-colors"
+                  >
+                    OEM無料相談・6個サンプル申込 →
+                  </Link>
+                  <Link
+                    href="/oem#simulator"
+                    className="text-brand border-brand rounded-full border px-5 py-2.5 text-center text-sm font-bold hover:bg-[#f7f3ec]"
+                  >
+                    初期費用・粗利を試算する
+                  </Link>
+                </div>
+              </div>
+              <div className="md:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src="/images/gelato_circle_lineup.jpg"
+                      alt="SoyStories 専用工房で製造する植物性クラフトアイス一覧"
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="border-t border-gray-100 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-gray-600">
+                    乳脂肪ゼロのすっきり軽い後味と、国産米粉の独自製法による氷結晶感のない滑らかな口どけ。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <nav aria-label="ガイドの目次" className="mt-5 border-t border-gray-100 pt-4">
+              <ul className="flex flex-wrap items-center gap-2">
+                <li className="text-xs font-bold text-gray-500">目次：</li>
                 {sections.map(([id, label]) => (
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      className="text-brand block rounded-full bg-[#f7f3ec] px-4 py-2 text-sm font-bold hover:underline"
+                      className="text-brand block rounded-full bg-[#f7f3ec] px-3.5 py-1.5 text-xs font-bold hover:underline"
                     >
                       {label}
                     </a>
@@ -218,17 +272,11 @@ export default function OemGuidePage() {
             </nav>
           </header>
 
-          <OemDetailLinks />
+          <OemDetailLinks currentPath="/oem/guide" />
 
           <section id="comparison" className={card}>
-            <h2 className={heading}>アイスOEM工場の比較とアレルゲン管理</h2>
-            <p className="mt-3 text-sm leading-relaxed">
-              最小ロットに加え、資材の手配、製造ラインで扱う原材料、初回にかかる費用を見積もり時に確認しましょう。
-            </p>
+            <h2 className={heading}>一般的なアイスOEM工場とSoyStories専用工房の比較</h2>
             <table className="mt-4 w-full table-fixed text-left text-xs leading-relaxed sm:text-sm">
-              <caption className="pb-3 text-left">
-                一般的なアイスOEM工場は比較用の一例です。条件は委託先や仕様によって異なります。
-              </caption>
               <thead className="bg-[#f7f3ec]">
                 <tr>
                   <th scope="col" className="w-[23%] p-2 sm:p-3">
@@ -254,35 +302,25 @@ export default function OemGuidePage() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 leading-relaxed">
-              グルテンフリーのジェラートを製造委託する際は、配合と工房の原料管理を確認してください。
-              SoyStoriesの植物性クラフトアイスは国産米粉を使った独自製法で、滑らかな口当たりに仕上げています。ナッツ使用商品には「ナッツ使用」と明記します。
-            </p>
           </section>
 
           <section id="plans" className={card}>
-            <h2 className={heading}>定番卸・小ロットOEMの4プランと費用</h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            <h2 className={heading}>定番卸・小ロットOEMの4プラン一覧</h2>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
               {plans.map(({ name, lot, terms, use }) => (
                 <li key={name} className="rounded-2xl bg-[#f7f3ec] p-5">
                   <h3 className="font-bold">{name}</h3>
-                  <p className="text-brand mt-2 font-bold">{lot}</p>
-                  <p className="mt-2 text-sm leading-relaxed">{terms}</p>
-                  <p className="mt-2 text-sm leading-relaxed">{use}</p>
+                  <p className="text-brand mt-1.5 text-sm font-bold">{lot}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed">{terms}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{use}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm leading-relaxed">
-              OEM①で100mlカップ60個を発注した場合、商品代は税別17,160円です。OEM②で初回に2Lバルク3本を発注する場合、初期試作開発費と商品代の合計は税別42,000円です。いずれも送料は別途で、OEM②には試作実費もかかります。
-            </p>
           </section>
 
           <section id="ingredients" className={card}>
-            <h2 className={heading}>農産物・茶葉OEMに必要な原料量</h2>
+            <h2 className={heading}>農産物・茶葉OEMに必要な原料量目安（1味あたり）</h2>
             <table className="mt-4 w-full table-fixed text-left text-sm leading-relaxed">
-              <caption className="pb-3 text-left">
-                1味あたりの目安。果実の糖度・水分量などに応じて調整します。
-              </caption>
               <thead className="bg-[#f7f3ec]">
                 <tr>
                   <th scope="col" className="p-2 sm:p-3">
@@ -299,7 +337,7 @@ export default function OemGuidePage() {
               <tbody className="divide-y divide-gray-200">
                 <tr>
                   <th scope="row" className="p-2 sm:p-3">
-                    初回試作（1.5L）
+                    初回試作（1.5L＝6個）
                   </th>
                   <td className="p-2 sm:p-3">約400〜800g</td>
                   <td className="p-2 sm:p-3">約40〜90g</td>
@@ -313,76 +351,92 @@ export default function OemGuidePage() {
                 </tr>
               </tbody>
             </table>
-            <p className="mt-4 leading-relaxed">
-              素材そのものと加工ラインに卵・乳・小麦を含まないことを、原材料規格書等で事前に確認できる素材のみお預かりします。主役素材は原則としてお客様から無償でご支給いただきます。
+            <p className="mt-3 text-sm leading-relaxed text-gray-700">
+              素材そのものと加工ラインに卵・乳・小麦を含まないことを、原材料規格書等で事前確認できる素材のみお預かりします（主役素材は原則無償ご支給）。
             </p>
           </section>
 
           <section id="labels" className={card}>
-            <h2 className={heading}>100mlカップの天面丸シールと側面表示</h2>
-            <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[
-                ["仕上がり", "正円φ72mm"],
-                ["塗り足し", "直径78mm（周囲3mm）"],
-                ["文字・ロゴの安全圏", "φ66mm以内"],
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl bg-[#f7f3ec] p-4">
-                  <dt className="text-sm">{label}</dt>
-                  <dd className="text-brand mt-1 font-bold">{value}</dd>
+            <h2 className={heading}>100mlカップ天面丸シール（φ72mm）と側面一括表示</h2>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src="/images/cup_seal_choco_real.jpg"
+                    alt="天面にφ72mm丸シールを貼付した100mlオリジナルカップ実物"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 420px"
+                    className="object-cover"
+                  />
                 </div>
-              ))}
-            </dl>
-            <p className="mt-4 leading-relaxed">
-              天面シールは耐水フィルム系素材、ラミネート加工、冷凍用強粘着を推奨します。発注数に予備5〜10％（最低10枚）を加えてご支給ください。
-            </p>
-            <p className="mt-3 leading-relaxed">
-              原材料名・内容量・アレルゲン・栄養成分などを記載した法定一括表示は、SoyStoriesが作成しカップ側面に貼付します。天面シールはロゴや商品名などのデザインに使えます。
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-              <li>
-                <a
-                  href="/downloads/soystories-oem-lid-sticker-72mm.ai"
-                  download
-                  className="text-brand font-bold underline underline-offset-4"
-                >
-                  丸シール入稿用テンプレート（AI）
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/downloads/soystories-oem-lid-sticker-guide-72mm.pdf"
-                  download
-                  className="text-brand font-bold underline underline-offset-4"
-                >
-                  丸シール寸法ガイド（PDF）
-                </a>
-              </li>
-            </ul>
+                <p className="p-3.5 text-xs leading-relaxed text-gray-700">
+                  <strong>天面（お客様ご支給）</strong>
+                  ：正円φ72mm（塗り足し78mm・文字安全圏φ66mm）。耐水フィルム＋ラミネート＋冷食糊推奨、予備5〜10%（最低＋10枚）ご支給。
+                </p>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src="/images/hero_white_cups_real.jpg"
+                    alt="側面に法定一括表示ラベルを貼付する100mlホワイトカップ実物"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 420px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="p-3.5 text-xs leading-relaxed text-gray-700">
+                  <strong>側面（当社作成・貼付）</strong>
+                  ：名称（氷菓）・原材料名・内容量・保存方法・製造所・アレルゲン・栄養成分を当社で作成し側面に貼付します。
+                </p>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm">
+              <a
+                href="/downloads/soystories-oem-lid-sticker-72mm.ai"
+                download
+                className="text-brand font-bold underline underline-offset-4"
+              >
+                ↓ 丸シール入稿用テンプレート（.ai）をダウンロード
+              </a>
+              <a
+                href="/downloads/soystories-oem-lid-sticker-guide-72mm.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand font-bold underline underline-offset-4"
+              >
+                ↗ 丸シール寸法ガイド（PDF）を開く
+              </a>
+            </div>
           </section>
 
           <section id="faq" className={card}>
-            <h2 className={heading}>ヴィーガンアイスOEMのよくある質問</h2>
-            <dl className="mt-4 divide-y divide-gray-200">
+            <h2 className={heading}>よくある質問（タップで開閉）</h2>
+            <div className="mt-4 divide-y divide-gray-200">
               {faq.map(({ question, answer }) => (
-                <div key={question} className="py-4">
-                  <dt className="text-brand font-bold">{question}</dt>
-                  <dd className="mt-2 leading-relaxed">{answer}</dd>
-                </div>
+                <details key={question} className="group py-3.5">
+                  <summary className="text-brand flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold sm:text-base">
+                    <span>{question}</span>
+                    <span className="shrink-0 text-xs text-gray-400 transition-transform group-open:rotate-180">
+                      ▼
+                    </span>
+                  </summary>
+                  <p className="mt-2.5 text-sm leading-relaxed text-gray-700">{answer}</p>
+                </details>
               ))}
-            </dl>
+            </div>
           </section>
 
           <section className={card}>
-            <h2 className={heading}>小ロットOEMのご相談・定番卸のご案内</h2>
-            <p className="mt-3 leading-relaxed">
-              OEMのご相談では、ご希望の味・原料、カップまたはバルクの数量、希望納期をお知らせください。
+            <h2 className={heading}>小ロットOEMのご相談・6個無料サンプル</h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-gray-700">
+              ご希望のプラン・素材・予定数量をお知らせください。通常2〜3営業日以内に概算お見積りをご返信します。
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/oem#contact-form"
-                className="bg-brand hover:bg-brand-dark rounded-full px-6 py-3 text-center text-sm font-bold text-white transition-colors"
+                className="bg-cta hover:bg-cta-hover rounded-full px-6 py-3 text-center text-sm font-bold text-white transition-colors"
               >
-                小ロットOEMを相談する
+                小ロットOEMを無料相談する →
               </Link>
               <Link
                 href="/wholesale"
