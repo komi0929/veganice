@@ -1,4 +1,4 @@
-import type { OemCourseId, OemFormatId } from "../data/oemSpecs";
+import type { OemCourseId, OemFormatId, ShippingRegionKey } from "../data/oemSpecs";
 
 export type OemSelectableCourse = OemCourseId | "undecided";
 export type OemSelectableFormat = OemFormatId | "both" | "undecided";
@@ -8,6 +8,7 @@ export interface OemIntentDetail {
   tab?: "oem" | "sample";
   courseId?: OemSelectableCourse;
   formatId?: OemSelectableFormat;
+  regionKey?: ShippingRegionKey;
 }
 
 const EVENT_NAME = "oem:intent";

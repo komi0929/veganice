@@ -143,13 +143,13 @@ export default function OemFullPage() {
       <OemHeader isPlanPage={false} />
       <main className="lp-friendly flex-1 pt-14 sm:pt-16">
         <OemHeroSection />
-        <OemCoursesSection />
-        <OemFlavorsCatalogSection />
-        <OemSimulatorSection />
-        <OemTimelineSection />
-        <OemFAQSection />
         <OemPremiseSection />
+        <OemCoursesSection />
+        <OemSimulatorSection />
+        <OemFlavorsCatalogSection />
+        <OemTimelineSection />
         <OemYakuinProofSection />
+        <OemFAQSection />
         <Suspense
           fallback={<div className="py-16 text-center text-sm text-gray-500">読み込み中...</div>}
         >

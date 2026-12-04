@@ -11,9 +11,9 @@ import OemFAQSection from "../components/OemFAQSection";
 import OemContactSection from "../components/OemContactSection";
 import OemFloatingCTA from "../components/OemFloatingCTA";
 
-const PLAN_TITLE = "OEM・ロゴ入りカップ製造プランのご案内";
+const PLAN_TITLE = "業務用2Lバルク・個食カップ対応｜クラフトアイスOEMのご案内";
 const PLAN_DESC =
-  "飲食店・カフェ・菓子店・生産者様向け。開発費0円のフタ丸シール変更プラン（60個〜）と、お店の素材で作るオリジナル開発プラン（6L/60個〜・翌月末請求書払い）のご案内。";
+  "飲食店・カフェ・ホテル・菓子店・生産者様向け。お店の食材で作るオリジナル開発プラン（2Lバルク6L〜／カップ60個〜）と、開発費0円のフタ丸シール変更プラン（カップ60個〜）のご案内。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -103,13 +103,16 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
               </p>
             )}
             <h1 className="text-ink text-2xl leading-snug font-bold sm:text-3xl">
-              お店仕様のカップ製造・オリジナル味開発（OEM）のご案内
+              業務用2Lバルク＆個食カップ対応｜クラフトアイスOEMのご案内
             </h1>
             <p className="text-ink-light mt-2.5 text-sm leading-relaxed sm:text-[15px]">
               乳・卵・小麦・白砂糖不使用、国産米粉の独自製法で仕上げた植物性クラフトアイスです。
-              <strong>①「フタだけお店ロゴ（開発費¥0・1味60個〜）」</strong>と
-              <strong>②「お店の素材でオリジナル開発（税別¥30,000＋実費・60個／6L〜）」</strong>
-              の2プランをご用意しています。定期縛りなし、お支払いは
+              <strong>
+                ②「お店の素材でオリジナル開発（2Lバルク6L〜／100mlカップ60個〜・試作費
+                税別¥30,000）」
+              </strong>
+              と<strong>①「フタだけお店ロゴ（100mlカップ60個〜・開発費¥0）」</strong>
+              の2プランをご用意しています。定期縛りなし、
               <strong>納品月末締め・翌月末請求書払い</strong>です。
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">

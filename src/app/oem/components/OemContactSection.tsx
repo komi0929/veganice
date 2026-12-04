@@ -21,7 +21,7 @@ import {
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "@/app/components/SampleFlavorPicker";
 import DeliveryPreferencePicker from "@/app/components/DeliveryPreferencePicker";
-import { LID_STICKER_SPEC } from "../data/oemSpecs";
+import { LID_STICKER_SPEC, SHIPPING_REGIONS, type ShippingRegionKey } from "../data/oemSpecs";
 import {
   subscribeOemIntent,
   type OemSelectableCourse,
@@ -43,8 +43,8 @@ const COURSE_CHOICES: {
   title: string;
   badge: string;
 }[] = [
-  { id: "seal_only", title: "① フタだけお店ロゴ", badge: "開発費 ¥0・60個〜" },
-  { id: "custom_recipe", title: "② オリジナル味開発", badge: "試作費 税別¥3万" },
+  { id: "custom_recipe", title: "② オリジナル味開発", badge: "2Lバルク・カップ両対応" },
+  { id: "seal_only", title: "① フタだけお店ロゴ", badge: "開発費 ¥0・カップ60個〜" },
   { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
 ];
 
@@ -52,9 +52,9 @@ const FORMAT_CHOICES: {
   id: OemSelectableFormat;
   label: string;
 }[] = [
-  { id: "cup", label: "100ml個食カップ" },
-  { id: "bulk", label: "2L業務用バルク" },
-  { id: "both", label: "未定・両方検討" },
+  { id: "bulk", label: "2L業務用バルク（6L〜）" },
+  { id: "cup", label: "100ml個食カップ（60個〜）" },
+  { id: "both", label: "両方検討・未定" },
 ];
 
 const QUICK_MEMO_CHIPS = [
@@ -161,6 +161,8 @@ export default function OemContactSection() {
   const [ingredientName, setIngredientName] = useState<string>("");
   const [ingredientState, setIngredientState] = useState<string>("");
   const [desiredTiming, setDesiredTiming] = useState<string>("");
+  const [oemRegionLabel, setOemRegionLabel] = useState<string>("");
+  const [expectedLotMemo, setExpectedLotMemo] = useState<string>("");
   const [allergenStatus, setAllergenStatus] = useState<AllergenStatus>(
     initCourse === "seal_only" ? "none_seal_only" : "checking"
   );
@@ -244,6 +246,16 @@ export default function OemContactSection() {
     if (!fd.get("requestId")) {
       fd.set("requestId", activeRequestId || createRequestId());
     }
+    if (activeTab === "oem") {
+      const extraParts: string[] = [];
+      if (oemRegionLabel) extraParts.push(`【お届け先エリア】${oemRegionLabel}`);
+      if (expectedLotMemo.trim()) extraParts.push(`【想定数量・希望味】${expectedLotMemo.trim()}`);
+      if (extraParts.length > 0) {
+        const cur = String(fd.get("tasteImage") ?? "").trim();
+        const prefix = extraParts.join(" ／ ");
+        fd.set("tasteImage", cur ? `${prefix}\n${cur}`.slice(0, 1000) : prefix.slice(0, 1000));
+      }
+    }
     formAction(fd);
   };
 
@@ -273,6 +285,12 @@ export default function OemContactSection() {
         applyCourseSelection(detail.courseId, detail.formatId);
       } else if (detail.formatId) {
         setSelectedFormat(detail.formatId);
+      }
+      if (detail.regionKey) {
+        const found = SHIPPING_REGIONS.find(
+          (r: { key: ShippingRegionKey }) => r.key === detail.regionKey
+        );
+        if (found) setOemRegionLabel(found.label);
       }
       setSyncedNotice(true);
       const timer = window.setTimeout(() => setSyncedNotice(false), 3500);
@@ -649,13 +667,50 @@ export default function OemContactSection() {
                             <option value="contains_or_unknown">
                               卵・乳・小麦を含む可能性がある／不明（要相談）
                             </option>
-                            <option value="none_seal_only">
-                              素材の持ち込みなし（シール変更のみ）
-                            </option>
+                            {selectedCourse !== "custom_recipe" && (
+                              <option value="none_seal_only">
+                                素材の持ち込みなし（シール変更のみ）
+                              </option>
+                            )}
                           </select>
                         </Field>
                       </div>
                     )}
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <Field id="oemRegion" label="お届け先エリア（送料お見積り用）">
+                        <select
+                          id="oemRegion"
+                          value={oemRegionLabel}
+                          onChange={(e) => setOemRegionLabel(e.target.value)}
+                          disabled={isPending}
+                          className={inputClasses}
+                        >
+                          <option value="">エリアを選択（任意）</option>
+                          {SHIPPING_REGIONS.map((r) => (
+                            <option key={r.key} value={r.label}>
+                              {r.label}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+
+                      <Field id="expectedLotMemo" label="想定ロット・気になる味">
+                        <input
+                          type="text"
+                          id="expectedLotMemo"
+                          value={expectedLotMemo}
+                          onChange={(e) => setExpectedLotMemo(e.target.value)}
+                          disabled={isPending}
+                          placeholder={
+                            selectedFormat === "bulk"
+                              ? "例：2Lバルク 6L〜12Lほど"
+                              : "例：カップ120個（抹茶・バニラ各60個）"
+                          }
+                          className={inputClasses}
+                        />
+                      </Field>
+                    </div>
 
                     <Field
                       id="tasteImage"
