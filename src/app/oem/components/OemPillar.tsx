@@ -332,7 +332,7 @@ export default function OemPillar({
                 <div className="p-3.5">
                   <h3 className="text-sm font-bold">100mlカップ60個〜開発費0円</h3>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                    天面はお店のロゴ丸シール（φ72mm）、側面の法定一括表示ラベルは当社が作成・貼付。
+                    天面はオリジナルロゴの丸シール（φ72mm）、側面の法定一括表示ラベルは当社が作成・貼付。
                   </p>
                 </div>
               </div>

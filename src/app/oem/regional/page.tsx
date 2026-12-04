@@ -3,10 +3,9 @@ import OemPillar, { pillarCard, pillarHeading, pillarMetadata } from "../compone
 const info = {
   path: "/oem/regional",
   label: "ご当地食材・農産物のアイスOEM",
-  title:
-    "ご当地食材・農産物の植物性アイスOEM（小ロット60個〜）｜道の駅・ホテル・自治体向け | SoyStories",
+  title: "ご当地食材・農産物の植物性アイスOEM（6L・60個〜）｜農園・道の駅・ホテル向け | SoyStories",
   description:
-    "地域の果実や茶葉、規格外の農産物を使い、100％植物性のクラフトジェラートを企画・製造します。乳・卵・小麦不使用で、100mlカップは1味60個から。福岡市の専用工房から全国へ冷凍配送します。",
+    "農園の果実や茶葉、規格外の農産物を使い、100％植物性のクラフトアイスを企画・製造します（直売所がない生産者様もOK）。乳・卵・小麦不使用で2Lバルクは6L〜、100mlカップは60個から。福岡の専用工房から全国へ冷凍配送します。",
 };
 
 export const metadata = pillarMetadata(info);

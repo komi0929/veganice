@@ -340,7 +340,7 @@ export default function OemContactSection() {
     activeTab === "sample"
       ? "商品代無料（クール便送料のみ着払い）・原則翌日に冷凍便で発送します。"
       : selectedCourse === "seal_only"
-        ? "通常2〜3営業日以内に、貴店専用の概算お見積り・条件確認ページをメールでお送りします。"
+        ? "通常2〜3営業日以内に、お客様専用の概算お見積り・条件確認ページをメールでお送りします。"
         : "通常2〜3営業日以内に、3つの味の方向性案と概算お見積りページをメールでお送りします。";
 
   return (
@@ -354,7 +354,7 @@ export default function OemContactSection() {
             OEM無料相談・6個試食サンプルお申し込み
           </h2>
           <p className="text-ink-light mt-2 text-sm leading-relaxed sm:text-[15px]">
-            数量や素材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、貴店専用のご提案・お見積りページをご案内いたします。
+            数量や素材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、お客様専用のご提案・お見積りページをご案内いたします。
           </p>
         </div>
 
@@ -382,7 +382,7 @@ export default function OemContactSection() {
                   <p className="text-ink font-bold">今後の流れ（3ステップ）</p>
                   <ol className="text-ink-light mt-2 list-decimal space-y-1 pl-4">
                     <li>
-                      通常2〜3営業日以内に、<strong>貴店専用のご提案・お見積り確認ページ</strong>
+                      通常2〜3営業日以内に、<strong>お客様専用のご提案・お見積り確認ページ</strong>
                       をメールでご案内します。
                     </li>
                     <li>
@@ -737,7 +737,7 @@ export default function OemContactSection() {
                         value={tasteMemo}
                         onChange={(e) => setTasteMemo(e.target.value)}
                         disabled={isPending}
-                        placeholder="例：まずは抹茶・バニラココナッツ各60個で店名ロゴカップの見積もりを知りたいです。"
+                        placeholder="例：まずは抹茶・バニラココナッツ各60個でオリジナルロゴカップの見積もりを知りたいです。"
                         className={inputClasses}
                       />
                     </Field>

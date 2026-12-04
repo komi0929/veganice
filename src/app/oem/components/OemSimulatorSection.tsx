@@ -137,7 +137,7 @@ export default function OemSimulatorSection() {
                   <p className="mt-0.5 text-xs">
                     {courseId === "seal_only"
                       ? "※既存味のバルクは定番卸(4L〜)で対応"
-                      : "店内皿盛りに（2L 税別¥4,000・約24皿分）"}
+                      : "夕食・皿盛り提供に（2L 税別¥4,000・約24皿分）"}
                   </p>
                 </button>
 
@@ -152,7 +152,7 @@ export default function OemSimulatorSection() {
                 >
                   <p className="text-sm font-bold">100ml 個食カップ（60個〜）</p>
                   <p className="text-ink-muted mt-0.5 text-xs">
-                    店頭販売・ギフトに（税別¥{PRICING_CONSTANTS.cupOemPriceExTax}／個）
+                    客室・売店・物販・ECに（税別¥{PRICING_CONSTANTS.cupOemPriceExTax}／個）
                   </p>
                 </button>
               </div>

@@ -1,11 +1,12 @@
+import Link from "next/link";
 import OemPillar, { pillarCard, pillarHeading, pillarMetadata } from "../components/OemPillar";
 
 const info = {
   path: "/oem/hotel-ryokan",
   label: "ホテル・旅館向けアイスOEM",
-  title: "ホテル・旅館向けヴィーガンアイスOEM・部屋出しカップ製造（60個〜） | SoyStories",
+  title: "ホテル・旅館向けヴィーガンアイスOEM（2Lバルク6L〜・客室カップ60個〜） | SoyStories",
   description:
-    "ホテル・旅館の会席料理には業務用2Lバルク、部屋出しや売店には100mlのヴィーガンアイス。宿のロゴ入りカップを初期開発費0円、1味60個から製造し、全国に冷凍便でお届けします。",
+    "海外宿泊ゲスト（ヴィーガン・GF）やアレルギー対応でも一般客と同じ満足度で出せる植物性クラフトアイス。会席・ラウンジ用の2Lバルク（定番4L〜／OEM 6L〜）と、客室・売店用の宿ロゴ100mlカップ（開発費0円・60個〜）を全国へ冷凍配送します。",
 };
 
 export const metadata = pillarMetadata(info);
@@ -34,7 +35,7 @@ const faq = [
   {
     question: "海外からのお客様に原材料を案内できますか？",
     answer:
-      "味ごとに原材料をご確認いただけます。アルコール由来の原材料については個別確認に対応します。豆乳・ナッツを原材料に使わない果実系は5種（マンゴー・ミックスベリー・りんご・もも・ドラゴンフルーツ）です。",
+      "味ごとに原材料をご確認いただけ、客室やフロントでそのままご案内いただける英語フレーバー解説ページ（soystories.cafe/flavors）もご用意しています。アルコール由来の原材料については個別確認に対応し、豆乳・ナッツ不使用の果実系も5種ございます。",
   },
   {
     question: "料理との相性を確認するため試食できますか？",
@@ -76,7 +77,16 @@ export default function HotelRyokanOemPage() {
       <section id="inbound" className={pillarCard}>
         <h2 className={pillarHeading}>インバウンド対応に使える原材料情報</h2>
         <p className="mt-3 leading-relaxed">
-          乳・卵・小麦を持ち込まない専用工房で製造しています。豆乳・ナッツを原材料に使わない果実系が5種あり、アルコール由来の原材料もご希望の味ごとに個別確認に対応します。予約時に伺った食事条件と、提供する味の原材料を照合できます。
+          乳・卵・小麦を持ち込まない専用工房で製造しています（直営店はHappyCow ★5.0・Google
+          ★4.7）。豆乳・ナッツを原材料に使わない果実系が5種あり、アルコール由来の原材料もご希望の味ごとに個別確認に対応します。さらに海外ゲスト向けに全11種の原材料・アレルゲンを英語でまとめた{" "}
+          <Link
+            href="/flavors"
+            target="_blank"
+            className="text-brand font-bold underline underline-offset-4"
+          >
+            英語フレーバー案内ページ（/flavors）
+          </Link>{" "}
+          もそのまま客室・ダイニングでご活用いただけます。
         </p>
       </section>
     </OemPillar>

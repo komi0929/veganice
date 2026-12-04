@@ -11,9 +11,9 @@ const site = "https://www.soystories.cafe";
 const canonical = site + "/oem/guide";
 const updated = "2026-12-01";
 const title =
-  "ヴィーガン・プラントベースアイス小ロットOEM完全ガイド（60個〜の費用・比較・アレルゲン管理）";
+  "ヴィーガン・プラントベースアイス小ロットOEM完全ガイド（6L・60個〜の費用・比較・アレルゲン管理）";
 const description =
-  "福岡のヴィーガン＆GFスイーツ専門店SoyStories（Google★4.7・HappyCow★5.0）が、乳・卵・小麦を持ち込まない専用工房でプラントベース（植物性）クラフトアイスを1味60個（100ml）または6LからOEM受託製造。料金比較、必要原料量、φ72mmカップシール寸法、納期をまとめました。";
+  "宿泊施設・飲食店・農園・ブランド企画（実店舗なしもOK）に対応。乳・卵・小麦を持ち込まない専用工房でプラントベース（植物性）クラフトアイスを2L業務用バルク6L〜・100mlカップ60個〜の小ロットでOEM受託製造。料金比較、必要原料量、φ72mm丸シール寸法、納期をまとめました。";
 const image = site + "/images/gelato_circle_lineup.jpg";
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ const faq = [
       "100mlカップは1味60個からです。オリジナル開発の業務用バルクは1味6L（2L×3本）から製造します。",
   },
   {
-    question: "お店のロゴ入りアイスにはいくらかかりますか？",
+    question: "オリジナルロゴ入りアイスにはいくらかかりますか？",
     answer:
       "OEM①は開発費0円で、天面の丸シールをご支給いただく場合、100mlカップは1個税別286円（税込目安309円）です。最小60個の商品代は税別17,160円（税込18,540円）で、100サイズ冷凍便送料は別途かかります。",
   },
@@ -149,16 +149,16 @@ const plans = [
     use: "SoyStoriesラベルのまま物販・客室常備したいとき。",
   },
   {
-    name: "OEM①｜フタだけお店ロゴ",
+    name: "OEM①｜フタだけオリジナルロゴ",
     lot: `1味${price.cupMinLot}個単位`,
     terms: `1個 ${yen(price.cupOemPriceExTax)}（税込目安309円・開発費0円）`,
-    use: "定番11種に自店ロゴ丸シールを貼ってPB販売したいとき。",
+    use: "定番11種にオリジナルロゴ丸シールを貼って客室・売店・物販に出したいとき。",
   },
   {
-    name: "OEM②｜お店の素材でオリジナル開発",
-    lot: `1味${price.cupMinLot}個 または 6L単位`,
-    terms: `初期開発費 税別30,000円＋試作実費 ／ 量産カップ${yen(price.cupOemPriceExTax)}・2L ${yen(price.bulk2LPriceExTax)}`,
-    use: "自店の果実・茶葉・珈琲を支給して専用レシピを作りたいとき。",
+    name: "OEM②｜こだわりの素材でオリジナル開発",
+    lot: `1味6L（2L×3本） または ${price.cupMinLot}個単位`,
+    terms: `初期開発費 税別30,000円＋試作実費 ／ 量産2L ${yen(price.bulk2LPriceExTax)}・カップ${yen(price.cupOemPriceExTax)}`,
+    use: "こだわりの果実・茶葉・珈琲を支給して専用レシピ（バルク／カップ）を作りたいとき。",
   },
 ];
 
@@ -208,8 +208,8 @@ export default function OemGuidePage() {
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-gray-700 sm:text-[15px]">
                   国内外のお客様から高く評価される国産米粉・発酵素材のクラフトアイスを、
-                  <strong>1味60個（100mlカップ）または2Lバルク×3本（6L）</strong>
-                  の小ロットからOEM製造し、全国へクール冷凍便でお届けします。
+                  <strong>2L業務用バルク6L（3本）または100mlカップ60個</strong>
+                  の小ロットからOEM製造し、全国へクール冷凍便でお届けします（宿泊施設・飲食店・農園・実店舗がないブランド企画まで対応）。
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
                   <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">

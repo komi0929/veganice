@@ -59,7 +59,7 @@ const offerCatalog = {
       name: course.title,
       description: isLabelOnly
         ? `お客様がフタの丸シールを支給する場合、100mlカップは1個税別${PRICING_CONSTANTS.cupOemPriceExTax}円。1フレーバー${minCups}個から。`
-        : `お店の素材で専用レシピを開発。試作開発費に加えて試作実費がかかります。100mlカップ${minCups}個またはバルク${minBulkLiters}Lから。`,
+        : `こだわりの素材で専用レシピを開発。試作開発費に加えて試作実費がかかります。100mlカップ${minCups}個または業務用バルク${minBulkLiters}Lから。`,
       priceSpecification: {
         "@type": "CompoundPriceSpecification",
         priceComponent: [
@@ -98,7 +98,7 @@ const oemJsonLd = [
     ...service(
       "/oem",
       "ヴィーガン・植物性クラフトアイス小ロットOEM受託製造",
-      "お店のロゴ入りカップや、お店の素材を使ったオリジナルの植物性クラフトアイスを小ロットで製造します。"
+      "オリジナルロゴ入りカップや、こだわりの素材を使った植物性クラフトアイスを2L業務用バルク（6L〜）・100ml個食カップ（60個〜）の小ロットで受託製造します。"
     ),
     hasOfferCatalog: { "@id": offerCatalog["@id"] },
   },

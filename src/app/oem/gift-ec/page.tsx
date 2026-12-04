@@ -3,9 +3,9 @@ import OemPillar, { pillarCard, pillarHeading, pillarMetadata } from "../compone
 const info = {
   path: "/oem/gift-ec",
   label: "EC・ギフト・ウェディング向けアイスOEM",
-  title: "EC・ギフト・ウェディング向け植物性アイスOEM（60個から製造委託） | SoyStories",
+  title: "EC・ギフト・オリジナルブランド向け植物性アイスOEM（60個・6L〜製造委託） | SoyStories",
   description:
-    "ヴィーガンアイスのEC販売、冷凍ギフト、結婚式のデザート向けに、植物性の100mlカップを1味60個から全国向けに製造します。ブランドの天面シールをご支給いただき、側面の食品表示はSoyStoriesが作成・貼付します。",
+    "実店舗を持たないオリジナルブランド企画やEC販売、冷凍ギフト、結婚式のデザート向けに、植物性の100mlカップ（1味60個〜・開発費0円〜）や会場皿盛り用の2L業務用バルク（6L〜）を全国向けに製造します。天面丸シールをご支給いただき、側面法定表示はSoyStoriesが作成・貼付します。",
 };
 
 export const metadata = pillarMetadata(info);
@@ -56,15 +56,19 @@ export default function GiftEcOemPage() {
       <section id="plans" className={pillarCard}>
         <h2 className={pillarHeading}>EC・ギフト・結婚式の小ロット製造</h2>
         <div className="mt-5">
-          <h3 className="text-brand font-bold">ECのテスト販売や季節限定ギフト</h3>
+          <h3 className="text-brand font-bold">
+            EC・オリジナルブランドのテスト販売や季節限定ギフト（実店舗なしもOK）
+          </h3>
           <p className="mt-2 leading-relaxed">
-            定番11種から選ぶロゴ入り100mlカップは、初期開発費0円、税別286円（税込目安309円）で1味60個から（120個推奨）。複数の味を詰め合わせる場合も、味ごとに必要な数量を見積もれます。
+            実店舗を持たないD2Cブランドやクリエイター企画でも小ロットから製造委託いただけます。定番11種から選ぶロゴ入り100mlカップは、初期開発費0円、税別286円（税込目安309円）で1味60個から（120個推奨）。海外のお客様やアレルギー配慮の贈答用としても選ばれています。
           </p>
         </div>
         <div className="mt-5">
-          <h3 className="text-brand font-bold">ウェディングのデザートやブランド独自の味</h3>
+          <h3 className="text-brand font-bold">
+            ウェディング・イベントのデザートやブランド独自の味
+          </h3>
           <p className="mt-2 leading-relaxed">
-            結婚式の個食デザートには、式のデザインを使った天面シールでカップを用意できます。独自の味を製造委託する場合、初期試作開発費は税別30,000円＋試作実費。100mlカップは税別286円で1味60個からです。
+            結婚式の個食カップには式のデザインを使った天面シールで対応でき、披露宴の皿盛り用には2L業務用バルクも選べます。こだわりの素材から独自の味を開発する場合、初期試作開発費は税別30,000円＋試作実費（完成後は2Lバルク6L〜／100mlカップ60個〜両対応）です。
           </p>
         </div>
       </section>

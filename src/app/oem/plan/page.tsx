@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: "/images/gelato_circle_lineup.jpg",
         width: 1200,
         height: 630,
-        alt: "SoyStories お店ロゴ入りカップ・オリジナルクラフトアイスOEMのご案内",
+        alt: "SoyStories オリジナルロゴカップ・クラフトアイスOEMのご案内",
       },
     ],
   },

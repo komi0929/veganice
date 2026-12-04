@@ -19,7 +19,7 @@ const TIMELINE_STEPS = [
     icon: MessageSquareText,
     title: "無料相談・お見積りご提案",
     shortDesc:
-      "ご希望を伺い、お見積り・味の方向性案（プラン②は3案）を貴店専用の確認ページでご案内します。",
+      "ご希望を伺い、お見積り・味の方向性案（プラン②は3案）をお客様専用の確認ページでご案内します。",
   },
   {
     week: "STEP 2",
@@ -43,7 +43,7 @@ const TIMELINE_STEPS = [
     icon: Truck,
     title: "製造出荷・専用発注ページ開通",
     shortDesc:
-      "全国へ冷凍発送。2回目以降は貴店専用の発注ページからスマホ・PCでいつでも追加注文いただけます。",
+      "全国へ冷凍発送。2回目以降はお客様専用の発注ページからスマホ・PCでいつでも追加注文いただけます。",
   },
 ];
 
@@ -175,7 +175,7 @@ export default function OemTimelineSection() {
                   100ml個食カップをご希望の場合（※2Lバルクは不要）
                 </span>
                 <h3 className="text-ink text-base font-bold sm:text-lg">
-                  天面は「お店丸シール」、側面表示は「当社貼付」
+                  天面は「オリジナル丸シール」、側面表示は「当社貼付」
                 </h3>
               </div>
             </div>

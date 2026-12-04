@@ -50,7 +50,7 @@ export default function OemYakuinProofSection() {
               Google {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）
             </span>
             <span className="text-brand rounded-full border border-gray-200 bg-white px-3 py-1">
-              HappyCow {WHOLESALE_FACTS.happyCowRating}
+              HappyCow ★{WHOLESALE_FACTS.happyCowRating}
             </span>
             <span className="text-ink-light rounded-full border border-gray-200 bg-white px-3 py-1">
               福岡市公式ガイド掲載
@@ -97,7 +97,7 @@ export default function OemYakuinProofSection() {
 
           <div className="space-y-3 md:col-span-7">
             <p className="text-ink-light text-xs leading-relaxed sm:text-sm">
-              福岡の直営店で磨いた乳・卵・小麦・白砂糖不使用の製法を、全国のお店向けに専用工房から小ロットでお届けしています。ヴィーガンではないお客様からも「普通のアイスより好き」と支持され、「はじめて子どもにアイスを食べさせることができた」というお母さんの笑顔が原点です。
+              福岡の直営店で磨いた乳・卵・小麦・白砂糖不使用の製法を、全国の宿泊施設・飲食店・農園・ブランド企画の皆さまへ専用工房から小ロットでお届けしています。ヴィーガンではないお客様からも「普通のアイスより好き」と支持され、「はじめて子どもにアイスを食べさせることができた」というお母さんの笑顔が原点です。
             </p>
             <div className="flex items-center gap-3.5 rounded-xl bg-[#f7f3ec] p-3.5">
               <div className="ring-brand/20 relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2">

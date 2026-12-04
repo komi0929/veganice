@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { FLAVOR_SPECS } from "@/app/data/flavorSpecs";
 import { dispatchOemIntent } from "../lib/oemInteraction";
 
@@ -92,7 +93,7 @@ const OEM_FLAVOR_LIST: readonly OemFlavorItem[] = [
 
 const FILTER_TABS: { id: FlavorCategory; label: string }[] = [
   { id: "all", label: "すべて（11種）" },
-  { id: "top6", label: "飲食店人気 TOP6" },
+  { id: "top6", label: "人気フレーバー TOP6" },
   { id: "fruit_soy_free", label: "大豆・ナッツ不使用（果実5種）" },
   { id: "soy_base", label: "豆乳・発酵ベース（5種）" },
   { id: "nut_base", label: "アーモンドミルク（1種）" },
@@ -124,9 +125,20 @@ export default function OemFlavorsCatalogSection() {
               ベースフレーバー・原材料一覧
             </h2>
           </div>
-          <p className="text-ink-muted text-xs">
-            全品：乳・卵・小麦・白砂糖・乳化剤・安定剤・着色料 不使用
-          </p>
+          <div className="space-y-1 text-right">
+            <p className="text-ink-muted text-xs">
+              全品：乳・卵・小麦・白砂糖・乳化剤・安定剤・着色料 不使用
+            </p>
+            <p className="text-xs">
+              <Link
+                href="/flavors"
+                target="_blank"
+                className="text-brand font-bold underline underline-offset-4 hover:opacity-80"
+              >
+                海外ゲスト向けの英語フレーバー・原材料案内（/flavors）を見る ↗
+              </Link>
+            </p>
+          </div>
         </div>
 
         {/* 絞り込みチップ */}

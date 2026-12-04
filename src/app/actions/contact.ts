@@ -37,7 +37,7 @@ const sampleFlavorItemSchema = z.object({
 export type SampleFlavorItem = z.infer<typeof sampleFlavorItemSchema>;
 
 const baseSchema = z.object({
-  companyName: z.string().min(1, "お店・会社名は必須です"),
+  companyName: z.string().min(1, "会社名・施設名・屋号は必須です"),
   contactName: z.string().min(1, "ご担当者名は必須です"),
   email: z.string().email("有効なメールアドレスを入力してください"),
   source: z.string().max(100).optional(),
@@ -156,7 +156,7 @@ const oemSchema = baseSchema
         code: z.ZodIssueCode.custom,
         path: ["packageFormat"],
         message:
-          "プラン①（フタだけお店ロゴ）は100ml個食カップ専用プランです。2Lバルクをご希望の場合はプラン②または定番卸をお選びください",
+          "プラン①（フタだけオリジナルロゴ）は100ml個食カップ専用プランです。2Lバルクをご希望の場合はプラン②または定番卸をお選びください",
       });
     }
   });
@@ -191,14 +191,14 @@ function buildSampleSummary(
 }
 
 const COURSE_LABELS: Record<z.infer<typeof oemSchema>["oemCourse"], string> = {
-  seal_only: "プラン①：フタだけお店ロゴ（既存11種・開発費0円）",
-  custom_recipe: "プラン②：お店の素材でオリジナル開発（試作開発費 税別30,000円＋試作実費）",
+  seal_only: "プラン①：フタだけオリジナルロゴ（既存11種・開発費0円）",
+  custom_recipe: "プラン②：こだわりの素材でオリジナル開発（試作開発費 税別30,000円＋試作実費）",
   base_arrange: "プラン②（旧アレンジ枠）",
   undecided: "まだ迷っている・相談しながら決めたい",
 };
 
 const FORMAT_LABELS: Record<z.infer<typeof oemSchema>["packageFormat"], string> = {
-  cup: "100ml 個食カップ（お店シール）",
+  cup: "100ml 個食カップ（オリジナル丸シール）",
   bulk: "2L 業務用バルク",
   both: "カップと2Lバルクの両方検討",
   undecided: "未定・相談したい",
@@ -587,8 +587,8 @@ export async function submitContact(
       ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。送料は着払いとなります。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}`
       : data.formType === "oem"
         ? data.oemCourse === "seal_only"
-          ? `OEM（プラン①：フタだけお店ロゴ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、シール用 .aiテンプレートと概算お見積り・納期目安のご案内をお送りいたします。`
-          : `オリジナルアイス開発の事前ヒアリングを受け付けました${caseLabel}。いただいた内容をもとに、お店の素材に合わせた「3つの味の方向性・アレンジ案」と概算お見積りを整理して、通常2〜3営業日以内にご提案いたします。`
+          ? `OEM（プラン①：フタだけオリジナルロゴ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、丸シール用 .aiテンプレートと概算お見積り・納期目安のご案内をお送りいたします。`
+          : `オリジナルアイス開発の事前ヒアリングを受け付けました${caseLabel}。いただいた内容をもとに、ご希望の素材に合わせた「3つの味の方向性・アレンジ案」と概算お見積りを整理して、通常2〜3営業日以内にご提案いたします。`
         : `お問い合わせありがとうございます${caseLabel}。通常2〜3営業日以内に担当者よりご連絡いたします。`;
 
   return {
