@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ShieldCheck, ChevronDown } from "lucide-react";
+import { ShieldCheck, ChevronDown, Download } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/actions/contact";
 import {
   lookupAddressByZipDigits,
@@ -21,6 +21,7 @@ import {
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "@/app/components/SampleFlavorPicker";
 import DeliveryPreferencePicker from "@/app/components/DeliveryPreferencePicker";
+import { LID_STICKER_SPEC } from "../data/oemSpecs";
 import {
   subscribeOemIntent,
   type OemSelectableCourse,
@@ -44,34 +45,34 @@ const COURSE_CHOICES: {
 }[] = [
   { id: "seal_only", title: "① フタだけお店ロゴ", badge: "開発費 ¥0・60個〜" },
   { id: "custom_recipe", title: "② オリジナル味開発", badge: "試作費 税別¥3万" },
-  { id: "undecided", title: "まだ迷っている・相談したい", badge: "ご提案希望" },
+  { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
 ];
 
 const FORMAT_CHOICES: {
   id: OemSelectableFormat;
   label: string;
 }[] = [
-  { id: "both", label: "未定・両方検討" },
-  { id: "bulk", label: "2L業務用バルク" },
   { id: "cup", label: "100ml個食カップ" },
+  { id: "bulk", label: "2L業務用バルク" },
+  { id: "both", label: "未定・両方検討" },
 ];
 
 const QUICK_MEMO_CHIPS = [
   {
-    label: "＋ 地域の食材・果物で作りたい",
-    text: "お店で扱っている地域の食材・果物を使ったオリジナルアイスを検討しています。",
+    label: "＋ フタロゴ変更（¥0）の見積り希望",
+    text: "プラン①（フタだけお店ロゴ・開発費0円）でのお見積りと進め方を相談したいです。",
   },
   {
-    label: "＋ お茶・珈琲で作りたい",
+    label: "＋ 地域の果物・食材で作りたい",
+    text: "お店で扱っている地域の果物・食材を使ったオリジナルアイスを検討しています。",
+  },
+  {
+    label: "＋ お茶・焙煎珈琲で作りたい",
     text: "お店のお茶・焙煎珈琲を使ったオリジナルフレーバーを検討しています。",
   },
   {
-    label: "＋ 食後デザート用バルクを検討",
-    text: "店内の食後デザート・パフェ用の2L業務用バルクでの製造を相談したいです。",
-  },
-  {
-    label: "＋ フタ変更（¥0）を知りたい",
-    text: "まずは開発費0円のフタシール変更プランと、シール用.aiテンプレートについて知りたいです。",
+    label: "＋ 店内デザート用2Lバルクも検討",
+    text: "店内の食後デザート・パフェ用の業務用バルクとあわせて相談したいです。",
   },
 ];
 
@@ -88,6 +89,19 @@ function createRequestId(): string {
     return crypto.randomUUID();
   }
   return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function parseInitialCourse(raw: string | null): OemSelectableCourse {
+  if (raw === "seal_only" || raw === "custom_recipe" || raw === "undecided") {
+    return raw;
+  }
+  return "undecided";
+}
+
+function parseInitialFormat(raw: string | null, course: OemSelectableCourse): OemSelectableFormat {
+  if (course === "seal_only") return "cup";
+  if (raw === "cup" || raw === "bulk" || raw === "both") return raw;
+  return "both";
 }
 
 interface FieldProps {
@@ -117,10 +131,6 @@ function Field({ id, label, required = false, error, hint, children }: FieldProp
   );
 }
 
-/**
- * 最短60秒・視覚カード選択＋ワンタップ記入例チップつきの高反響OEM相談＆試食申込フォーム
- * React 19 useActionState 差し戻し・エラー時でも入力が一切消えない完全制御フォーム
- */
 export default function OemContactSection() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -131,12 +141,15 @@ export default function OemContactSection() {
   const customerToken = searchParams.get("c") ?? "";
   const rawSrcParam = (searchParams.get("src") || searchParams.get("s") || "").trim();
 
-  const [state, formAction, isPending] = useActionState(submitContact, initialState);
-  const [activeTab, setActiveTab] = useState<OemTab>("oem");
-  const [selectedCourse, setSelectedCourse] = useState<OemSelectableCourse>("undecided");
-  const [selectedFormat, setSelectedFormat] = useState<OemSelectableFormat>("both");
+  const initTab: OemTab = searchParams.get("tab") === "sample" ? "sample" : "oem";
+  const initCourse = parseInitialCourse(searchParams.get("course") || searchParams.get("plan"));
+  const initFormat = parseInitialFormat(searchParams.get("format"), initCourse);
 
-  // 全入力項目を制御 state で保持（差し戻し・通信エラー・タブ切替でも1文字も消えない）
+  const [state, formAction, isPending] = useActionState(submitContact, initialState);
+  const [activeTab, setActiveTab] = useState<OemTab>(initTab);
+  const [selectedCourse, setSelectedCourse] = useState<OemSelectableCourse>(initCourse);
+  const [selectedFormat, setSelectedFormat] = useState<OemSelectableFormat>(initFormat);
+
   const [companyName, setCompanyName] = useState<string>(prefillStore);
   const [contactName, setContactName] = useState<string>(prefillName);
   const [email, setEmail] = useState<string>(prefillEmail);
@@ -148,7 +161,9 @@ export default function OemContactSection() {
   const [ingredientName, setIngredientName] = useState<string>("");
   const [ingredientState, setIngredientState] = useState<string>("");
   const [desiredTiming, setDesiredTiming] = useState<string>("");
-  const [allergenStatus, setAllergenStatus] = useState<AllergenStatus>("checking");
+  const [allergenStatus, setAllergenStatus] = useState<AllergenStatus>(
+    initCourse === "seal_only" ? "none_seal_only" : "checking"
+  );
   const [tasteMemo, setTasteMemo] = useState<string>("");
 
   const isHydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
@@ -163,7 +178,6 @@ export default function OemContactSection() {
 
   const activeRequestId = useMemo(
     () => (isHydrated ? createRequestId() : ""),
-    // submissionEpoch は送信成功時のみインクリメントし、エラー差し戻し時は同一 requestId を維持する
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [isHydrated, submissionEpoch]
   );
@@ -178,7 +192,6 @@ export default function OemContactSection() {
     }
   }, [state]);
 
-  // 専用トークン（c=）経由で着地した際、URLクエリに個人情報（メール・電話）を載せなくても安全に初期値を補完する
   useEffect(() => {
     const tok = customerToken.trim();
     if (!tok || tok.length < 16 || tok.startsWith("lead:") || /^IG:|^SS-/i.test(tok)) return;
@@ -241,7 +254,7 @@ export default function OemContactSection() {
     setSelectedCourse(nextCourse);
     if (nextCourse === "seal_only") {
       setAllergenStatus("none_seal_only");
-      setSelectedFormat((prev) => explicitFormat ?? (prev === "bulk" ? "cup" : "cup"));
+      setSelectedFormat("cup");
     } else {
       setAllergenStatus((prev) => (prev === "none_seal_only" ? "checking" : prev));
       if (explicitFormat) {
@@ -307,40 +320,88 @@ export default function OemContactSection() {
 
   const summaryBanner =
     activeTab === "sample"
-      ? "商品代無料（送料のみ着払い）・原則翌日に冷凍便で発送します。"
+      ? "商品代無料（クール便送料のみ着払い）・原則翌日に冷凍便で発送します。"
       : selectedCourse === "seal_only"
-        ? "通常2〜3営業日以内に、概算お見積りとシール用.ai型紙をメールでお届けします。"
-        : "通常2〜3営業日以内に、3つの方向性案・概算お見積り・.ai型紙をメールでお届けします。";
+        ? "通常2〜3営業日以内に、貴店専用の概算お見積り・条件確認ページをメールでお送りします。"
+        : "通常2〜3営業日以内に、3つの味の方向性案と概算お見積りページをメールでお送りします。";
 
   return (
-    <section id="contact-form" className="bg-bg-white scroll-mt-16 py-16 sm:py-24">
+    <section id="contact-form" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
+          <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
+            お見積り・方向性提案・試食サンプル
+          </p>
           <h2 className="text-ink text-2xl font-bold sm:text-3xl">
-            無料事前相談・試食サンプルお申し込み
+            OEM無料相談・6個試食サンプルお申し込み
           </h2>
-          <p className="text-ink-light mt-2 text-[15px] leading-relaxed">
-            素材や数量が未定でもお気軽にご相談ください。
+          <p className="text-ink-light mt-2 text-sm leading-relaxed sm:text-[15px]">
+            数量や素材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、貴店専用のご提案・お見積りページをご案内いたします。
           </p>
         </div>
 
         <div className="mt-6 rounded-3xl border border-gray-200/80 bg-[#fafaf8] p-5 shadow-xs sm:p-9">
           {state.success ? (
-            <div className="rounded-2xl bg-white p-8 text-center sm:p-10">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-700">
-                ✓
+            <div className="rounded-2xl bg-white p-7 text-left sm:p-9">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xl font-bold text-emerald-700">
+                  ✓
+                </div>
+                <div>
+                  <h3 className="text-ink text-lg font-bold sm:text-xl">受け付けいたしました</h3>
+                  {state.caseNumber && (
+                    <p className="text-brand text-xs font-bold">受付番号：{state.caseNumber}</p>
+                  )}
+                </div>
               </div>
-              <h3 className="text-ink text-xl font-bold">受け付けいたしました</h3>
-              <p className="text-ink-light mt-3 text-[15px] leading-relaxed whitespace-pre-line">
+
+              <p className="text-ink-light mt-4 text-sm leading-relaxed whitespace-pre-line">
                 {state.message}
               </p>
+
+              {state.formType === "oem" && (
+                <div className="mt-5 rounded-2xl border border-gray-200 bg-[#faf8f4] p-4 text-xs leading-relaxed">
+                  <p className="text-ink font-bold">今後の流れ（3ステップ）</p>
+                  <ol className="text-ink-light mt-2 list-decimal space-y-1 pl-4">
+                    <li>
+                      通常2〜3営業日以内に、<strong>貴店専用のご提案・お見積り確認ページ</strong>
+                      をメールでご案内します。
+                    </li>
+                    <li>
+                      内容をご確認のうえ、専用ページ上で1タップ合意いただくと、丸シール手配（プラン①）または1.5L試作（プラン②）へ進みます。
+                    </li>
+                    <li>
+                      天面丸シールの入稿用テンプレートは下記からも今すぐダウンロードいただけます。
+                    </li>
+                  </ol>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href={LID_STICKER_SPEC.guidePdfHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand border-brand/30 inline-flex items-center gap-1 rounded-full border bg-white px-3 py-1.5 font-bold"
+                    >
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      {LID_STICKER_SPEC.guidePdfLabel}
+                    </a>
+                    <a
+                      href={LID_STICKER_SPEC.aiTemplateHref}
+                      download
+                      className="text-brand border-brand/30 inline-flex items-center gap-1 rounded-full border bg-white px-3 py-1.5 font-bold"
+                    >
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      {LID_STICKER_SPEC.aiTemplateLabel}
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <>
               <p className="text-brand mb-4 rounded-xl border border-[#3e6044]/15 bg-[#f7f3ec] px-4 py-2.5 text-center text-xs font-bold">
                 {summaryBanner}
               </p>
-              {/* モード切替タブ（OEM事前相談 ／ まずは既存味の試食サンプル） */}
+
               <div className="flex rounded-full bg-gray-200/70 p-1" role="tablist">
                 <button
                   type="button"
@@ -351,7 +412,7 @@ export default function OemContactSection() {
                     activeTab === "oem" ? "bg-white text-gray-900 shadow-xs" : "text-gray-600"
                   }`}
                 >
-                  OEM・オリジナル開発の無料相談
+                  OEM相談・お見積り依頼
                 </button>
                 <button
                   type="button"
@@ -380,7 +441,6 @@ export default function OemContactSection() {
                   <input type="hidden" name="customerToken" value={customerToken} />
                 )}
 
-                {/* スパムボット対策の不可視 Honeypot */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none fixed -top-[9999px] -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
@@ -407,7 +467,6 @@ export default function OemContactSection() {
 
                 {activeTab === "oem" && (
                   <>
-                    {/* タップで直感選択できるプランカード */}
                     <div>
                       <span className="text-ink mb-2 block text-sm font-bold">
                         気になるプラン（後から変更OK）
@@ -437,7 +496,6 @@ export default function OemContactSection() {
                       </div>
                     </div>
 
-                    {/* タップで選べる納品形態ピル */}
                     <div>
                       <span className="text-ink mb-2 block text-sm font-bold">
                         ご希望の納品形態
@@ -470,7 +528,6 @@ export default function OemContactSection() {
                   </>
                 )}
 
-                {/* 共通メイン項目：店名・担当者名 */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field
                     id="companyName"
@@ -511,7 +568,6 @@ export default function OemContactSection() {
                   </Field>
                 </div>
 
-                {/* 共通メイン項目：メールアドレス・お電話番号（1か所に統合、タブ切替でも保持） */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field id="email" label="メールアドレス" required error={state.errors?.email}>
                     <input
@@ -552,7 +608,6 @@ export default function OemContactSection() {
 
                 {activeTab === "oem" ? (
                   <>
-                    {/* オリジナル開発・未定時は「使いたい素材」と「卵・乳・小麦の混入有無」をメイン領域に常時表示 */}
                     {selectedCourse === "seal_only" ? (
                       <input type="hidden" name="allergenStatus" value="none_seal_only" />
                     ) : (
@@ -569,7 +624,7 @@ export default function OemContactSection() {
                             value={ingredientName}
                             onChange={(e) => setIngredientName(e.target.value)}
                             disabled={isPending}
-                            placeholder="例：ゆず果汁、焙煎ほうじ茶、いちご等"
+                            placeholder="例：当園のいちご、焙煎ほうじ茶、ゆず果汁等"
                             className={inputClasses}
                           />
                         </Field>
@@ -602,11 +657,10 @@ export default function OemContactSection() {
                       </div>
                     )}
 
-                    {/* ワンタップで下書きが入る相談メモ欄 */}
                     <Field
                       id="tasteImage"
-                      label="ご相談メモ・作りたいイメージ"
-                      hint="下のボタンをタップすると記入例が入ります。1行だけでも大丈夫です。"
+                      label="ご相談メモ・ご希望内容"
+                      hint="予定数量・希望フレーバー・お見積り希望など、1行だけでも大丈夫です。"
                       error={state.errors?.tasteImage}
                     >
                       <div className="mb-2.5 flex flex-wrap gap-1.5">
@@ -628,15 +682,14 @@ export default function OemContactSection() {
                         value={tasteMemo}
                         onChange={(e) => setTasteMemo(e.target.value)}
                         disabled={isPending}
-                        placeholder="例：店頭レジ横での販売（税込600円前後）に向けて、まずは方向性やスケジュールを相談したいです。"
+                        placeholder="例：まずは抹茶・バニラココナッツ各60個で店名ロゴカップの見積もりを知りたいです。"
                         className={inputClasses}
                       />
                     </Field>
 
-                    {/* 詳細項目（保管温度・ご希望時期）は任意アコーディオンに収納 */}
                     <details className="group rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5">
                       <summary className="text-ink-light flex cursor-pointer list-none items-center justify-between text-xs font-bold [&::-webkit-details-marker]:hidden">
-                        <span>＋ 素材の状態・希望時期を伝える（任意）</span>
+                        <span>＋ 素材の状態・販売希望時期も伝える（任意）</span>
                         <ChevronDown
                           className="text-brand h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
                           aria-hidden="true"
@@ -688,7 +741,7 @@ export default function OemContactSection() {
                   <>
                     <div className="rounded-2xl bg-white p-4 text-xs leading-relaxed text-gray-600">
                       まずは既存11種（6個・
-                      <strong>商品代無料／送料のみ着払い</strong>
+                      <strong>商品代無料／クール便送料のみ着払い</strong>
                       ）で米粉製法の口どけをお確かめいただけます。
                     </div>
 
@@ -750,8 +803,8 @@ export default function OemContactSection() {
                     ? "送信しています..."
                     : activeTab === "oem"
                       ? selectedCourse === "seal_only"
-                        ? "無料で事前相談・型紙を受け取る →"
-                        : "無料で事前相談・3案提案を受け取る →"
+                        ? "プラン①でお見積り・事前相談を申し込む →"
+                        : "無料で事前相談・ご提案を受け取る →"
                       : "無料サンプル（6個）を申し込む →"}
                 </button>
 
@@ -759,17 +812,16 @@ export default function OemContactSection() {
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="text-brand h-3.5 w-3.5" aria-hidden="true" />
                     {activeTab === "oem"
-                      ? "相談無料・営業電話なし"
-                      : "商品代無料（送料のみ着払い）・営業電話なし"}
+                      ? "相談・お見積り無料 ／ 営業電話なし"
+                      : "商品代無料（クール便送料のみ着払い） ／ 営業電話なし"}
                   </span>
                 </div>
               </form>
             </>
           )}
 
-          {/* LINEでの気軽な相談導線 */}
           <div className="mt-7 border-t border-gray-200 pt-6 text-center">
-            <p className="text-ink-muted text-xs">LINEでのご相談も可能です</p>
+            <p className="text-ink-muted text-xs">公式LINEからのご質問・規格書送付も可能です</p>
             <a
               href={LINE_URL}
               target="_blank"

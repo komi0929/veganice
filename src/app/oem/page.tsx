@@ -6,12 +6,13 @@ import Footer from "../components/Footer";
 import StructuredData, { breadcrumbs, service } from "../components/StructuredData";
 import OemHeader from "./components/OemHeader";
 import OemHeroSection from "./components/OemHeroSection";
-import OemPremiseSection from "./components/OemPremiseSection";
-import OemYakuinProofSection from "./components/OemYakuinProofSection";
 import OemCoursesSection from "./components/OemCoursesSection";
+import OemFlavorsCatalogSection from "./components/OemFlavorsCatalogSection";
 import OemSimulatorSection from "./components/OemSimulatorSection";
 import OemTimelineSection from "./components/OemTimelineSection";
 import OemFAQSection from "./components/OemFAQSection";
+import OemPremiseSection from "./components/OemPremiseSection";
+import OemYakuinProofSection from "./components/OemYakuinProofSection";
 import OemContactSection from "./components/OemContactSection";
 import OemFloatingCTA from "./components/OemFloatingCTA";
 import { OEM_COURSES, PRICING_CONSTANTS } from "./data/oemSpecs";
@@ -109,14 +110,14 @@ const oemJsonLd = [
       {
         "@type": "HowToStep",
         position: 1,
-        name: "無料相談",
-        text: "ご希望の素材や用途を伺い、味の方向性をご提案します。",
+        name: "無料相談・専用ご提案ページ確認",
+        text: "ご希望の素材や用途を伺い、お見積りと味の方向性をご提案します。",
       },
       {
         "@type": "HowToStep",
         position: 2,
-        name: "試作2案×各3個",
-        text: "配合の異なる2案を各3個、計6個お届けします。",
+        name: "試作2案×各3個（オリジナル開発時）",
+        text: "配合の異なる2案を各3個、計6個お届けします（プラン①は試作不要）。",
       },
       {
         "@type": "HowToStep",
@@ -130,9 +131,10 @@ const oemJsonLd = [
 ];
 
 /**
- * 完全版 OEM LP（シンプル2プラン・一気通貫構成）
- * 1. FV → 2. アイスの特徴 → 3. 福岡直営店の実績と原点 → 4. 選べる2プラン（¥0 vs 税別¥30,000）
- * → 5. 利益シミュレーター → 6. 1か月工程 → 7. 無料相談・試食申込フォーム → 8. 折りたたみFAQ＋定番卸案内
+ * 決定版 OEM LP（1本送れば全体像＋疑問検索＋相談申込が一発で完結する構成）
+ * 1. FV＋クイック移動バー → 2. 30秒全体比較表＆2プラン → 3. 定番11種・原材料・アレルゲン早見
+ * → 4. 初期総額・利益試算＋地域別送料表＆冷凍庫サイズ → 5. 丸シール＆持込素材ルール＋納品4ステップ
+ * → 6. キーワード検索＆カテゴリ別Q&A（実質問15問） → 7. 3つの特徴＆福岡直営店実績 → 8. 相談・サンプル申込フォーム
  */
 export default function OemFullPage() {
   return (
@@ -141,19 +143,19 @@ export default function OemFullPage() {
       <OemHeader isPlanPage={false} />
       <main className="lp-friendly flex-1 pt-14 sm:pt-16">
         <OemHeroSection />
-        <OemPremiseSection />
-        <OemYakuinProofSection />
         <OemCoursesSection />
+        <OemFlavorsCatalogSection />
         <OemSimulatorSection />
         <OemTimelineSection />
+        <OemFAQSection />
+        <OemPremiseSection />
+        <OemYakuinProofSection />
         <Suspense
           fallback={<div className="py-16 text-center text-sm text-gray-500">読み込み中...</div>}
         >
           <OemContactSection />
         </Suspense>
-        <OemFAQSection />
 
-        {/* 定番フレーバー通常卸へのご案内 */}
         <section className="border-t border-gray-200 bg-[#f7f3ec] py-12">
           <div className="mx-auto max-w-4xl space-y-4 px-6">
             <OemDetailLinks />

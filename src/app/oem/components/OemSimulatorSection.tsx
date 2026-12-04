@@ -13,11 +13,8 @@ import {
 } from "../data/oemSpecs";
 import { dispatchOemIntent, subscribeOemIntent } from "../lib/oemInteraction";
 
-/**
- * スライダー連動の「売価と手残り利益バー図解」＋「試算条件のまま1タップで無料相談できる直結ボタン」つきシミュレーター
- */
 export default function OemSimulatorSection() {
-  const [courseId, setCourseId] = useState<OemCourseId>("custom_recipe");
+  const [courseId, setCourseId] = useState<OemCourseId>("seal_only");
   const [formatId, setFormatId] = useState<OemFormatId>("cup");
   const [sellingPrice, setSellingPrice] = useState<number>(600);
   const [regionKey, setRegionKey] = useState<ShippingRegionKey>("kanto_shinetsu");
@@ -56,26 +53,27 @@ export default function OemSimulatorSection() {
     bundleTrialWithRegularOrder: bundleTrial,
   });
 
-  const selectedCourse = OEM_COURSES.find((c) => c.id === courseId) ?? OEM_COURSES[1];
+  const selectedCourse = OEM_COURSES.find((c) => c.id === courseId) ?? OEM_COURSES[0];
   const minSlider = formatId === "cup" ? 480 : 400;
   const maxSlider = formatId === "cup" ? 800 : 750;
   const profitPctClamped = Math.min(80, Math.max(10, result.storeGrossMarginPercent));
   const costPctClamped = 100 - profitPctClamped;
 
   return (
-    <section id="simulator" className="scroll-mt-16 bg-[#f7f3ec] py-16 sm:py-24">
+    <section id="simulator" className="scroll-mt-16 bg-[#f7f3ec] py-12 sm:py-18">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
-          <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">販売イメージ試算</p>
+          <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
+            初期総額・手残り利益・送料・保管サイズ
+          </p>
           <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-            利益と初期費用の目安をその場で試算
+            送料込みの初期費用と、お店の手残り粗利をその場で試算
           </h2>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* 左側：タップで選ぶ条件パネル */}
           <div className="space-y-6 rounded-3xl bg-white p-6 shadow-2xs sm:p-8 lg:col-span-7">
-            {/* 1. プラン */}
             <div>
               <label className="text-ink block text-sm font-bold">1. プランを選ぶ</label>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -104,7 +102,6 @@ export default function OemSimulatorSection() {
               </div>
             </div>
 
-            {/* 2. 容器形態 */}
             <div>
               <label className="text-ink block text-sm font-bold">2. 納品形態を選ぶ</label>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -145,11 +142,10 @@ export default function OemSimulatorSection() {
               </div>
             </div>
 
-            {/* 3. お店の想定提供価格スライダー */}
             <div className="rounded-2xl bg-[#faf8f4] p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-2">
                 <label htmlFor="oem-selling-price" className="text-ink text-sm font-bold">
-                  3. 販売価格（税込）
+                  3. お店での想定販売価格（税込）
                 </label>
                 <span className="text-brand shrink-0 text-2xl font-bold whitespace-nowrap">
                   ¥{sellingPrice.toLocaleString("ja-JP")}
@@ -175,7 +171,6 @@ export default function OemSimulatorSection() {
               </div>
             </div>
 
-            {/* 4. お届け先地域 */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="oem-region" className="text-ink block text-sm font-bold">
@@ -211,17 +206,16 @@ export default function OemSimulatorSection() {
             </div>
           </div>
 
-          {/* 右側：一目でわかる棒グラフ＆結果パネル＋1タップ相談ブリッジ */}
+          {/* 右側：結果パネル＋1タップ相談ブリッジ */}
           <div className="flex flex-col justify-between rounded-3xl bg-white p-6 shadow-2xs sm:p-8 lg:col-span-5">
             <div className="space-y-5">
               <div>
                 <p className="text-brand text-xs font-bold">リアルタイム試算結果</p>
                 <h3 className="text-ink mt-0.5 text-lg font-bold">
-                  1{result.servingUnitLabel}あたりの内訳と利益目安
+                  1{result.servingUnitLabel}あたりの内訳と初期総額目安
                 </h3>
               </div>
 
-              {/* 直感アニメーション棒グラフ（仕入・送料 vs お店の利益） */}
               <div>
                 <div className="flex h-11 w-full overflow-hidden rounded-2xl bg-gray-100 text-xs font-bold">
                   <motion.div
@@ -247,7 +241,6 @@ export default function OemSimulatorSection() {
                 </div>
               </div>
 
-              {/* リピート1箱あたりの利益（一番知りたい数字を大きく） */}
               <div className="border-brand/25 bg-brand/5 rounded-2xl border p-4 text-center">
                 <p className="text-brand text-xs font-bold">
                   リピート1回・{result.recommendedLotLabel}のお店利益目安（税抜）
@@ -257,10 +250,9 @@ export default function OemSimulatorSection() {
                 </p>
               </div>
 
-              {/* 初回ご負担となじむ目安 */}
               <div className="space-y-2.5 rounded-2xl bg-[#faf8f4] p-4 text-xs">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-ink-light">初回ご試作のご負担（税込・送料実費込）</span>
+                  <span className="text-ink-light">初回ご試作のご負担（税込・送料込）</span>
                   <span className="text-ink text-base font-bold">
                     ¥{result.initialTrialTotalTaxIncl.toLocaleString("ja-JP")}
                   </span>
@@ -273,8 +265,14 @@ export default function OemSimulatorSection() {
                     ¥{result.firstLotTotalTaxIncl.toLocaleString("ja-JP")}
                   </span>
                 </div>
+                <div className="flex items-baseline justify-between border-t border-gray-200/80 pt-2.5">
+                  <span className="text-ink font-bold">初回納品までのご負担総額（税込）</span>
+                  <span className="text-brand text-lg font-bold">
+                    ¥{result.initialGrandTotalTaxIncl.toLocaleString("ja-JP")}
+                  </span>
+                </div>
                 {selectedCourse.devFeeExTax > 0 && (
-                  <div className="flex items-baseline justify-between border-t border-gray-200/80 pt-2.5">
+                  <div className="flex items-baseline justify-between pt-1">
                     <span className="text-ink-light">試作ご負担が売上になじむ目安</span>
                     <span className="text-brand font-bold">
                       約 {result.familiarizeUnits} {result.servingUnitLabel}（1日3
@@ -285,7 +283,6 @@ export default function OemSimulatorSection() {
               </div>
             </div>
 
-            {/* 試算条件をそのままフォームへ引き継ぐCVボタン */}
             <div className="mt-5">
               <button
                 type="button"
@@ -303,8 +300,81 @@ export default function OemSimulatorSection() {
                 ）で無料相談する →
               </button>
               <p className="text-ink-muted mt-2.5 text-[11px] leading-relaxed">
-                ※利益・仕入単価は税抜、初期総額は税込目安です。支給素材の原価・送料とシール印刷費は別途となります。
+                ※利益・仕入単価は税抜、初期総額は税込目安です。天面シール印刷代およびプラン②の主役素材ご支給分は別途となります。
               </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 疑問の多い「地域別クール便送料表」と「冷凍庫保管スペース目安」をその場で併設 */}
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="rounded-3xl bg-white p-5 shadow-2xs sm:p-6 lg:col-span-7">
+            <h3 className="text-ink text-sm font-bold sm:text-base">
+              福岡発 ヤマトクール冷凍便 税込送料一覧（契約運賃）
+            </h3>
+            <p className="text-ink-muted mt-1 text-xs">
+              60サイズ：試作6個 ／ 100サイズ：100mlカップ60〜120個 または 2Lバルク3本（6L） ／
+              120サイズ：2Lバルク6本（12L）
+            </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-xs whitespace-nowrap">
+                <thead className="bg-[#f7f3ec]">
+                  <tr>
+                    <th scope="col" className="p-2.5 font-bold">
+                      地域
+                    </th>
+                    <th scope="col" className="p-2.5 text-right font-bold">
+                      60サイズ
+                    </th>
+                    <th scope="col" className="p-2.5 text-right font-bold">
+                      100サイズ
+                    </th>
+                    <th scope="col" className="p-2.5 text-right font-bold">
+                      120サイズ
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {SHIPPING_REGIONS.map((r) => (
+                    <tr key={r.key}>
+                      <th scope="row" className="p-2.5 font-medium text-gray-800">
+                        {r.label}
+                      </th>
+                      <td className="p-2.5 text-right tabular-nums">
+                        ¥{r.coolFareTaxIncl.size60.toLocaleString("ja-JP")}
+                      </td>
+                      <td className="text-brand p-2.5 text-right font-bold tabular-nums">
+                        ¥{r.coolFareTaxIncl.size100.toLocaleString("ja-JP")}
+                      </td>
+                      <td className="p-2.5 text-right tabular-nums">
+                        ¥{r.coolFareTaxIncl.size120.toLocaleString("ja-JP")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-3xl bg-white p-5 shadow-2xs sm:p-6 lg:col-span-5">
+            <div>
+              <h3 className="text-ink text-sm font-bold sm:text-base">
+                小さなお店の冷凍庫でも収まるサイズ設計
+              </h3>
+              <ul className="text-ink-light mt-3 space-y-2.5 text-xs leading-relaxed">
+                <li>
+                  <strong className="text-ink">・100ml個食カップ（60〜120個）：</strong>
+                  冷凍便100サイズ1箱に最大120個まで同梱できます。60個なら小型冷凍ストッカーの1段分に無理なく収まる量です。
+                </li>
+                <li>
+                  <strong className="text-ink">・業務用2Lバルク（最小4L〜／OEM 6L〜）：</strong>
+                  定番卸は最小4L（1L×4本 または 2L×2本）から、OEMは2L×3本（6L）単位でお届けします。
+                </li>
+                <li>
+                  <strong className="text-ink">・賞味期限表示義務なし（種類別：氷菓）：</strong>
+                  −18℃以下保存の氷菓のため、食品表示基準上の賞味期限表示義務はなく、期限切れによる廃棄が出にくい設計です。
+                </li>
+              </ul>
             </div>
           </div>
         </div>
