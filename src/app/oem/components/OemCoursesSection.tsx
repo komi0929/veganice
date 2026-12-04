@@ -20,26 +20,25 @@ export default function OemCoursesSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
           <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
-            やりたいことに合わせて選べる2プラン
+            低コスト・スピーディーに始められる2プラン
           </p>
           <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-            「お店の食材でオリジナル開発」と「0円ロゴカップ」
+            「こだわりの素材で専用開発」と「開発費0円のロゴカップ」
           </h2>
           <p className="text-ink-muted mt-2 text-xs sm:text-sm">
             定期発注ノルマなし ／ 納品月末締め・翌月末請求書払い ／ 初回ご提案
-            2〜3営業日（納品まで最短約1か月）
+            2〜3営業日・納品まで最短約1か月
           </p>
         </div>
 
-        {/* 左右対等で見やすい2プランカード（重複していた巨大な文字比較表を撤去） */}
         <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* ── プラン②：お店の食材でオリジナル開発（バルクもカップも両対応） ── */}
+          {/* ── プラン②：こだわりの素材でオリジナル開発（バルクもカップも両対応） ── */}
           <article className="border-brand/55 ring-brand/15 flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm ring-2 lg:col-span-7">
             <div className="relative grid h-44 w-full grid-cols-2 border-b border-gray-100 bg-white">
               <div className="relative h-full w-full border-r border-gray-100">
                 <Image
                   src="/images/strawberry_harvest_ac.jpg"
-                  alt="果樹園で収穫された完熟いちご素材"
+                  alt="農園で収穫された完熟いちご素材"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 50vw, 30vw"
@@ -65,7 +64,7 @@ export default function OemCoursesSection() {
                 プラン ②｜オリジナルレシピ開発
               </span>
               <h3 className="text-ink mt-2 text-xl leading-snug font-bold sm:text-2xl">
-                お店の果物・お茶・珈琲で専用アイスをつくる
+                こだわりの素材（果物・お茶・珈琲など）で専用アイスをつくる
               </h3>
 
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl bg-[#f7f3ec] px-4 py-3">
@@ -80,7 +79,6 @@ export default function OemCoursesSection() {
                 </p>
               </div>
 
-              {/* 2つの納品形態を視覚的に並列提示 */}
               <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <div className="border-brand/25 bg-brand/4 flex items-center gap-3 rounded-2xl border p-3">
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white">
@@ -94,7 +92,7 @@ export default function OemCoursesSection() {
                   </div>
                   <div className="text-xs">
                     <span className="text-brand block text-[10.5px] font-bold">
-                      店内デザート・パフェに
+                      夕食・ラウンジ・皿盛りに
                     </span>
                     <p className="text-ink font-bold">
                       2Lバルク：税別 ¥{PRICING_CONSTANTS.bulk2LPriceExTax.toLocaleString("ja-JP")}
@@ -116,7 +114,7 @@ export default function OemCoursesSection() {
                   </div>
                   <div className="text-xs">
                     <span className="text-brand block text-[10.5px] font-bold">
-                      店頭物販・ギフトに
+                      売店・客室・EC・ギフトに
                     </span>
                     <p className="text-ink font-bold">
                       100mlカップ：税別 ¥{PRICING_CONSTANTS.cupOemPriceExTax}／個
@@ -130,8 +128,8 @@ export default function OemCoursesSection() {
                 <li className="flex items-start gap-1.5">
                   <Check className="text-brand mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    1つの完成レシピで<strong>2Lバルクと個食カップの両方</strong>
-                    を注文可能（定番味との混載も可）
+                    農園の果物・地域の特産品・焙煎珈琲などから開発し、
+                    <strong>2Lバルクとカップの両方</strong>で発注可能
                   </span>
                 </li>
                 <li className="flex items-start gap-1.5">
@@ -171,7 +169,7 @@ export default function OemCoursesSection() {
             </div>
           </article>
 
-          {/* ── プラン①：0円でフタだけお店ロゴ（5カラム幅） ── */}
+          {/* ── プラン①：0円でオリジナルロゴカップ（5カラム幅） ── */}
           <article className="flex flex-col overflow-hidden rounded-3xl border border-gray-200/90 bg-white shadow-2xs lg:col-span-5">
             <div className="relative h-44 w-full border-b border-gray-100 bg-[#f7f3ec]">
               <Image
@@ -182,16 +180,16 @@ export default function OemCoursesSection() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
               <span className="bg-brand absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold text-white shadow-2xs">
-                初期開発費 0円｜100mlカップ専用
+                初期開発費 0円｜素材持ち込み不要
               </span>
             </div>
 
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <span className="bg-brand/10 text-brand self-start rounded-full px-3 py-1 text-xs font-bold">
-                プラン ①｜フタだけお店ロゴ
+                プラン ①｜フタだけオリジナルロゴ
               </span>
               <h3 className="text-ink mt-2 text-xl leading-snug font-bold">
-                定番11種に、お店の丸シールを貼る
+                定番11種に、屋号・ブランド丸シールを貼る
               </h3>
 
               <div className="mt-3 rounded-2xl bg-[#f7f3ec] px-4 py-3">
@@ -208,8 +206,8 @@ export default function OemCoursesSection() {
                 <li className="flex items-start gap-1.5">
                   <Check className="text-brand mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    人気の定番11種から味を選び、<strong>天面丸シール（正円φ72mm）</strong>
-                    をご支給いただくだけで完成
+                    宿泊施設の客室・売店用やイベント・自社ブランド物販に、
+                    <strong>丸シール（正円φ72mm）ご支給だけ</strong>で対応
                   </span>
                 </li>
                 <li className="flex items-start gap-1.5">
@@ -220,7 +218,9 @@ export default function OemCoursesSection() {
                 </li>
                 <li className="flex items-start gap-1.5">
                   <Check className="text-brand mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>事前に6個無料サンプルで実物の味を確かめてから発注OK</span>
+                  <span>
+                    抹茶・UMAMIバニラ・豆乳不使用の果実系など全11種を6個無料サンプルで事前試食OK
+                  </span>
                 </li>
               </ul>
 
@@ -238,7 +238,7 @@ export default function OemCoursesSection() {
                   className="text-ink-muted hover:text-brand mt-2 flex w-full cursor-pointer items-center justify-center gap-1 py-1 text-xs font-medium transition-colors"
                 >
                   <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>0円ロゴカップの利益を試算する</span>
+                  <span>0円ロゴカップの粗利を試算する</span>
                 </button>
               </div>
             </div>

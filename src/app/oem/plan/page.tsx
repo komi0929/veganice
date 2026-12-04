@@ -11,9 +11,9 @@ import OemFAQSection from "../components/OemFAQSection";
 import OemContactSection from "../components/OemContactSection";
 import OemFloatingCTA from "../components/OemFloatingCTA";
 
-const PLAN_TITLE = "業務用2Lバルク・個食カップ対応｜クラフトアイスOEMのご案内";
+const PLAN_TITLE = "こだわりの素材やロゴでつくる｜小ロット・低コストのクラフトアイスOEM";
 const PLAN_DESC =
-  "飲食店・カフェ・ホテル・菓子店・生産者様向け。お店の食材で作るオリジナル開発プラン（2Lバルク6L〜／カップ60個〜）と、開発費0円のフタ丸シール変更プラン（カップ60個〜）のご案内。";
+  "宿泊施設・飲食店・農園・ブランド開発まで（実店舗がない方もOK）。海外ゲストやアレルギー対応にも好評な植物性クラフトアイスを、初期開発費0円のロゴカップ（60個〜）または試作費税別3万円の専用レシピ開発（2Lバルク6L〜／カップ60個〜）で製造。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -103,17 +103,18 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
               </p>
             )}
             <h1 className="text-ink text-2xl leading-snug font-bold sm:text-3xl">
-              業務用2Lバルク＆個食カップ対応｜クラフトアイスOEMのご案内
+              こだわりの素材やロゴでつくる｜小ロット・低コストのクラフトアイスOEM
             </h1>
             <p className="text-ink-light mt-2.5 text-sm leading-relaxed sm:text-[15px]">
-              乳・卵・小麦・白砂糖不使用、国産米粉の独自製法で仕上げた植物性クラフトアイスです。
+              乳・卵・小麦・白砂糖不使用。海外のお客様（ヴィーガン・GF・HappyCow
+              ★5.0）やアレルギー対応から一般のお客様まで喜ばれる植物性クラフトアイスです。実店舗がない方や宿泊施設・生産者様でも、
               <strong>
-                ②「お店の素材でオリジナル開発（2Lバルク6L〜／100mlカップ60個〜・試作費
+                ②「こだわりの素材でオリジナル開発（2Lバルク6L〜／100mlカップ60個〜・試作費
                 税別¥30,000）」
               </strong>
-              と<strong>①「フタだけお店ロゴ（100mlカップ60個〜・開発費¥0）」</strong>
-              の2プランをご用意しています。定期縛りなし、
-              <strong>納品月末締め・翌月末請求書払い</strong>です。
+              と<strong>①「フタだけロゴ変更（100mlカップ60個〜・初期開発費¥0）」</strong>
+              の2プランからスピーディーに始められます（定期縛りなし・
+              <strong>納品月末締め翌月末請求書払い</strong>）。
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
               <a

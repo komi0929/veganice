@@ -43,8 +43,8 @@ const COURSE_CHOICES: {
   title: string;
   badge: string;
 }[] = [
-  { id: "custom_recipe", title: "② オリジナル味開発", badge: "2Lバルク・カップ両対応" },
-  { id: "seal_only", title: "① フタだけお店ロゴ", badge: "開発費 ¥0・カップ60個〜" },
+  { id: "custom_recipe", title: "② 素材から専用開発", badge: "2Lバルク・カップ両対応" },
+  { id: "seal_only", title: "① フタだけロゴ変更", badge: "開発費 ¥0・カップ60個〜" },
   { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
 ];
 
@@ -59,20 +59,20 @@ const FORMAT_CHOICES: {
 
 const QUICK_MEMO_CHIPS = [
   {
-    label: "＋ フタロゴ変更（¥0）の見積り希望",
-    text: "プラン①（フタだけお店ロゴ・開発費0円）でのお見積りと進め方を相談したいです。",
+    label: "＋ 0円ロゴカップの見積り希望",
+    text: "プラン①（フタだけロゴ変更・開発費0円）でのお見積りと進め方を相談したいです。",
   },
   {
-    label: "＋ 地域の果物・食材で作りたい",
-    text: "お店で扱っている地域の果物・食材を使ったオリジナルアイスを検討しています。",
+    label: "＋ 海外ゲスト・アレルギー対応で検討",
+    text: "海外のお客様（ヴィーガン・GF）や乳・卵・小麦アレルギー対応のデザートとして検討しています。",
+  },
+  {
+    label: "＋ こだわりの果物・特産品で作りたい",
+    text: "こだわりの果物・地域素材を使ったオリジナルアイス開発（2Lバルク／カップ）を検討しています。",
   },
   {
     label: "＋ お茶・焙煎珈琲で作りたい",
-    text: "お店のお茶・焙煎珈琲を使ったオリジナルフレーバーを検討しています。",
-  },
-  {
-    label: "＋ 店内デザート用2Lバルクも検討",
-    text: "店内の食後デザート・パフェ用の業務用バルクとあわせて相談したいです。",
+    text: "茶葉・焙煎珈琲を使ったオリジナルフレーバーを検討しています。",
   },
 ];
 
@@ -549,7 +549,7 @@ export default function OemContactSection() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field
                     id="companyName"
-                    label="店名・会社名"
+                    label="会社名・施設名・屋号"
                     required
                     error={state.errors?.companyName}
                   >
@@ -561,7 +561,7 @@ export default function OemContactSection() {
                       onChange={(e) => setCompanyName(e.target.value)}
                       autoComplete="organization"
                       disabled={isPending}
-                      placeholder="例：レストラン〇〇 ／ カフェ〇〇"
+                      placeholder="例：〇〇ホテル ／ 〇〇農園 ／ カフェ〇〇（開業準備中も可）"
                       className={`${inputClasses} ${state.errors?.companyName ? errorClasses : ""}`}
                     />
                   </Field>

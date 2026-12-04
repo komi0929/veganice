@@ -17,9 +17,9 @@ import OemContactSection from "./components/OemContactSection";
 import OemFloatingCTA from "./components/OemFloatingCTA";
 import { OEM_COURSES, PRICING_CONSTANTS } from "./data/oemSpecs";
 
-const TITLE = "飲食店・カフェ・宿のプラントベース・オリジナルアイスOEM｜60個・6Lの小ロットから";
+const TITLE = "小ロット・低コストのオリジナルアイスOEM｜こだわりの素材やロゴで6L・60個から";
 const DESCRIPTION =
-  "福岡のヴィーガン＆GFスイーツ専門店SoyStories（Google★4.7・HappyCow★5.0）の専用工房で、お店のロゴ入りカップ（開発費0円・60個〜）や自家焙煎珈琲・お茶・果物を使ったプラントベース（植物性）オリジナルアイスを60個・6LからOEM受託製造。乳・卵・小麦・白砂糖不使用。";
+  "宿泊施設・飲食店・農園・ブランド開発まで（実店舗がない方もOK）。乳・卵・小麦・白砂糖不使用で海外のお客様（ヴィーガン・GF・HappyCow★5.0）にも好評な植物性クラフトアイスを、初期0円〜／試作3万円・6L（業務用バルク）・60個（個食カップ）からスピーディーにOEM製造。";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -7,16 +7,16 @@ import { Search } from "lucide-react";
 import { dispatchOemIntent } from "../lib/oemInteraction";
 
 const HERO_NUMBERS = [
-  { value: "6L / 60個〜", label: "2Lバルク・個食カップ対応" },
-  { value: "¥0 / 税別¥3万", label: "選べるシンプル2プラン" },
-  { value: "翌月末払い", label: "定期縛りなし・請求書払い" },
+  { value: "¥0 / 税別¥3万", label: "低コストで始める2プラン" },
+  { value: "6L / 60個〜", label: "小ロット・最短約1か月納品" },
+  { value: "HappyCow ★5.0", label: "海外ゲスト・アレルギー対応" },
 ];
 
 const QUICK_JUMP_LINKS = [
-  { href: "#courses", label: "2プランと料金" },
+  { href: "#about-oem", label: "選ばれる3つの理由（海外・アレルギー対応）" },
+  { href: "#courses", label: "2つのOEMプラン・料金" },
   { href: "#simulator", label: "総額・粗利シミュレーター" },
   { href: "#flavors", label: "定番11種・原材料" },
-  { href: "#specs", label: "持込素材・丸シール仕様" },
   { href: "#faq", label: "🔍 疑問を検索（Q&A）", highlight: true },
 ] as const;
 
@@ -49,7 +49,7 @@ export default function OemHeroSection() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-gray-800 shadow-2xs">
-                福岡の直営店 Google ★4.7・HappyCow ★5.0
+                海外ゲスト評価 HappyCow ★5.0 ／ Google ★4.7
               </span>
             </div>
 
@@ -69,7 +69,7 @@ export default function OemHeroSection() {
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white sm:h-14 sm:w-14">
                   <Image
                     src="/images/bulk_2l.jpg"
-                    alt="店内提供用の業務用2Lバルク"
+                    alt="夕食・ラウンジ・皿盛り提供用の業務用2Lバルク"
                     fill
                     className="object-cover"
                     sizes="56px"
@@ -77,7 +77,7 @@ export default function OemHeroSection() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-brand block text-[10.5px] font-bold">
-                    店内デザート・皿盛りに
+                    夕食・ラウンジ・皿盛りに
                   </span>
                   <p className="text-ink text-xs leading-snug font-bold sm:text-sm">
                     業務用2Lバルク
@@ -101,7 +101,7 @@ export default function OemHeroSection() {
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white sm:h-14 sm:w-14">
                   <Image
                     src="/images/cup_seal_houjicha_real.jpg"
-                    alt="物販・ギフト用の100ml個食カップ"
+                    alt="客室・売店・EC・物販用の100ml個食カップ"
                     fill
                     className="object-cover"
                     sizes="56px"
@@ -109,7 +109,7 @@ export default function OemHeroSection() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-brand block text-[10.5px] font-bold">
-                    物販・客室・ギフトに
+                    客室・売店・物販・ECに
                   </span>
                   <p className="text-ink text-xs leading-snug font-bold sm:text-sm">
                     100ml 個食カップ
@@ -120,38 +120,42 @@ export default function OemHeroSection() {
             </div>
           </div>
 
-          {/* 左コピー：一目で大筋と魅力がわかる簡潔な構成 */}
+          {/* 左コピー：対象の間口・安価迅速・海外客/アレルギー対応を即座に伝える */}
           <div className="lg:order-1 lg:col-span-6">
             <Suspense fallback={null}>
               <StoreGreetingBadge />
             </Suspense>
             <p className="text-brand text-xs font-bold tracking-wide">
-              飲食店・ホテル・カフェ・菓子店・生産者様向け｜専用工房の小ロットOEM
+              宿泊施設・飲食店・農園・オリジナルブランド企画まで（実店舗がない方もOK）
             </p>
 
-            <h1 className="text-ink mt-2.5 text-[23px] leading-[1.38] font-bold tracking-tight sm:text-3xl lg:text-[34px]">
-              お店の食材やロゴでつくる、
+            <h1 className="text-ink mt-2 text-[23px] leading-[1.38] font-bold tracking-tight sm:text-3xl lg:text-[33px]">
+              こだわりの素材やロゴでつくる、
               <span className="mt-1 block">
                 <span className="bg-[linear-gradient(transparent_65%,#f9d9e3_65%)]">
-                  業務用バルク＆個食カップ
+                  小ロット・低コスト
                 </span>
-                のアイスOEM
+                のオリジナルアイスOEM
               </span>
             </h1>
 
             <p className="text-ink-light mt-3 text-sm leading-relaxed sm:text-[15px]">
-              乳・卵・小麦・白砂糖不使用。国産米粉の独自製法による氷っぽさのない口どけと、食後に重くならないすっきりした後味で、店内の食後デザートから店頭物販・ギフトまで選ばれています。
+              乳・卵・小麦・白砂糖不使用。国産米粉の独自製法によるなめらかな口どけで、
+              <strong className="text-ink">
+                ヴィーガンやグルテンフリーを求める海外のお客様（インバウンド）・アレルギー対応
+              </strong>
+              から、食事制限のない方の食後デザート・名物ギフトまで幅広く選ばれています。
             </p>
 
-            {/* 2プランの超要約ボックス */}
+            {/* 安価・スピーディー・2形態の要約ボックス */}
             <div className="mt-4 space-y-1.5 rounded-2xl border border-gray-200/90 bg-[#faf8f4] px-4 py-3 text-xs sm:text-[13px]">
               <p className="text-ink">
-                <strong className="text-brand">● お店の素材でオリジナル味開発：</strong>
-                2Lバルク（6L〜）・カップ（60個〜）両対応 ／ 試作費 税別¥30,000
+                <strong className="text-brand">● こだわりの素材で専用レシピ開発：</strong>
+                試作費 税別¥30,000 ／ 2Lバルク（6L〜）・カップ（60個〜）両対応
               </p>
               <p className="text-ink">
-                <strong className="text-brand">● 定番11種×フタだけお店ロゴ：</strong>
-                100mlカップ（60個〜） ／ 初期開発費 ¥0
+                <strong className="text-brand">● 定番11種×オリジナルロゴシール：</strong>
+                初期開発費 ¥0 ／ 100mlカップ（60個〜・最短約1か月納品）
               </p>
             </div>
 

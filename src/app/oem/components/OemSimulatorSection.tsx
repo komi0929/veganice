@@ -83,7 +83,7 @@ export default function OemSimulatorSection() {
             2Lバルク・個食カップ対応シミュレーター
           </p>
           <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-            送料込みの初期費用と、お店の手残り粗利をその場で試算
+            送料込みの初期費用と、手残り粗利をその場で試算
           </h2>
         </div>
 
@@ -161,7 +161,7 @@ export default function OemSimulatorSection() {
             <div className="rounded-2xl bg-[#faf8f4] p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-2">
                 <label htmlFor="oem-selling-price" className="text-ink text-sm font-bold">
-                  3. お店での想定提供・販売価格（税込）
+                  3. 想定ご提供・販売価格（税込）
                 </label>
                 <span className="text-brand shrink-0 text-2xl font-bold whitespace-nowrap">
                   ¥{sellingPrice.toLocaleString("ja-JP")}
@@ -246,7 +246,7 @@ export default function OemSimulatorSection() {
                     transition={{ type: "spring", stiffness: 260, damping: 28 }}
                     className="bg-brand flex items-center justify-center px-2 whitespace-nowrap text-white"
                   >
-                    お店利益 {result.storeGrossMarginPercent}%
+                    粗利率 {result.storeGrossMarginPercent}%
                   </motion.div>
                 </div>
                 <div className="text-ink-light mt-2 flex justify-between text-xs">
@@ -259,7 +259,7 @@ export default function OemSimulatorSection() {
 
               <div className="border-brand/25 bg-brand/5 rounded-2xl border p-4 text-center">
                 <p className="text-brand text-xs font-bold">
-                  リピート1回・{result.recommendedLotLabel}のお店利益目安（税抜）
+                  リピート1回・{result.recommendedLotLabel}の粗利目安（税抜）
                 </p>
                 <p className="text-brand mt-1 text-3xl font-bold">
                   約 ¥{result.recommendedLotProfitExTax.toLocaleString("ja-JP")}
@@ -365,7 +365,7 @@ export default function OemSimulatorSection() {
             </div>
             <ul className="text-ink-light space-y-2 text-xs leading-relaxed lg:col-span-5">
               <li>
-                <strong className="text-ink">・小型冷凍庫でも収まる量：</strong>
+                <strong className="text-ink">・省スペースで保管できる小ロット：</strong>
                 カップ60〜120個（または2Lバルク3本＝6L）は冷凍便100サイズ1箱に収まります。
               </li>
               <li>
