@@ -12,9 +12,9 @@ import OemFAQSection from "../components/OemFAQSection";
 import OemContactSection from "../components/OemContactSection";
 import OemFloatingCTA from "../components/OemFloatingCTA";
 
-const PLAN_TITLE = "ヴィーガンアイスの小ロットOEM｜あなたの素材やロゴで60個・6Lから";
+const PLAN_TITLE = "60個・6Lからつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
 const PLAN_DESC =
-  "乳・卵・小麦・白砂糖不使用なのに濃厚でなめらかなヴィーガンアイスを小ロットOEM製造。初期開発費0円のロゴカップ（60個〜）と、こだわりの素材からつくる専用開発（60個・業務用6L〜）の2プラン。";
+  "オリジナルデザインのカップアイス（初期開発費0円・60個〜）と、こだわりの食材を使った専用フレーバー開発（60個・業務用6L〜）。乳・卵・小麦・白砂糖不使用で濃厚なめらかな植物性アイスを小ロットでお作りします。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: "/images/gelato_circle_lineup.jpg",
         width: 1200,
         height: 630,
-        alt: "SoyStories ヴィーガンアイスOEMのご案内",
+        alt: "SoyStories オリジナル・ヴィーガンアイスの小ロットOEM",
       },
     ],
   },
@@ -100,18 +100,17 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
                 {storeName} 様 向け オリジナルアイス製造のご案内
               </p>
             )}
-            <p className="text-brand text-xs font-bold tracking-wider">
-              乳・卵・小麦・白砂糖不使用の植物性ジェラート
+            <p className="text-brand text-xs font-bold tracking-wide">
+              乳・卵・小麦・白砂糖不使用｜植物性アイスの小ロットOEM製造
             </p>
-            <h1 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold sm:text-4xl">
-              あなたの素材やロゴでつくる、
-              <span className="whitespace-nowrap">ヴィーガンアイス</span>の
-              <span className="whitespace-nowrap">小ロットOEM。</span>
+            <h1 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-4xl">
+              60個・6Lからつくれる、オリジナルの
+              <span className="whitespace-nowrap">ヴィーガンアイス。</span>
             </h1>
             <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
-              フタにロゴを貼るだけの60個（初期開発費0円）から、果物やお茶を使った専用レシピ開発（60個・業務用6L〜）まで、定期ノルマなしで手軽に始められます。
+              オリジナルデザインのカップアイス（初期開発費0円）と、こだわりの食材を使った専用フレーバー開発。濃厚でなめらかな植物性アイスを、必要な数だけ小ロットでお作りします。
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold">
+            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-bold">
               <a
                 href="#contact-form"
                 className="bg-cta hover:bg-cta-hover rounded-full px-6 py-2.5 text-sm text-white transition-colors"
@@ -122,7 +121,7 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
                 href={fullOemHref}
                 className="text-brand underline underline-offset-4 hover:opacity-80"
               >
-                おいしさの理由・直営店実績も含めて見る
+                選ばれる理由・直営店実績も含めて見る
               </Link>
             </div>
           </div>

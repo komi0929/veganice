@@ -114,17 +114,17 @@ export default function OemSimulatorSection() {
       </Suspense>
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
-          <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
-            2Lバルク・個食カップ対応シミュレーター
-          </p>
-          <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-            送料込みの初期費用と、手残り粗利をその場で試算
+          <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+            送料込みの初期費用・粗利シミュレーター
           </h2>
+          <p className="text-ink-muted mt-2 text-xs sm:text-sm">
+            プランと想定販売価格を選ぶと、初回総額と1食あたりの粗利がその場でわかります
+          </p>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* 左側：タップで選ぶ条件パネル */}
-          <div className="space-y-5 rounded-3xl bg-white p-5 shadow-2xs sm:p-7 lg:col-span-7">
+          <div className="space-y-5 rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 lg:col-span-7">
             <div>
               <label className="text-ink block text-sm font-bold">1. プランを選ぶ</label>
               <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -258,7 +258,7 @@ export default function OemSimulatorSection() {
           </div>
 
           {/* 右側：結果パネル＋1タップ相談ブリッジ */}
-          <div className="flex flex-col justify-between rounded-3xl bg-white p-5 shadow-2xs sm:p-7 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 lg:col-span-5">
             <div className="space-y-4">
               <div>
                 <p className="text-brand text-xs font-bold">リアルタイム試算結果</p>
@@ -340,19 +340,19 @@ export default function OemSimulatorSection() {
                     } ／ 想定売価 税込¥${sellingPrice.toLocaleString("ja-JP")}／1${result.servingUnitLabel}`,
                   })
                 }
-                className="bg-cta hover:bg-cta-hover min-h-12 w-full cursor-pointer rounded-full px-4 py-3 text-xs font-bold whitespace-nowrap text-white shadow-2xs transition-colors sm:px-5 sm:text-sm"
+                className="bg-cta hover:bg-cta-hover min-h-12 w-full cursor-pointer rounded-full px-4 py-3 text-xs font-bold whitespace-nowrap text-white transition-colors sm:px-5 sm:text-sm"
               >
-                この条件（{formatId === "bulk" ? "2Lバルク" : "100mlカップ"}）で無料相談 →
+                この条件（{formatId === "bulk" ? "2Lバルク" : "100mlカップ"}）で無料相談する
               </button>
               <p className="text-ink-muted mt-2 text-[11px] leading-relaxed">
-                ※カップ天面丸シールの印刷代およびプラン②の主役素材ご支給分は別途です。
+                ※カップ天面丸シールの印刷代およびプラン②の主役食材ご支給分は別途です。
               </p>
             </div>
           </div>
         </div>
 
         {/* 送料一覧・保管目安は折りたたみにして縦長化を防止 */}
-        <details className="group mt-5 rounded-2xl border border-gray-200/90 bg-white px-5 py-3.5 shadow-2xs">
+        <details className="group mt-5 rounded-2xl border border-stone-200/90 bg-white px-5 py-3.5">
           <summary className="text-ink flex cursor-pointer list-none items-center justify-between text-xs font-bold sm:text-sm [&::-webkit-details-marker]:hidden">
             <span>
               地域別クール冷凍便の税込送料一覧・冷凍庫の保管サイズ目安を見る（100サイズ1箱＝カップ60〜120個／2L×3本）

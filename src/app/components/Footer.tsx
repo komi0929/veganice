@@ -35,9 +35,9 @@ export default function Footer({ isOemGuide = false }: { isOemGuide?: boolean })
             />
             {isOem ? (
               <p className="font-sans text-sm leading-relaxed text-white/80 sm:text-base">
-                こだわりの素材やロゴでつくる、
+                60個・6Lからつくれる、
                 <br />
-                植物性クラフトアイスの小ロットOEM。
+                オリジナルのヴィーガンアイス。
               </p>
             ) : (
               <p className="font-sans text-base leading-relaxed text-white/80">

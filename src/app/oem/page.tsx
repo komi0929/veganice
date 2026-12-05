@@ -17,9 +17,9 @@ import OemContactSection from "./components/OemContactSection";
 import OemFloatingCTA from "./components/OemFloatingCTA";
 import { OEM_COURSES, PRICING_CONSTANTS } from "./data/oemSpecs";
 
-const TITLE = "ヴィーガンアイスの小ロットOEM｜あなたの素材やロゴで60個・6Lから";
+const TITLE = "60個・6Lからつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
 const DESCRIPTION =
-  "乳・卵・小麦・白砂糖不使用なのに濃厚でなめらかなヴィーガンアイスを小ロットOEM製造。フタにロゴを貼るだけの60個（初期開発費0円）から、果物やお茶を使った専用レシピ開発（60個・業務用6L〜）まで対応。";
+  "オリジナルデザインのカップアイス（初期開発費0円・60個〜）と、こだわりの食材を使った専用フレーバー開発（60個・業務用6L〜）。乳・卵・小麦・白砂糖不使用で濃厚なめらかな植物性アイスを小ロットでお作りします。";
 
 export const metadata: Metadata = {
   title: TITLE,

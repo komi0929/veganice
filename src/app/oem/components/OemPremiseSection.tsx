@@ -10,22 +10,22 @@ const QUALITY_POINTS: ReadonlyArray<{
   extraLink?: { href: string; label: string };
 }> = [
   {
-    title: "植物性とは思えないコクと口どけ",
-    body: "国産米粉の独自製法で氷っぽさをなくし、甘酒と白みそで深いコクを引き出しました。乳脂肪ゼロで食後はすっきり軽やかです。",
+    title: "氷っぽさのない、なめらかな舌触り",
+    body: "国産米粉を使った独自製法でシャリシャリ感をなくし、甘酒と白みそで深いコクを引き出しました。乳脂肪ゼロのため食後はすっきり軽やかです。",
     image: "/images/gelato_spoon_moment.jpg",
     alt: "国産米粉製法によるなめらかなヴィーガンアイス",
   },
   {
     title: "乳・卵・小麦を持ち込まない専用工房",
-    body: "福岡の専用工房で手づくりし、白砂糖も不使用。アレルギーのお子さまや海外のお客様にも安心してお出しいただけます。",
+    body: "福岡の専用工房で製造し、白砂糖も不使用です。アレルギーをお持ちの方や海外からのゲストにも安心してお出しいただけます。",
     image: "/images/serving/serving_monaka.jpg",
     imagePosition: "object-[center_72%]",
     alt: "食後デザートや海外のお客様対応にも選ばれるヴィーガンアイス提供例",
-    extraLink: { href: "/flavors", label: "店頭・客室で使える英語フレーバー案内を見る" },
+    extraLink: { href: "/flavors", label: "店頭・客室で使える英語案内ページを見る" },
   },
   {
-    title: "普段アイスを食べる方からも高評価",
-    body: "福岡の直営店では食事制限のないお客様からも「普通のアイスより好き」と支持され、Google ★4.7・HappyCow ★5.0の評価をいただいています。",
+    title: "食事制限のない方からも選ばれるおいしさ",
+    body: "福岡の直営店には普段乳製品のアイスを食べるお客様も多く来店され、Google口コミ270件以上で★4.7、海外グルメサイトHappyCowで★5.0の評価をいただいています。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "国産米と米麹甘酒の発酵素材",
   },
@@ -33,19 +33,18 @@ const QUALITY_POINTS: ReadonlyArray<{
 
 export default function OemPremiseSection() {
   return (
-    <section id="about-oem" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
+    <section id="about-oem" className="bg-bg-white scroll-mt-16 py-16 sm:py-22">
       <span id="premise" className="-mt-16 block pt-16" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-6">
-        <p className="text-brand text-xs font-bold tracking-wider">おいしさと安心の理由</p>
-        <h2 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          「ヴィーガン用」ではなく、誰もが笑顔になるおいしさを。
+        <h2 className="text-ink max-w-3xl font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+          乳・卵・小麦を使わずに、濃厚なコクとなめらかな口どけを実現しました。
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
           {QUALITY_POINTS.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-[#fafaf8]"
+              className="flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-[#fafaf8]"
             >
               <div className="relative aspect-[16/10] w-full bg-stone-100">
                 <Image
@@ -60,9 +59,7 @@ export default function OemPremiseSection() {
                 <h3 className="text-ink font-serif text-base leading-snug font-bold sm:text-lg">
                   {item.title}
                 </h3>
-                <p className="text-ink-light mt-2 text-xs leading-relaxed sm:text-sm">
-                  {item.body}
-                </p>
+                <p className="text-ink-light mt-2 text-xs leading-[1.75] sm:text-sm">{item.body}</p>
                 {item.extraLink && (
                   <Link
                     href={item.extraLink.href}

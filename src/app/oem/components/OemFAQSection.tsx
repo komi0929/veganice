@@ -200,9 +200,8 @@ export default function OemFAQSection() {
       <div className="mx-auto max-w-4xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-brand mb-1 text-xs font-bold tracking-wide">よくあるご質問</p>
-            <h2 className="text-ink text-xl leading-snug font-bold tracking-tight sm:text-2xl">
-              気になる条件をすぐ確認（検索・絞り込み）
+            <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+              よくあるご質問
             </h2>
           </div>
 
@@ -283,7 +282,7 @@ export default function OemFAQSection() {
             </div>
           </div>
         ) : (
-          <div className="mt-3.5 divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200/90 bg-white shadow-2xs">
+          <div className="mt-3.5 divide-y divide-gray-100 overflow-hidden rounded-2xl border border-stone-200/90 bg-white">
             {filteredItems.map((item) =>
               isSearching ? (
                 <div key={`open-${item.id}`} className="px-4 py-3.5 sm:px-5">

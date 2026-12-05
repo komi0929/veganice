@@ -43,8 +43,8 @@ const COURSE_CHOICES: {
   title: string;
   badge: string;
 }[] = [
-  { id: "custom_recipe", title: "② 素材から専用開発", badge: "2Lバルク・カップ両対応" },
-  { id: "seal_only", title: "① フタだけロゴ変更", badge: "開発費 ¥0・カップ60個〜" },
+  { id: "seal_only", title: "① オリジナルデザインのカップ", badge: "開発費 0円・60個〜" },
+  { id: "custom_recipe", title: "② こだわりの食材で専用開発", badge: "カップ・2Lバルク両対応" },
   { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
 ];
 
@@ -59,8 +59,8 @@ const FORMAT_CHOICES: {
 
 const QUICK_MEMO_CHIPS = [
   {
-    label: "＋ 0円ロゴカップの見積り希望",
-    text: "プラン①（フタだけロゴ変更・開発費0円）でのお見積りと進め方を相談したいです。",
+    label: "＋ オリジナルデザインカップの見積り希望",
+    text: "プラン①（オリジナルデザインのカップ・開発費0円）でのお見積りと進め方を相談したいです。",
   },
   {
     label: "＋ 海外ゲスト・アレルギー対応で検討",
@@ -68,11 +68,11 @@ const QUICK_MEMO_CHIPS = [
   },
   {
     label: "＋ こだわりの果物・特産品で作りたい",
-    text: "こだわりの果物・地域素材を使ったオリジナルアイス開発（2Lバルク／カップ）を検討しています。",
+    text: "こだわりの果物・地域食材を使った専用フレーバー開発（カップ／2Lバルク）を検討しています。",
   },
   {
-    label: "＋ お茶・焙煎珈琲で作りたい",
-    text: "茶葉・焙煎珈琲を使ったオリジナルフレーバーを検討しています。",
+    label: "＋ お茶・焙煎コーヒーで作りたい",
+    text: "茶葉・焙煎コーヒーを使った専用フレーバーを検討しています。",
   },
 ];
 
@@ -354,19 +354,15 @@ export default function OemContactSection() {
     <section id="contact-form" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
-          <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
-            お見積り・方向性提案・試食サンプル
-          </p>
-          <h2 className="text-ink text-xl leading-snug font-bold sm:text-3xl">
-            OEM無料相談・<span className="whitespace-nowrap">6個試食サンプル</span>
-            <span className="whitespace-nowrap">お申し込み</span>
+          <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+            無料相談・お見積り ／ <span className="whitespace-nowrap">6個試食サンプル申込</span>
           </h2>
           <p className="text-ink-light mt-2 text-sm leading-relaxed sm:text-[15px]">
-            数量や素材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、お客様専用のご提案・お見積りページをご案内します。
+            数量や食材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、お客様専用のご提案・お見積りページをご案内します。
           </p>
         </div>
 
-        <div className="mt-6 rounded-3xl border border-gray-200/80 bg-[#fafaf8] p-5 shadow-xs sm:p-9">
+        <div className="mt-7 rounded-2xl border border-stone-200/90 bg-[#fafaf8] p-5 sm:p-9">
           {state.success ? (
             <div className="rounded-2xl bg-white p-7 text-left sm:p-9">
               <div className="flex items-center gap-3">
@@ -640,7 +636,7 @@ export default function OemContactSection() {
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <Field
                           id="ingredientName"
-                          label="使いたい素材（ざっくりでOK）"
+                          label="使いたい食材（ざっくりでOK）"
                           error={state.errors?.ingredientName}
                         >
                           <input
@@ -657,7 +653,7 @@ export default function OemContactSection() {
 
                         <Field
                           id="allergenStatus"
-                          label="素材の「卵・乳・小麦」混入有無"
+                          label="食材の「卵・乳・小麦」混入有無"
                           error={state.errors?.allergenStatus}
                         >
                           <select

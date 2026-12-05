@@ -116,13 +116,12 @@ export default function OemFlavorsCatalogSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-brand mb-1 inline-flex items-center gap-2 text-xs font-bold tracking-wide">
-              <span className="bg-brand inline-block h-px w-5" aria-hidden="true" />
-              0円ロゴOEM・6個無料サンプルで選べる定番11種
-            </p>
-            <h2 className="text-ink text-xl leading-snug font-bold tracking-tight sm:text-2xl">
-              ベースフレーバー・原材料一覧（タップで詳細）
+            <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+              ベースになる定番11フレーバー
             </h2>
+            <p className="text-ink-muted mt-1.5 text-xs">
+              プラン①のカップ製造や、6個無料サンプルでお選びいただけます（タップで原材料を表示）
+            </p>
           </div>
           <div className="space-y-0.5 sm:text-right">
             <p className="text-ink-muted text-xs">
@@ -134,7 +133,7 @@ export default function OemFlavorsCatalogSection() {
                 target="_blank"
                 className="text-brand font-bold underline underline-offset-4 hover:opacity-80"
               >
-                海外ゲスト向けの英語フレーバー・原材料案内（/flavors）を見る ↗
+                海外ゲスト向けの英語フレーバー案内（/flavors）を見る
               </Link>
             </p>
           </div>
@@ -176,7 +175,7 @@ export default function OemFlavorsCatalogSection() {
             return (
               <details
                 key={item.name}
-                className="group rounded-2xl border border-gray-200/90 bg-white px-3.5 py-2.5 shadow-2xs"
+                className="group rounded-2xl border border-stone-200/90 bg-white px-3.5 py-2.5"
               >
                 <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#f7f3ec]">
@@ -246,7 +245,7 @@ export default function OemFlavorsCatalogSection() {
             onClick={() => dispatchOemIntent({ target: "contact", tab: "sample" })}
             className="border-brand text-brand hover:bg-brand/5 cursor-pointer rounded-full border bg-white px-4 py-1.5 text-xs font-bold transition-colors"
           >
-            6個無料サンプルを申し込む →
+            6個無料サンプルを申し込む
           </button>
         </div>
       </div>

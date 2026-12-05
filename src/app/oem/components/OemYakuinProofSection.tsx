@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Star } from "lucide-react";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const CURATED_REVIEWS = [
@@ -23,16 +24,13 @@ export default function OemYakuinProofSection() {
   return (
     <section
       id="story"
-      className="scroll-mt-16 border-y border-stone-200/70 bg-[#f7f3ec] py-14 sm:py-20"
+      className="scroll-mt-16 border-y border-stone-200/70 bg-[#f7f3ec] py-16 sm:py-22"
     >
       <div className="mx-auto max-w-5xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-brand text-xs font-bold tracking-wider">直営店の実績と想い</p>
-            <h2 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              制限がある方もない方も、同じテーブルで同じデザートを。
-            </h2>
-          </div>
+          <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+            福岡の直営店に届いたお客様の声と、私たちの原点。
+          </h2>
           <a
             href={WHOLESALE_FACTS.googleMapsReviewsUrl}
             target="_blank"
@@ -43,16 +41,17 @@ export default function OemYakuinProofSection() {
           </a>
         </div>
 
-        {/* Googleマップに届いたお客様の声（3選・文字中心でスッキリ読みやすく） */}
         <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
           {CURATED_REVIEWS.map((review) => (
             <figure
               key={review.who}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-5"
+              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5"
             >
               <blockquote className="text-ink text-xs leading-[1.8] font-bold sm:text-sm">
-                <span className="mb-1.5 block text-amber-500" aria-label="星5つ">
-                  ★★★★★
+                <span className="mb-2 flex items-center gap-0.5 text-amber-500" aria-label="星5つ">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  ))}
                 </span>
                 「{review.quote}」
               </blockquote>
@@ -63,8 +62,7 @@ export default function OemYakuinProofSection() {
           ))}
         </div>
 
-        {/* 直営店の写真と代表メッセージ（入れ子を減らした1段構成） */}
-        <div className="mt-6 grid grid-cols-1 items-center gap-6 rounded-2xl border border-stone-200/80 bg-white p-5 sm:p-7 md:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 items-center gap-6 rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 md:grid-cols-12">
           <div className="grid grid-cols-2 gap-2.5 md:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-100">
               <Image
@@ -98,7 +96,7 @@ export default function OemYakuinProofSection() {
             </div>
             <div className="text-xs leading-[1.8] sm:text-sm">
               <p className="text-ink">
-                「はじめて子どもにアイスを食べさせることができた」というお母さんの笑顔が私たちの原点です。福岡の小さなお店で磨いたこの味を、あなたの素材や想いと一緒にお届けします。
+                「はじめて子どもにアイスを食べさせることができた」というお母さんの笑顔が私たちの原点です。制限がある方もない方も同じテーブルで笑顔になれる味を、こだわりの食材やオリジナルデザインと一緒にお届けします。
               </p>
               <p className="text-ink-muted mt-1.5 text-xs">
                 株式会社ヒトコト（SoyStories）代表 小南優作
