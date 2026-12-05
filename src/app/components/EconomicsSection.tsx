@@ -48,7 +48,7 @@ export default function EconomicsSection() {
             </h2>
           </div>
           <p className="text-ink-muted font-sans text-xs font-medium">
-            1皿 50ml 約100円〜 ／ 賞味期限表示義務なし・廃棄が出にくい
+            1皿 50ml 約100円〜 ／ 冷凍で長期保管でき、廃棄ロスが出にくい
           </p>
         </div>
 

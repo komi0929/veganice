@@ -53,7 +53,7 @@ const faq = [
   {
     question: "オリジナルの味を開発する場合、試作費はいくらですか？",
     answer:
-      "OEM②は初期試作開発費が税別30,000円です。試作ごとに原材料費税別1,500円、梱包資材費税別200円、60サイズの冷凍便送料がかかります。初回は配合の異なる2案を各3カップお届けし、2回戦目まで追加開発費は0円です。",
+      "OEM②は初期試作開発費が税別30,000円です。試作サンプルを2回まで作成でき、1回目のご試食後のご意見をもとに2回目の調整試作まで開発費内で対応します（試作ごとに原材料費税別1,500円、梱包資材費税別200円、60サイズの冷凍便送料がかかります）。",
   },
   {
     question: "乳・卵・小麦不使用のアイスやグルテンフリージェラートを製造委託できますか？",
@@ -391,23 +391,9 @@ export default function OemGuidePage() {
                 </p>
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm">
-              <a
-                href="/downloads/soystories-oem-lid-sticker-72mm.ai"
-                download
-                className="text-brand font-bold underline underline-offset-4"
-              >
-                ↓ 丸シール入稿用テンプレート（.ai）をダウンロード
-              </a>
-              <a
-                href="/downloads/soystories-oem-lid-sticker-guide-72mm.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand font-bold underline underline-offset-4"
-              >
-                ↗ 丸シール寸法ガイド（PDF）を開く
-              </a>
-            </div>
+            <p className="mt-4 text-sm leading-relaxed text-gray-700">
+              ※丸シールの入稿用テンプレート（.ai）と寸法ガイドPDFは、無料相談後に発行する貴店専用の進行ページからダウンロードいただけます。
+            </p>
           </section>
 
           <section id="faq" className={card}>

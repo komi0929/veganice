@@ -12,6 +12,7 @@ export interface WholesaleFlavorCardItem {
   specKey?: string;
   image: string;
   note: string;
+  badge?: string;
 }
 
 export interface WholesaleFlavorGroup {
@@ -72,7 +73,16 @@ export default function WholesaleFlavorGrid({ groups }: WholesaleFlavorGridProps
                           sizes="(max-width: 640px) 96px, 120px"
                         />
                       </div>
-                      <p className="text-ink mt-2.5 font-sans text-xs leading-snug font-bold sm:text-sm">
+                      {item.badge ? (
+                        <span className="bg-brand mt-2 inline-flex rounded-full px-2 py-0.5 font-sans text-[10px] font-bold text-white">
+                          {item.badge}
+                        </span>
+                      ) : null}
+                      <p
+                        className={`text-ink font-sans text-xs leading-snug font-bold sm:text-sm ${
+                          item.badge ? "mt-1" : "mt-2.5"
+                        }`}
+                      >
                         {item.displayName}
                       </p>
                       <p className="text-ink-muted mt-1 mb-2.5 font-sans text-[11px] leading-relaxed sm:text-xs">

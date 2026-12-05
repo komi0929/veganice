@@ -2,6 +2,7 @@ import Image from "next/image";
 import WholesaleFlavorGrid, {
   type WholesaleFlavorGroup,
 } from "@/app/components/wholesale/WholesaleFlavorGrid";
+import ShippingRatesDetails from "@/app/components/ShippingRatesDetails";
 import { FLAVOR_SPECS } from "@/app/data/flavorSpecs";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 import HotelMenuCardCopyButton from "./HotelMenuCardCopyButton";
@@ -14,12 +15,14 @@ const hotelFlavorGroups: WholesaleFlavorGroup[] = [
       {
         displayName: "UMAMIバニラ",
         image: "/images/flavors/umami_vanilla.png",
-        note: "人気No.1。甘酒と白みそのコク",
+        note: "甘酒と白みそのコク",
+        badge: "人気 1位",
       },
       {
         displayName: "抹茶",
         image: "/images/flavors/matcha.png",
         note: "抹茶のほろ苦さに甘酒のコク",
+        badge: "人気 2位",
       },
       {
         displayName: "ほうじ茶",
@@ -43,6 +46,12 @@ const hotelFlavorGroups: WholesaleFlavorGroup[] = [
     subtitle: "ケーキ添えやコースのデザート、朝食ビュッフェに合う定番6種",
     items: [
       {
+        displayName: "ショコラ",
+        image: "/images/flavors/chocolate.png",
+        note: "カカオが濃い生チョコのような食感",
+        badge: "人気 3位",
+      },
+      {
         displayName: "バニラココナッツ",
         image: "/images/flavors/vanilla_coconut.png",
         note: "ココナッツが香るさっぱりした甘さ",
@@ -51,11 +60,6 @@ const hotelFlavorGroups: WholesaleFlavorGroup[] = [
         displayName: "アールグレイ",
         image: "/images/flavors/earl_gray.png",
         note: "ベルガモットと紅茶の華やかな香り",
-      },
-      {
-        displayName: "ショコラ",
-        image: "/images/flavors/chocolate.png",
-        note: "カカオが濃い生チョコのような食感",
       },
       {
         displayName: "ミックスベリー",
@@ -104,14 +108,13 @@ const termsRows = [
     value: "会席の小鉢 約50ml＝約100円（1Lで約20人分）／ コース皿 約80ml＝約167円（税別）",
   },
   {
-    label: "保存・日持ち",
-    value:
-      "−18℃以下で冷凍保存（氷菓）。賞味期限の表示義務がなく、期限切れによる廃棄が出にくい冷凍品です",
+    label: "保存・廃棄ロス",
+    value: "冷凍で長期保管でき、期限切れによる廃棄ロスが出にくい仕様です",
   },
   {
-    label: "納期・お支払い",
+    label: "送料・お支払い",
     value:
-      "通常5営業日前後でヤマト冷凍便発送（無料サンプルは原則翌日発送）／ 納品月の月末締め・翌月末請求書払い",
+      "福岡発冷凍便（税込：試食60サイズ ¥1,215〜2,205 ／ 本注文100サイズ ¥1,710〜2,810）・翌月末請求書払い",
   },
   {
     label: "工房・アレルゲン",
@@ -169,7 +172,7 @@ export default function HotelFlavorsSection() {
 
             <div className="border-t border-stone-200/70 px-4 pt-4 pb-5 sm:px-6">
               <p className="text-ink-light mb-3 font-sans text-xs leading-relaxed">
-                ご宿泊客の基準（アルコール由来原料や五葷等）に合わせた詳細確認は、下部のフォーム備考欄より味名とあわせてお知らせください。
+                ねぎ・にんにく等の五葷は全11種とも使用しておりません。アルコール由来の原料など、ご宿泊客の基準に合わせた詳細確認は下部のフォーム備考欄より味名とあわせてお知らせください。
               </p>
 
               <div className="overflow-hidden rounded-xl border border-stone-200/80 bg-white">
@@ -310,6 +313,7 @@ export default function HotelFlavorsSection() {
               ))}
             </dl>
           </div>
+          <ShippingRatesDetails className="mt-4 bg-white" />
         </div>
       </div>
     </section>

@@ -9,19 +9,21 @@ export const WHOLESALE_FACTS = {
   scoopsPerLiter: "1Lあたり、#12ディッシャー（80ml）で約12杯、#18（50ml）で約20杯",
   costPerScoop: "50mlで約100円、80mlで約167円（税別。2,000円÷20杯、÷12杯）",
   sampleTerms:
-    "全11種から6個（おまかせ可）、商品代無料、クール便送料は着払い、原則お申し込みの翌日に発送",
+    "全11種から6個（おまかせ可）、商品代無料、クール冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円）、原則お申し込みの翌日に発送",
+  shippingGuide:
+    "福岡発ヤマトクール冷凍便（税込：60サイズ［サンプル6個］1,215〜2,205円 ／ 100サイズ［4〜6L・カップ60〜120個］1,710〜2,810円）",
   leadTime: "通常5営業日前後、ヤマトのクール冷凍便で全国",
   payment: "納品月の月末締め・翌月末払いのご請求書（銀行振込）",
   allergen:
     "卵・乳・小麦を持ち込まない専用工房製（工房への持ち込みはナッツ類のみ。味により大豆・アーモンド［ナッツ使用］・もも・りんごを含みます）",
   allergenAssurance: "乳・卵・小麦アレルギーの方にも安心してお出しいただけます",
-  freeFromAdditivesAndWhiteSugar: "乳・卵・小麦・白砂糖 不使用（全11種共通・氷菓）",
-  storage: "冷凍（−18℃以下）で保存",
+  freeFromAdditivesAndWhiteSugar: "乳・卵・小麦・白砂糖 不使用（全11種共通）",
+  storage: "冷凍で長期保管でき、廃棄ロスが出にくい仕様",
   googleRating: "★4.7",
   googleReviewCount: "270件以上",
   happyCowRating: "5.0",
-  ctaLabel: "無料で試食サンプルを取り寄せる",
-  ctaCaption: "商品代は無料・クール便の送料のみ着払い",
+  ctaLabel: "試食サンプル6個を申し込む",
+  ctaCaption: "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,205円）・原則翌日発送",
   lineUrl: "https://lin.ee/OnsWAWw2",
   googleMapsReviewsUrl:
     "https://www.google.com/maps/place/%E3%82%B0%E3%83%AB%E3%83%86%E3%83%B3%E3%83%95%E3%83%AA%E3%83%BC%EF%BC%86100%EF%BC%85%E6%A4%8D%E7%89%A9%E6%80%A7%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%84+Soy+Stories%EF%BC%88vegan%EF%BC%86gluten+free%EF%BC%89/@33.5818211,130.3966611,17z/data=!4m8!3m7!1s0x354191585d44c62f:0xa127c6cfc075e381!8m2!3d33.5818211!4d130.3966611!9m1!1b1!16s%2Fg%2F11r783v2pc?hl=ja",

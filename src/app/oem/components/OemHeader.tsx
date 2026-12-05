@@ -11,9 +11,9 @@ interface OemHeaderProps {
 }
 
 const NAV_ITEMS = [
+  { id: "courses", label: "2つのプラン" },
   { id: "for-whom", label: "おすすめの方" },
   { id: "about-oem", label: "独自製法" },
-  { id: "courses", label: "2つのプラン" },
   { id: "flavors", label: "定番11種" },
   { id: "simulator", label: "販売シミュレーション" },
   { id: "faq", label: "よくある質問" },

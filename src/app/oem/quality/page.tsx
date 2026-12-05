@@ -5,7 +5,7 @@ const info = {
   label: "アイスOEMの品質管理・食品表示・冷凍配送",
   title: "専用工房の原料管理・側面法定表示・冷凍配送ガイド｜アイスOEM | SoyStories",
   description:
-    "SoyStoriesのアイスOEMにおける専用工房の原料管理、100mlカップの側面食品表示と天面シール仕様、−18℃以下の冷凍保管、ヤマト冷凍便の地域別送料、小ロット製造の納期と支払い条件をご案内します。",
+    "SoyStoriesのアイスOEMにおける専用工房の原料管理、100mlカップの側面食品表示と天面シール仕様、冷凍保管、ヤマト冷凍便の地域別送料、小ロット製造の納期と支払い条件をご案内します。",
 };
 
 export const metadata = pillarMetadata(info);
@@ -13,7 +13,7 @@ export const metadata = pillarMetadata(info);
 const sections = [
   ["ingredients", "専用工房と原料管理"],
   ["label", "側面ラベルと天面シール"],
-  ["storage", "冷凍保管と賞味期限表示"],
+  ["storage", "冷凍保管と在庫管理"],
   ["shipping", "ヤマト冷凍便の送料"],
   ["lead-time", "納期と請求条件"],
 ] as const;
@@ -39,9 +39,9 @@ const faq = [
       "カップ側面の法定一括表示ラベルはSoyStoriesが作成・貼付します。OEMプラン1では、お客様が天面用のφ72mm丸シールをご支給ください。",
   },
   {
-    question: "冷凍保管の温度と賞味期限表示の扱いは？",
+    question: "冷凍保管時の日持ちと廃棄ロスはどうなりますか？",
     answer:
-      "種類別は「氷菓」で、−18℃以下で冷凍保存します。食品表示基準上、賞味期限の表示義務はありません。",
+      "冷凍保管で品質が長期間安定して保たれるため、期限切れによる廃棄ロスが出にくい仕様です。",
   },
   {
     question: "冷凍便の送料はいくらですか？",
@@ -89,7 +89,7 @@ export default function QualityPage() {
       </section>
 
       <section id="storage" className={pillarCard}>
-        <h2 className={pillarHeading}>−18℃以下で冷凍保管</h2>
+        <h2 className={pillarHeading}>冷凍での長期保管と在庫管理</h2>
         <p className="mt-4 leading-relaxed">{faq[2].answer}</p>
       </section>
 
@@ -135,7 +135,7 @@ export default function QualityPage() {
           <li>OEMの初回提案は通常2〜3営業日以内、初回量産のお届けはご相談から最短約1か月です。</li>
           <li>無料サンプルは原則、お申し込みの翌日に発送します。</li>
           <li>
-            業務用2Lバルクは税別4,000円（税込4,320円）、最小4L〜。定期発注の縛りはありません。
+            業務用2Lバルクは税別4,000円（税込4,320円）、最小4L〜。必要な時だけ都度ご注文いただけます。
           </li>
           <li>業務用卸のお支払いは納品月末締め・翌月末払い（銀行振込）です。</li>
         </ul>

@@ -116,8 +116,8 @@ const oemJsonLd = [
       {
         "@type": "HowToStep",
         position: 2,
-        name: "食べ比べ試作（プラン②のみ）",
-        text: "配合の異なる2案を各3個、計6個お届けします（プラン①は試作不要）。",
+        name: "試作サンプル作成（プラン②のみ・2回まで）",
+        text: "1回目の試作をお届けし、ご試食後のご意見をもとに2回目の調整試作まで開発費内で仕上げます（プラン①は試作不要）。",
       },
       {
         "@type": "HowToStep",
@@ -137,9 +137,9 @@ export default function OemFullPage() {
       <OemHeader isPlanPage={false} />
       <main className="lp-friendly flex-1 pt-14 sm:pt-16">
         <OemHeroSection />
+        <OemCoursesSection />
         <OemForWhomSection />
         <OemPremiseSection />
-        <OemCoursesSection />
         <OemFlavorsCatalogSection />
         <OemSimulatorSection />
         <OemTimelineSection />

@@ -137,9 +137,9 @@ const jsonLd = {
       "@id": "https://www.soystories.cafe/#product",
       name: "SoyStories プラントベース クラフトアイスクリーム（業務用卸売）",
       description:
-        "乳・卵・小麦・白砂糖不使用の植物性クラフトアイス（氷菓）。乳脂肪ゼロで後味が軽く、卵・乳・小麦を持ち込まない専用工房で製造。全11フレーバー、冷凍1L・2Lバルク容器（最小4L〜）および100ml個食カップ（最小60個〜）で卸売対応。",
+        "乳・卵・小麦・白砂糖不使用の植物性クラフトアイス。乳脂肪ゼロで後味が軽く、卵・乳・小麦を持ち込まない専用工房で製造。全11フレーバー、冷凍1L・2Lバルク容器（最小4L〜）および100ml個食カップ（最小60個〜）で卸売対応。",
       brand: { "@id": "https://www.soystories.cafe/#organization" },
-      category: "業務用氷菓・クラフトアイス",
+      category: "業務用植物性クラフトアイス",
       offers: {
         "@type": "Offer",
         availability: "https://schema.org/InStock",

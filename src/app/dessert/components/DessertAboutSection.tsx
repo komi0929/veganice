@@ -34,7 +34,7 @@ const servingExamples = [
 const meritPills = [
   "1皿（50ml）約100円（税別）",
   "小型冷凍庫に入る1L角型×4本〜",
-  "賞味期限表示義務なし・廃棄が出にくい",
+  "冷凍で長期保管でき、廃棄ロスが出にくい",
 ] as const;
 
 export default function DessertAboutSection() {

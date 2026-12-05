@@ -114,19 +114,31 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
             </h1>
             <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
               定番フレーバーを使って天面シールをご支給いただく
-              <strong className="text-ink font-bold">「外側だけオリジナル（開発費0円）」</strong>
+              <strong className="text-ink font-bold">
+                「外側だけオリジナル（開発費0円・カップ税別286円／個）」
+              </strong>
               と、ご指定の食材をご提供いただき味から開発する
               <strong className="text-ink font-bold">
-                「中身も外もオリジナル（レシピ開発費 30,000円）」
+                「中身も外もオリジナル（レシピ開発費
+                30,000円・カップ税別286円／2Lバルク税別4,000円）」
               </strong>
               の2プランからお選びいただけます。
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-bold">
+            <p className="text-ink mt-3 text-xs font-bold sm:text-sm">
+              福岡の直営店実績：Google ★4.7（口コミ270件以上）・海外評価 HappyCow ★5.0
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold">
               <a
                 href="#contact-form"
                 className="bg-cta hover:bg-cta-hover rounded-full px-6 py-2.5 text-sm text-white transition-colors"
               >
                 無料で相談・見積りする
+              </a>
+              <a
+                href="?tab=sample#contact-form"
+                className="border-brand text-brand hover:bg-brand/5 rounded-full border bg-white px-5 py-2.5 text-sm transition-colors"
+              >
+                サンプル6個を試す（商品代0円・着払い）
               </a>
               <Link
                 href={fullOemHref}
@@ -138,8 +150,8 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
           </div>
         </section>
 
-        <OemForWhomSection />
         <OemCoursesSection />
+        <OemForWhomSection />
         <OemFlavorsCatalogSection />
         <OemSimulatorSection />
         <OemTimelineSection />

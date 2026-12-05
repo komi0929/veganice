@@ -26,17 +26,16 @@ const PILLAR_VISUALS: Record<string, PillarVisual> = {
     alt: "100mlホワイトカップの小ロットOEM実物（60個から製造可能）",
     caption:
       "100mlカップ60〜120個は冷凍便100サイズ1箱に収まり、既存の冷凍庫でも保管しやすい量です。",
-    showStickerDownloads: true,
   },
   "/oem/allergen-free": {
     src: "/images/soystories_icecream.1.jpg",
     alt: "卵・乳・小麦を持ち込まないSoyStories専用工房で製造する植物性クラフトアイス",
     caption:
-      "卵・乳・小麦を持ち込まない専用工房製。Find Me Gluten Free 福岡2位（Top Pick）・Atly 1位。",
+      "卵・乳・小麦を持ち込まない専用工房製。Find Me Gluten Free 福岡2位（Top Pick）・Atly 福岡グルテンフリー 1位。",
   },
   "/oem/regional": {
     src: "/images/strawberry_harvest_ac.jpg",
-    alt: "完熟いちごや茶葉など地域農産物を活かしたクラフトジェラート加工イメージ",
+    alt: "完熟いちごや茶葉など地域農産物を活かしたオリジナルクラフトアイス開発",
     caption: "試作は約400〜800g、量産60個でも約1.8〜3.2kg（果実目安）の少量原料から製造できます。",
   },
   "/oem/hotel-ryokan": {
@@ -47,22 +46,19 @@ const PILLAR_VISUALS: Record<string, PillarVisual> = {
   "/oem/cafe-bakery": {
     src: "/images/serving/serving_affogato.jpg",
     alt: "エスプレッソや焼き菓子を引き立てる植物性クラフトアイス提供例",
-    caption: "自家製ワッフル・ドーナツ・深煎り珈琲の香りを邪魔せず引き立てる黒子ベース設計。",
-    showStickerDownloads: true,
+    caption: "自家製ワッフル・ドーナツ・深煎り珈琲の香りを邪魔せず、主役を引き立てる味わい。",
   },
   "/oem/gift-ec": {
     src: "/images/cup_seal_choco_real.jpg",
     alt: "天面にφ72mm丸シールを貼付した100mlオリジナルカップ実物",
     caption:
       "側面の法定一括表示ラベルは当社作成・貼付。天面はブランドロゴの丸シールだけで完成します。",
-    showStickerDownloads: true,
   },
   "/oem/quality": {
     src: "/images/cup_seal_houjicha_real.jpg",
     alt: "東罐興業100ml紙製オーバーキャップ天面用のφ72mm丸シール実物",
     caption:
-      "正円φ72mm天面シール＋当社作成の側面一括表示ラベル。種類別「氷菓」で賞味期限表示義務なし。",
-    showStickerDownloads: true,
+      "正円φ72mm天面シール＋当社作成の側面一括表示ラベル。長期冷凍保管で廃棄ロスが出にくい設計。",
   },
   "/oem/compare": {
     src: "/images/gelato_spoon_moment.jpg",
@@ -231,28 +227,6 @@ export default function OemPillar({
                     {secondary.label}
                   </Link>
                 </div>
-
-                {visual.showStickerDownloads && (
-                  <p className="mt-3 text-xs text-gray-600">
-                    丸シール無料型紙：
-                    <a
-                      href="/downloads/soystories-oem-lid-sticker-72mm.ai"
-                      download
-                      className="text-brand ml-1 font-bold underline"
-                    >
-                      Illustrator刃型（.ai）
-                    </a>
-                    {" ／ "}
-                    <a
-                      href="/downloads/soystories-oem-lid-sticker-guide-72mm.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-brand font-bold underline"
-                    >
-                      作成ガイドPDF
-                    </a>
-                  </p>
-                )}
               </div>
 
               <div className="md:col-span-5">

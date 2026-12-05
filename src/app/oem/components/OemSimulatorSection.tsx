@@ -259,7 +259,8 @@ export default function OemSimulatorSection() {
           <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 lg:col-span-5">
             <div className="space-y-4">
               <h3 className="text-ink text-lg font-bold">
-                1{result.servingUnitLabel}あたりの収支と初回費用の目安
+                1{result.servingUnitLabel}
+                {formatId === "bulk" ? "（約80ml）" : ""}あたりの収支と初回費用の目安
               </h3>
 
               <div>
@@ -408,8 +409,8 @@ export default function OemSimulatorSection() {
                 カップ60〜120個（または2Lバルク3本＝6L）は冷凍便100サイズ1箱に収まります。
               </li>
               <li>
-                <strong className="text-ink">・賞味期限表示義務なし（氷菓）：</strong>
-                −18℃以下保存の氷菓のため、期限切れによる廃棄ロスが出にくい設計です。
+                <strong className="text-ink">・長期冷凍保管でロスが出にくい：</strong>
+                冷凍保管で品質が長期間安定するため、期限切れによる廃棄ロスが出にくい設計です。
               </li>
             </ul>
           </div>

@@ -106,7 +106,7 @@ export default function FlavorSpecModal({ target, onClose }: FlavorSpecModalProp
           )}
 
           {/* 3. 栄養成分（1カップ（100ml）あたり） */}
-          <div className="py-3">
+          <div className="py-3 last:pb-0">
             <dt className="text-brand text-xs font-bold sm:text-sm">
               栄養成分（1カップ（100ml）あたり）
             </dt>
@@ -123,14 +123,6 @@ export default function FlavorSpecModal({ target, onClose }: FlavorSpecModalProp
                   </div>
                 ))}
               </div>
-            </dd>
-          </div>
-
-          {/* 4. 保存方法 */}
-          <div className="py-3 last:pb-0">
-            <dt className="text-brand text-xs font-bold sm:text-sm">保存方法</dt>
-            <dd className="text-ink mt-1 text-[13px] leading-relaxed sm:text-sm">
-              {spec.storageMethod}
             </dd>
           </div>
         </dl>

@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ShieldCheck, ChevronDown, Download } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { submitContact, type ContactState } from "@/app/actions/contact";
 import {
   lookupAddressByZipDigits,
@@ -20,8 +20,7 @@ import {
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "@/app/components/SampleFlavorPicker";
-import DeliveryPreferencePicker from "@/app/components/DeliveryPreferencePicker";
-import { LID_STICKER_SPEC, SHIPPING_REGIONS, type ShippingRegionKey } from "../data/oemSpecs";
+import { SHIPPING_REGIONS, type ShippingRegionKey } from "../data/oemSpecs";
 import {
   subscribeOemIntent,
   type OemSelectableCourse,
@@ -34,7 +33,6 @@ const initialState: ContactState = {
 };
 
 type OemTab = "oem" | "sample";
-type AllergenStatus = "checking" | "free_confirmed" | "contains_or_unknown" | "none_seal_only";
 
 const LINE_URL = "https://lin.ee/OnsWAWw2";
 
@@ -46,34 +44,6 @@ const COURSE_CHOICES: {
   { id: "seal_only", title: "① 天面シールご支給（カップ）", badge: "開発費 0円・60個〜" },
   { id: "custom_recipe", title: "② ご指定食材でレシピ開発", badge: "3万円・カップ/バルク対応" },
   { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
-];
-
-const FORMAT_CHOICES: {
-  id: OemSelectableFormat;
-  label: string;
-}[] = [
-  { id: "bulk", label: "2L業務用バルク（6L〜）" },
-  { id: "cup", label: "100ml個食カップ（60個〜）" },
-  { id: "both", label: "両方検討・未定" },
-];
-
-const QUICK_MEMO_CHIPS = [
-  {
-    label: "＋ 天面シール支給カップの見積り希望",
-    text: "プラン①（天面シールご支給のオリジナルカップ・開発費0円）でのお見積りと進め方を相談したいです。",
-  },
-  {
-    label: "＋ 海外ゲスト・アレルギー対応で検討",
-    text: "海外のお客様（ヴィーガン・GF）や乳・卵・小麦アレルギー対応のデザートとして検討しています。",
-  },
-  {
-    label: "＋ 果物・特産品でレシピ開発したい",
-    text: "ご指定の果物・特産品を使った専用レシピ開発（プラン②・カップ／2Lバルク）を検討しています。",
-  },
-  {
-    label: "＋ お茶・焙煎コーヒーで開発したい",
-    text: "茶葉・焙煎コーヒーを使った専用レシピ開発（プラン②）を検討しています。",
-  },
 ];
 
 const inputClasses =
@@ -158,14 +128,9 @@ export default function OemContactSection() {
   );
   const [postalCode, setPostalCode] = useState<string>("");
   const [address, setAddress] = useState<string>("");
+  const [receiveNote, setReceiveNote] = useState<string>("");
   const [ingredientName, setIngredientName] = useState<string>("");
-  const [ingredientState, setIngredientState] = useState<string>("");
-  const [desiredTiming, setDesiredTiming] = useState<string>("");
   const [oemRegionLabel, setOemRegionLabel] = useState<string>("");
-  const [expectedLotMemo, setExpectedLotMemo] = useState<string>("");
-  const [allergenStatus, setAllergenStatus] = useState<AllergenStatus>(
-    initCourse === "seal_only" ? "none_seal_only" : "checking"
-  );
   const [tasteMemo, setTasteMemo] = useState<string>("");
 
   const isHydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
@@ -246,15 +211,10 @@ export default function OemContactSection() {
     if (!fd.get("requestId")) {
       fd.set("requestId", activeRequestId || createRequestId());
     }
-    if (activeTab === "oem") {
-      const extraParts: string[] = [];
-      if (oemRegionLabel) extraParts.push(`【お届け先エリア】${oemRegionLabel}`);
-      if (expectedLotMemo.trim()) extraParts.push(`【想定数量・希望味】${expectedLotMemo.trim()}`);
-      if (extraParts.length > 0) {
-        const cur = String(fd.get("tasteImage") ?? "").trim();
-        const prefix = extraParts.join(" ／ ");
-        fd.set("tasteImage", cur ? `${prefix}\n${cur}`.slice(0, 1000) : prefix.slice(0, 1000));
-      }
+    if (activeTab === "oem" && oemRegionLabel) {
+      const cur = String(fd.get("tasteImage") ?? "").trim();
+      const prefix = `【お届け先エリア】${oemRegionLabel}`;
+      fd.set("tasteImage", cur ? `${prefix}\n${cur}`.slice(0, 1000) : prefix);
     }
     formAction(fd);
   };
@@ -265,13 +225,9 @@ export default function OemContactSection() {
   ) => {
     setSelectedCourse(nextCourse);
     if (nextCourse === "seal_only") {
-      setAllergenStatus("none_seal_only");
       setSelectedFormat("cup");
-    } else {
-      setAllergenStatus((prev) => (prev === "none_seal_only" ? "checking" : prev));
-      if (explicitFormat) {
-        setSelectedFormat(explicitFormat);
-      }
+    } else if (explicitFormat) {
+      setSelectedFormat(explicitFormat);
     }
   };
 
@@ -332,23 +288,14 @@ export default function OemContactSection() {
     setAddress((prev) => mergeZipPrefixIntoAddress(prev, hit.prefecture, hit.city, hit.town));
   };
 
-  const appendMemoChip = (snippet: string) => {
-    setTasteMemo((prev) => {
-      if (prev.includes(snippet)) return prev;
-      return prev.trim() ? `${prev.trim()}\n${snippet}` : snippet;
-    });
-  };
-
   const defaultOrigin = pathname?.startsWith("/oem/plan") ? "oem_plan" : "oem_lp";
   const originSource = rawSrcParam || defaultOrigin;
   const resolvedSource = `${originSource}:${activeTab}`.slice(0, 100);
 
   const summaryBanner =
     activeTab === "sample"
-      ? "商品代 0円（クール便送料のみ着払い）・原則お申し込みの翌日に発送します。"
-      : selectedCourse === "seal_only"
-        ? "通常2〜3営業日以内に、お客様専用の概算お見積り・条件確認ページをメールでお送りします。"
-        : "通常2〜3営業日以内に、レシピ開発のご提案とお見積りページをメールでお送りします。";
+      ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円）・原則翌日発送"
+      : "通常2〜3営業日以内に、お見積り・進行内容をまとめた「貴店専用の進行ページ」をメールでご案内します。";
 
   return (
     <section id="contact-form" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
@@ -358,7 +305,7 @@ export default function OemContactSection() {
             無料相談・お見積り ／ <span className="whitespace-nowrap">6個試食サンプル申込</span>
           </h2>
           <p className="text-ink-light mt-2 text-sm leading-relaxed sm:text-[15px]">
-            数量や食材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、お客様専用のご提案・お見積りページをご案内します。
+            数量や食材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、貴店専用の進行・お見積りページをご案内します。
           </p>
         </div>
 
@@ -383,38 +330,16 @@ export default function OemContactSection() {
 
               {state.formType === "oem" && (
                 <div className="mt-5 rounded-2xl border border-gray-200 bg-[#faf8f4] p-4 text-xs leading-relaxed">
-                  <p className="text-ink font-bold">今後の流れ（3ステップ）</p>
+                  <p className="text-ink font-bold">今後の流れ</p>
                   <ol className="text-ink-light mt-2 list-decimal space-y-1 pl-4">
                     <li>
-                      通常2〜3営業日以内に、<strong>お客様専用のご提案・お見積り確認ページ</strong>
+                      通常2〜3営業日以内に、<strong>貴店専用の進行・お見積り確認ページ</strong>
                       をメールでご案内します。
                     </li>
                     <li>
-                      内容をご確認のうえ、専用ページ上で1タップ合意いただくと、丸シール手配（プラン①）または1.5L試作（プラン②）へ進みます。
-                    </li>
-                    <li>
-                      天面丸シールの入稿用テンプレートは下記からも今すぐダウンロードいただけます。
+                      レシピ確定までのやり取り（試作サンプル2回までのご確認）や、丸シール型紙（.ai）・制作ガイドPDFのダウンロードも、すべてその専用ページ1つで進められます。
                     </li>
                   </ol>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <a
-                      href={LID_STICKER_SPEC.guidePdfHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-brand border-brand/30 inline-flex items-center gap-1 rounded-full border bg-white px-3 py-1.5 font-bold"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      {LID_STICKER_SPEC.guidePdfLabel}
-                    </a>
-                    <a
-                      href={LID_STICKER_SPEC.aiTemplateHref}
-                      download
-                      className="text-brand border-brand/30 inline-flex items-center gap-1 rounded-full border bg-white px-3 py-1.5 font-bold"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      {LID_STICKER_SPEC.aiTemplateLabel}
-                    </a>
-                  </div>
                 </div>
               )}
             </div>
@@ -488,72 +413,50 @@ export default function OemContactSection() {
                 )}
 
                 {activeTab === "oem" && (
-                  <>
-                    <div>
-                      <span className="text-ink mb-2 block text-sm font-bold">
-                        気になるプラン（後から変更OK）
-                      </span>
-                      <input type="hidden" name="oemCourse" value={selectedCourse} />
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                        {COURSE_CHOICES.map((c) => {
-                          const active = selectedCourse === c.id;
-                          return (
-                            <button
-                              key={c.id}
-                              type="button"
-                              onClick={() => applyCourseSelection(c.id)}
-                              className={`flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border px-3.5 py-2 text-left transition-all ${
-                                active
-                                  ? "border-brand bg-brand/8 text-ink ring-brand/20 ring-2"
-                                  : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
-                              }`}
-                            >
-                              <span className="text-xs font-bold">{c.title}</span>
-                              <span className="text-brand mt-0.5 text-[11px] font-bold">
-                                {c.badge}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
+                  <div>
+                    <span className="text-ink mb-2 block text-sm font-bold">
+                      気になるプラン（未定でもOK）
+                    </span>
+                    <input type="hidden" name="oemCourse" value={selectedCourse} />
+                    <input
+                      type="hidden"
+                      name="packageFormat"
+                      value={selectedCourse === "seal_only" ? "cup" : selectedFormat}
+                    />
+                    <input
+                      type="hidden"
+                      name="allergenStatus"
+                      value={selectedCourse === "seal_only" ? "none_seal_only" : "checking"}
+                    />
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {COURSE_CHOICES.map((c) => {
+                        const active = selectedCourse === c.id;
+                        return (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => applyCourseSelection(c.id)}
+                            className={`flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border px-3.5 py-2 text-left transition-all ${
+                              active
+                                ? "border-brand bg-brand/8 text-ink ring-brand/20 ring-2"
+                                : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
+                            }`}
+                          >
+                            <span className="text-xs font-bold">{c.title}</span>
+                            <span className="text-brand mt-0.5 text-[11px] font-bold">
+                              {c.badge}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
-
-                    <div>
-                      <span className="text-ink mb-2 block text-sm font-bold">
-                        ご希望の納品形態
-                      </span>
-                      <input type="hidden" name="packageFormat" value={selectedFormat} />
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                        {FORMAT_CHOICES.map((f) => {
-                          const disabled = selectedCourse === "seal_only" && f.id === "bulk";
-                          const active = selectedFormat === f.id;
-                          return (
-                            <button
-                              key={f.id}
-                              type="button"
-                              disabled={disabled}
-                              onClick={() => setSelectedFormat(f.id)}
-                              className={`min-h-11 rounded-xl border px-3 py-2 text-xs font-bold transition-all ${
-                                disabled
-                                  ? "cursor-not-allowed border-gray-100 bg-gray-50 text-gray-400"
-                                  : active
-                                    ? "border-brand bg-brand/8 text-brand ring-brand/20 cursor-pointer ring-2"
-                                    : "cursor-pointer border-gray-200 bg-white text-gray-600 hover:border-gray-300"
-                              }`}
-                            >
-                              {f.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </>
+                  </div>
                 )}
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field
                     id="companyName"
-                    label="会社名・施設名・屋号"
+                    label="店舗・施設・会社名"
                     required
                     error={state.errors?.companyName}
                   >
@@ -590,7 +493,11 @@ export default function OemContactSection() {
                   </Field>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div
+                  className={
+                    activeTab === "sample" ? "grid grid-cols-1 gap-4 sm:grid-cols-2" : "block"
+                  }
+                >
                   <Field id="email" label="メールアドレス" required error={state.errors?.email}>
                     <input
                       type="email"
@@ -606,255 +513,133 @@ export default function OemContactSection() {
                     />
                   </Field>
 
-                  <Field
-                    id="phone"
-                    label={activeTab === "sample" ? "お電話番号（配送伝票用）" : "お電話番号"}
-                    required={activeTab === "sample"}
-                    error={state.errors?.phone}
-                  >
-                    <input
-                      type="tel"
+                  {activeTab === "sample" ? (
+                    <Field
                       id="phone"
-                      name="phone"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      onBlur={handlePhoneBlur}
-                      autoComplete="tel"
-                      inputMode="tel"
-                      disabled={isPending}
-                      placeholder="092-000-0000"
-                      className={`${inputClasses} ${state.errors?.phone ? errorClasses : ""}`}
+                      label="電話番号（配送伝票用）"
+                      required
+                      error={state.errors?.phone}
+                    >
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        onBlur={handlePhoneBlur}
+                        autoComplete="tel"
+                        inputMode="tel"
+                        disabled={isPending}
+                        placeholder="090-1234-5678"
+                        className={`${inputClasses} ${state.errors?.phone ? errorClasses : ""}`}
+                      />
+                    </Field>
+                  ) : (
+                    phone && <input type="hidden" name="phone" value={phone} />
+                  )}
+                </div>
+
+                <div className={activeTab === "oem" ? "space-y-5" : "hidden"}>
+                  {selectedCourse === "custom_recipe" && (
+                    <Field
+                      id="ingredientName"
+                      label="使いたい食材"
+                      error={state.errors?.ingredientName}
+                    >
+                      <input
+                        type="text"
+                        id="ingredientName"
+                        name="ingredientName"
+                        value={ingredientName}
+                        onChange={(e) => setIngredientName(e.target.value)}
+                        disabled={isPending || activeTab !== "oem"}
+                        placeholder="例：当園のいちご、焙煎ほうじ茶、ゆず果汁など"
+                        className={inputClasses}
+                      />
+                    </Field>
+                  )}
+
+                  <Field
+                    id="tasteImage"
+                    label="ご相談内容・気になること"
+                    hint="予定数量や気になる味など、1行だけでも大丈夫です（未定でもそのまま送信いただけます）。"
+                    error={state.errors?.tasteImage}
+                  >
+                    <textarea
+                      id="tasteImage"
+                      name="tasteImage"
+                      rows={3}
+                      value={tasteMemo}
+                      onChange={(e) => setTasteMemo(e.target.value)}
+                      disabled={isPending || activeTab !== "oem"}
+                      placeholder="例：売店用のオリジナルカップを検討しています。数量やスケジュールはまだ未定です。"
+                      className={inputClasses}
                     />
                   </Field>
                 </div>
 
-                {activeTab === "oem" ? (
-                  <>
-                    {selectedCourse === "seal_only" ? (
-                      <input type="hidden" name="allergenStatus" value="none_seal_only" />
-                    ) : (
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <Field
-                          id="ingredientName"
-                          label="使いたい食材（ざっくりでOK）"
-                          error={state.errors?.ingredientName}
-                        >
-                          <input
-                            type="text"
-                            id="ingredientName"
-                            name="ingredientName"
-                            value={ingredientName}
-                            onChange={(e) => setIngredientName(e.target.value)}
-                            disabled={isPending}
-                            placeholder="例：当園のいちご、焙煎ほうじ茶、ゆず果汁等"
-                            className={inputClasses}
-                          />
-                        </Field>
+                <div className={activeTab === "sample" ? "space-y-5" : "hidden"}>
+                  <SampleFlavorPicker
+                    disabled={isPending || activeTab !== "sample"}
+                    error={state.errors?.sampleFlavors}
+                  />
 
-                        <Field
-                          id="allergenStatus"
-                          label="食材の「卵・乳・小麦」混入有無"
-                          error={state.errors?.allergenStatus}
-                        >
-                          <select
-                            id="allergenStatus"
-                            name="allergenStatus"
-                            value={allergenStatus}
-                            onChange={(e) => setAllergenStatus(e.target.value as AllergenStatus)}
-                            disabled={isPending}
-                            className={inputClasses}
-                          >
-                            <option value="checking">後ほど原材料・規格書で確認する</option>
-                            <option value="free_confirmed">
-                              素材・加工場所ともに卵・乳・小麦を含まない
-                            </option>
-                            <option value="contains_or_unknown">
-                              卵・乳・小麦を含む可能性がある／不明（要相談）
-                            </option>
-                            {selectedCourse !== "custom_recipe" && (
-                              <option value="none_seal_only">
-                                素材の持ち込みなし（シール変更のみ）
-                              </option>
-                            )}
-                          </select>
-                        </Field>
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <Field id="oemRegion" label="お届け先エリア（送料お見積り用）">
-                        <select
-                          id="oemRegion"
-                          value={oemRegionLabel}
-                          onChange={(e) => setOemRegionLabel(e.target.value)}
-                          disabled={isPending}
-                          className={inputClasses}
-                        >
-                          <option value="">エリアを選択（任意）</option>
-                          {SHIPPING_REGIONS.map((r) => (
-                            <option key={r.key} value={r.label}>
-                              {r.label}
-                            </option>
-                          ))}
-                        </select>
-                      </Field>
-
-                      <Field id="expectedLotMemo" label="想定ロット・気になる味">
-                        <input
-                          type="text"
-                          id="expectedLotMemo"
-                          value={expectedLotMemo}
-                          onChange={(e) => setExpectedLotMemo(e.target.value)}
-                          disabled={isPending}
-                          placeholder={
-                            selectedFormat === "bulk"
-                              ? "例：2Lバルク 6L〜12Lほど"
-                              : "例：カップ120個（抹茶・バニラ各60個）"
-                          }
-                          className={inputClasses}
-                        />
-                      </Field>
-                    </div>
-
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <Field
-                      id="tasteImage"
-                      label="ご相談メモ・ご希望内容"
-                      hint="予定数量・希望フレーバー・お見積り希望など、1行だけでも大丈夫です。"
-                      error={state.errors?.tasteImage}
+                      id="postalCode"
+                      label="郵便番号"
+                      required
+                      error={state.errors?.postalCode}
                     >
-                      <div className="mb-2.5 flex flex-wrap gap-1.5">
-                        {QUICK_MEMO_CHIPS.map((chip) => (
-                          <button
-                            key={chip.label}
-                            type="button"
-                            onClick={() => appendMemoChip(chip.text)}
-                            className="hover:border-brand hover:text-brand cursor-pointer rounded-full border border-gray-200 bg-white px-3 py-1 text-[11px] font-bold text-gray-600 transition-colors"
-                          >
-                            {chip.label}
-                          </button>
-                        ))}
-                      </div>
-                      <textarea
-                        id="tasteImage"
-                        name="tasteImage"
-                        rows={3}
-                        value={tasteMemo}
-                        onChange={(e) => setTasteMemo(e.target.value)}
-                        disabled={isPending}
-                        placeholder="例：まずは抹茶・バニラココナッツ各60個でオリジナルロゴカップの見積もりを知りたいです。"
-                        className={inputClasses}
+                      <input
+                        type="text"
+                        id="postalCode"
+                        name="postalCode"
+                        value={postalCode}
+                        onChange={handlePostalCodeChange}
+                        onBlur={handlePostalCodeBlur}
+                        autoComplete="postal-code"
+                        inputMode="numeric"
+                        disabled={isPending || activeTab !== "sample"}
+                        placeholder="810-0022"
+                        className={`${inputClasses} ${state.errors?.postalCode ? errorClasses : ""}`}
                       />
                     </Field>
-
-                    <details className="group rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5">
-                      <summary className="text-ink-light flex cursor-pointer list-none items-center justify-between text-xs font-bold [&::-webkit-details-marker]:hidden">
-                        <span>
-                          ＋ 素材の状態・販売希望時期も伝える
-                          <span className="whitespace-nowrap">（任意）</span>
-                        </span>
-                        <ChevronDown
-                          className="text-brand h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
-                          aria-hidden="true"
-                        />
-                      </summary>
-
-                      <div className="mt-4 space-y-4 border-t border-gray-100 pt-4">
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          {selectedCourse !== "seal_only" && (
-                            <Field
-                              id="ingredientState"
-                              label="素材の状態・保管温度"
-                              error={state.errors?.ingredientState}
-                            >
-                              <input
-                                type="text"
-                                id="ingredientState"
-                                name="ingredientState"
-                                value={ingredientState}
-                                onChange={(e) => setIngredientState(e.target.value)}
-                                disabled={isPending}
-                                placeholder="例：冷凍ピューレ、常温パウダーなど"
-                                className={inputClasses}
-                              />
-                            </Field>
-                          )}
-
-                          <Field
-                            id="desiredTiming"
-                            label="販売開始のご希望時期"
-                            error={state.errors?.desiredTiming}
-                          >
-                            <input
-                              type="text"
-                              id="desiredTiming"
-                              name="desiredTiming"
-                              value={desiredTiming}
-                              onChange={(e) => setDesiredTiming(e.target.value)}
-                              disabled={isPending}
-                              placeholder="例：来月下旬ごろ ／ 時期は未定"
-                              className={inputClasses}
-                            />
-                          </Field>
-                        </div>
-                      </div>
-                    </details>
-                  </>
-                ) : (
-                  <>
-                    <div className="rounded-2xl bg-white p-4 text-xs leading-relaxed text-gray-600">
-                      まずは既存11種（6個・
-                      <strong>商品代無料／クール便送料のみ着払い</strong>
-                      ）で米粉製法の口どけをお確かめいただけます。
-                    </div>
-
-                    <SampleFlavorPicker disabled={isPending} error={state.errors?.sampleFlavors} />
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="sm:col-span-2">
                       <Field
-                        id="postalCode"
-                        label="郵便番号"
+                        id="address"
+                        label="お届け先ご住所"
                         required
-                        error={state.errors?.postalCode}
+                        error={state.errors?.address}
                       >
                         <input
                           type="text"
-                          id="postalCode"
-                          name="postalCode"
-                          value={postalCode}
-                          onChange={handlePostalCodeChange}
-                          onBlur={handlePostalCodeBlur}
-                          autoComplete="postal-code"
-                          inputMode="numeric"
-                          disabled={isPending}
-                          placeholder="810-0022"
-                          className={`${inputClasses} ${state.errors?.postalCode ? errorClasses : ""}`}
+                          id="address"
+                          name="address"
+                          value={address}
+                          onChange={(e) => setAddress(e.target.value)}
+                          autoComplete="street-address"
+                          disabled={isPending || activeTab !== "sample"}
+                          placeholder="都道府県・市区町村・番地・建物名"
+                          className={`${inputClasses} ${state.errors?.address ? errorClasses : ""}`}
                         />
                       </Field>
-                      <div className="sm:col-span-2">
-                        <Field
-                          id="address"
-                          label="お届け先ご住所"
-                          required
-                          error={state.errors?.address}
-                        >
-                          <input
-                            type="text"
-                            id="address"
-                            name="address"
-                            value={address}
-                            onChange={(e) => setAddress(e.target.value)}
-                            autoComplete="street-address"
-                            disabled={isPending}
-                            placeholder="都道府県・市区町村・番地"
-                            className={`${inputClasses} ${state.errors?.address ? errorClasses : ""}`}
-                          />
-                        </Field>
-                      </div>
                     </div>
+                  </div>
 
-                    <DeliveryPreferencePicker disabled={isPending} />
-                  </>
-                )}
+                  <Field id="receiveNote" label="受取時の連絡事項">
+                    <input
+                      type="text"
+                      id="receiveNote"
+                      name="receiveNote"
+                      value={receiveNote}
+                      onChange={(e) => setReceiveNote(e.target.value)}
+                      disabled={isPending || activeTab !== "sample"}
+                      placeholder="例：火曜定休・午前中受取希望・厨房口納品など"
+                      className={inputClasses}
+                    />
+                  </Field>
+                </div>
 
                 <button
                   type="submit"
@@ -865,9 +650,9 @@ export default function OemContactSection() {
                     ? "送信しています..."
                     : activeTab === "oem"
                       ? selectedCourse === "seal_only"
-                        ? "プラン①でお見積り・事前相談を申し込む →"
-                        : "無料で事前相談・ご提案を受け取る →"
-                      : "無料サンプル（6個）を申し込む →"}
+                        ? "プラン①でお見積り・事前相談を申し込む"
+                        : "無料で事前相談・お見積りを申し込む"
+                      : "試食サンプル6個を申し込む"}
                 </button>
 
                 <div className="text-ink-muted flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs">
@@ -875,7 +660,7 @@ export default function OemContactSection() {
                     <ShieldCheck className="text-brand h-3.5 w-3.5" aria-hidden="true" />
                     {activeTab === "oem"
                       ? "ご相談・お見積り無料（通常2〜3営業日以内にご返信）"
-                      : "商品代 0円・クール便送料のみ着払い（原則翌日発送）"}
+                      : "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,205円・原則翌日発送）"}
                   </span>
                 </div>
               </form>
@@ -883,7 +668,7 @@ export default function OemContactSection() {
           )}
 
           <div className="mt-7 border-t border-gray-200 pt-6 text-center">
-            <p className="text-ink-muted text-xs">公式LINEからのご質問・規格書送付も可能です</p>
+            <p className="text-ink-muted text-xs">公式LINEからのご質問も可能です</p>
             <a
               href={LINE_URL}
               target="_blank"

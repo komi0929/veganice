@@ -3,8 +3,8 @@ import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
   "乳・卵・小麦・白砂糖不使用（専用工房製）",
-  "4L（1L×4本など）から味を組み合わせて仕入れOK",
-  "100mlカップ（60個〜）・店名ロゴOEMも対応",
+  "業務用バルク 1L ¥2,000・2L ¥4,000（税別・4L〜味自由）",
+  "100mlカップ ¥300（税別・60個〜）・店名ロゴOEMも対応",
 ] as const;
 
 export default function CafeHeroSection() {
@@ -55,7 +55,7 @@ export default function CafeHeroSection() {
               <span aria-hidden="true">→</span>
             </a>
             <p className="text-ink-muted mt-2 text-center font-sans text-[11.5px] sm:text-xs md:text-left">
-              6個無料・送料のみ着払い・原則お申し込みの翌日に発送
+              商品代0円・冷凍便送料のみ着払い（税込1,215〜2,205円）・原則翌日発送
             </p>
           </div>
         </div>

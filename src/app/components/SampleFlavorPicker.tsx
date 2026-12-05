@@ -72,8 +72,8 @@ export default function SampleFlavorPicker({ disabled = false, error }: SampleFl
 
       <div className="mb-2 flex items-center gap-2">
         <span className="text-ink text-sm font-bold">サンプルの味（6個）</span>
-        <span className="text-cta border-cta/30 rounded border px-1.5 py-0.5 text-[10px] font-bold">
-          必須
+        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold text-gray-500">
+          味指定も可
         </span>
       </div>
 
@@ -132,7 +132,7 @@ export default function SampleFlavorPicker({ disabled = false, error }: SampleFl
         <div className="mt-3 rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
             <span className="text-ink-light text-xs">
-              全11種から合計{MAX_SAMPLE_QTY}個まで（同じ味を複数でも可）
+              試したい味だけ選べます（残りはおまかせ・同じ味を複数でも可）
             </span>
             <span className="text-ink text-xs font-bold">
               選択中：{totalSelected} / {MAX_SAMPLE_QTY}個

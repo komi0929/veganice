@@ -11,7 +11,7 @@ const info = {
 export const metadata = pillarMetadata(info);
 
 const sections = [
-  ["menu", "ワッフルや焼き菓子を引き立てる黒子ベース"],
+  ["menu", "ワッフルや焼き菓子を引き立てる味わい"],
   ["retail", "テイクアウト・物販用のオリジナルロゴ100mlカップ"],
   ["development", "こだわりのコーヒー・紅茶・果実を使う味開発"],
 ] as const;
@@ -53,7 +53,7 @@ export default function CafeBakeryOemPage() {
       ctaText="合わせたい焼き菓子やドリンク、物販の予定、使いたい原料がある場合はその種類をお知らせください。"
     >
       <section id="menu" className={pillarCard}>
-        <h2 className={pillarHeading}>ワッフルや焼き菓子を引き立てる黒子ベース</h2>
+        <h2 className={pillarHeading}>ワッフルや焼き菓子を引き立てる味わい</h2>
         <p className="mt-3 leading-relaxed">
           乳脂肪ゼロですっきりした後味に仕上げ、甘酒や白みそなどの発酵素材でコクを出しています。国産米粉の独自製法で、営業中に開閉する業務用冷凍庫でも滑らかさが続きやすい設計です。
         </p>

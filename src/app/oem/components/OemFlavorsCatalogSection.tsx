@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FLAVOR_SPECS } from "@/app/data/flavorSpecs";
 import { dispatchOemIntent } from "../lib/oemInteraction";
 
-type FlavorCategory = "all" | "top6" | "fruit_soy_free" | "soy_base" | "nut_base";
+type FlavorCategory = "all" | "top3" | "fruit_soy_free" | "soy_base" | "nut_base";
 
 interface OemFlavorItem {
   name: string;
@@ -17,9 +17,9 @@ interface OemFlavorItem {
 
 const OEM_FLAVOR_LIST: readonly OemFlavorItem[] = [
   {
-    name: "バニラココナッツ",
-    image: "/images/flavors/vanilla_coconut.png",
-    baseLabel: "豆乳・ココナッツ・白みそ",
+    name: "UMAMIバニラ",
+    image: "/images/flavors/umami_vanilla.png",
+    baseLabel: "豆乳・甘酒・白みそ",
     category: "soy_base",
     popularBadge: "人気 1位",
   },
@@ -33,67 +33,64 @@ const OEM_FLAVOR_LIST: readonly OemFlavorItem[] = [
   {
     name: "ショコラ",
     image: "/images/flavors/chocolate.png",
-    baseLabel: "アーモンドミルク・白みそ",
+    baseLabel: "アーモンドミルク・ココナッツ・白みそ",
     category: "nut_base",
     popularBadge: "人気 3位",
+  },
+  {
+    name: "バニラココナッツ",
+    image: "/images/flavors/vanilla_coconut.png",
+    baseLabel: "豆乳・ココナッツ・白みそ",
+    category: "soy_base",
   },
   {
     name: "ほうじ茶",
     image: "/images/flavors/houjicha.png",
     baseLabel: "豆乳・甘酒・白みそ",
     category: "soy_base",
-    popularBadge: "人気 4位タイ",
-  },
-  {
-    name: "UMAMIバニラ",
-    image: "/images/flavors/umami_vanilla.png",
-    baseLabel: "豆乳・甘酒・白みそ",
-    category: "soy_base",
-    popularBadge: "人気 4位タイ",
   },
   {
     name: "アールグレイ",
     image: "/images/flavors/earl_gray.png",
     baseLabel: "豆乳・白みそ",
     category: "soy_base",
-    popularBadge: "人気 6位",
   },
   {
     name: "マンゴー",
     image: "/images/flavors/mango.png",
-    baseLabel: "果実・ココナッツ（大豆・ナッツ不使用）",
+    baseLabel: "果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "ミックスベリー",
     image: "/images/flavors/berry_mix.png",
-    baseLabel: "果実・ココナッツ（大豆・ナッツ不使用）",
+    baseLabel: "果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "りんご",
     image: "/images/flavors/apple.png",
-    baseLabel: "国産果実・ココナッツ（大豆・ナッツ不使用）",
+    baseLabel: "国産果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "もも",
     image: "/images/flavors/peach.png",
-    baseLabel: "国産果実・ココナッツ（大豆・ナッツ不使用）",
+    baseLabel: "国産果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "ドラゴンフルーツ",
     image: "/images/flavors/dragon_fruit.png",
-    baseLabel: "果実・ココナッツ（大豆・ナッツ不使用）",
+    baseLabel: "果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
 ] as const;
 
 const FILTER_TABS: { id: FlavorCategory; label: string }[] = [
   { id: "all", label: "すべて（11種）" },
-  { id: "top6", label: "人気 TOP6" },
-  { id: "fruit_soy_free", label: "大豆・ナッツ不使用（果実5種）" },
+  { id: "top3", label: "人気 TOP3" },
+  { id: "fruit_soy_free", label: "豆乳・ナッツ不使用（果実5種）" },
   { id: "soy_base", label: "豆乳・発酵ベース（5種）" },
   { id: "nut_base", label: "アーモンドミルク（1種）" },
 ];
@@ -103,7 +100,7 @@ export default function OemFlavorsCatalogSection() {
 
   const filtered = OEM_FLAVOR_LIST.filter((item) => {
     if (filter === "all") return true;
-    if (filter === "top6") return item.popularBadge !== undefined;
+    if (filter === "top3") return item.popularBadge !== undefined;
     return item.category === filter;
   });
 
@@ -175,10 +172,10 @@ export default function OemFlavorsCatalogSection() {
                       )}
                     </div>
                     <p className="text-brand text-[11px] leading-snug font-bold">
-                      {item.baseLabel.includes("（大豆・ナッツ不使用）") ? (
+                      {item.baseLabel.includes("（豆乳・ナッツ不使用）") ? (
                         <>
-                          {item.baseLabel.replace("（大豆・ナッツ不使用）", "")}
-                          <span className="whitespace-nowrap">（大豆・ナッツ不使用）</span>
+                          {item.baseLabel.replace("（豆乳・ナッツ不使用）", "")}
+                          <span className="whitespace-nowrap">（豆乳・ナッツ不使用）</span>
                         </>
                       ) : (
                         item.baseLabel
@@ -223,7 +220,7 @@ export default function OemFlavorsCatalogSection() {
               商品代 0<span className="text-base sm:text-lg">円</span>
             </span>
             <span className="text-ink text-sm font-bold sm:text-base">
-              クール便送料のみご負担（着払い）
+              冷凍便送料のみ着払い（税込1,215〜2,205円・原則翌日発送）
             </span>
           </div>
           <button

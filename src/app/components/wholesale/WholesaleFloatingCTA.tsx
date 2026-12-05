@@ -9,13 +9,20 @@ export default function WholesaleFloatingCTA() {
   useEffect(() => {
     const handleScroll = () => {
       const pastHero = window.scrollY > 480;
-      const contactForm = document.getElementById("contact-form");
+      const contactForm =
+        document.getElementById("sample-form-card") ?? document.getElementById("contact-form");
+      const footerEl = document.querySelector("footer");
       let contactVisible = false;
       if (contactForm) {
         const rect = contactForm.getBoundingClientRect();
-        contactVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        contactVisible = rect.top < window.innerHeight - 60 && rect.bottom > 60;
       }
-      setIsVisible(pastHero && !contactVisible);
+      let footerVisible = false;
+      if (footerEl) {
+        const fRect = footerEl.getBoundingClientRect();
+        footerVisible = fRect.top < window.innerHeight;
+      }
+      setIsVisible(pastHero && !contactVisible && !footerVisible);
     };
 
     handleScroll();
@@ -30,9 +37,9 @@ export default function WholesaleFloatingCTA() {
       <div className="mx-auto flex max-w-lg items-center gap-2 md:mx-0 md:flex-col md:gap-2.5">
         <a
           href="#contact-form"
-          className="bg-cta hover:bg-cta-hover block flex-1 rounded-full px-5 py-3 text-center font-sans text-sm font-bold whitespace-nowrap text-white shadow-md transition-colors md:flex-none md:px-8 md:py-3.5 md:text-base"
+          className="bg-cta hover:bg-cta-hover block flex-1 rounded-full px-4 py-2.5 text-center font-sans text-xs font-bold whitespace-nowrap text-white shadow-md transition-colors sm:text-sm md:flex-none md:px-8 md:py-3.5 md:text-base"
         >
-          {WHOLESALE_FACTS.ctaLabel}
+          {WHOLESALE_FACTS.ctaLabel}（送料着払い）
         </a>
         <a
           href={WHOLESALE_FACTS.lineUrl}

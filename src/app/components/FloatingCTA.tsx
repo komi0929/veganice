@@ -10,16 +10,22 @@ export default function FloatingCTA() {
     const handleScroll = () => {
       const contactForm =
         document.getElementById("sample-form-card") ?? document.getElementById("contact-form");
+      const footerEl = document.querySelector("footer");
       const pastHero = window.scrollY > 320;
 
-      // フォーム本体が画面内に見えていたらCTAを隠す
+      // フォーム本体またはフッターが画面内に見えていたらCTAを隠す
       let contactVisible = false;
       if (contactForm) {
         const rect = contactForm.getBoundingClientRect();
-        contactVisible = rect.top < window.innerHeight - 80 && rect.bottom > 80;
+        contactVisible = rect.top < window.innerHeight - 60 && rect.bottom > 60;
+      }
+      let footerVisible = false;
+      if (footerEl) {
+        const fRect = footerEl.getBoundingClientRect();
+        footerVisible = fRect.top < window.innerHeight;
       }
 
-      setIsVisible(pastHero && !contactVisible);
+      setIsVisible(pastHero && !contactVisible && !footerVisible);
     };
 
     handleScroll();
@@ -50,9 +56,9 @@ export default function FloatingCTA() {
             <a
               href="#contact-form"
               onClick={scrollToContact}
-              className="bg-cta hover:bg-cta-hover animate-breathe block flex-1 rounded-full px-6 py-3 text-center font-sans text-sm font-bold whitespace-nowrap text-white shadow-sm transition-all hover:shadow-md md:flex-none md:px-10 md:py-3.5 md:text-base"
+              className="bg-cta hover:bg-cta-hover animate-breathe block flex-1 rounded-full px-5 py-2.5 text-center font-sans text-xs font-bold whitespace-nowrap text-white shadow-sm transition-all hover:shadow-md sm:text-sm md:flex-none md:px-9 md:py-3.5 md:text-base"
             >
-              無料でサンプルを試す
+              試食サンプル6個を申し込む（送料着払い）
             </a>
             <a
               href="https://lin.ee/OnsWAWw2"

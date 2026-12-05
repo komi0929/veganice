@@ -3,11 +3,11 @@
 import {
   useActionState,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type ChangeEvent,
-  type FocusEvent,
   type ReactNode,
 } from "react";
 import Link from "next/link";
@@ -19,7 +19,6 @@ import {
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "../../components/SampleFlavorPicker";
-import DeliveryPreferencePicker from "../../components/DeliveryPreferencePicker";
 
 const initialState: ContactState = {
   success: false,
@@ -49,6 +48,15 @@ const NOTE_CHIPS = [
 const emptySubscribe = () => () => {};
 const getLocationSearchSnapshot = () => window.location.search;
 const getServerLocationSearchSnapshot = () => "";
+const getClientHydrated = () => true;
+const getServerHydrated = () => false;
+
+function createRequestId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
 
 const inputClasses =
   "w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-base text-ink placeholder:text-gray-300 transition-shadow focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none disabled:cursor-not-allowed disabled:opacity-50";
@@ -93,21 +101,110 @@ function LineIcon() {
 export default function DessertContactForm() {
   const [state, formAction, isPending] = useActionState(submitContact, initialState);
   const [activeTab, setActiveTab] = useState<FormType>("sample");
-  const [notesValue, setNotesValue] = useState("");
-  const addressInputRef = useRef<HTMLInputElement>(null);
-  const errorBannerRef = useRef<HTMLDivElement>(null);
-  const lastLookedUpZip = useRef<string>("");
 
   const searchString = useSyncExternalStore(
     emptySubscribe,
     getLocationSearchSnapshot,
     getServerLocationSearchSnapshot
   );
+  const isHydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
+
   const queryParams = new URLSearchParams(searchString);
   const customerToken = queryParams.get("c") ?? "";
   const prefillStore = queryParams.get("store") ?? "";
+  const prefillName = queryParams.get("name") ?? "";
+  const prefillEmail = queryParams.get("email") ?? "";
+  const prefillPhone = queryParams.get("phone") ?? "";
   const channelTag = queryParams.get("s") ?? "";
-  const resolvedSource = channelTag ? `dessert:${channelTag}`.slice(0, 50) : "dessert";
+  const initTabQuery = queryParams.get("tab");
+  const resolvedSource = channelTag
+    ? `dessert:${channelTag}:${activeTab}`.slice(0, 80)
+    : `dessert:${activeTab}`;
+
+  const [companyName, setCompanyName] = useState("");
+  const [contactName, setContactName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [address, setAddress] = useState("");
+  const [receiveNote, setReceiveNote] = useState("");
+  const [notesValue, setNotesValue] = useState("");
+  const [messageValue, setMessageValue] = useState("");
+
+  const [prevSuccess, setPrevSuccess] = useState(false);
+  const [submissionEpoch, setSubmissionEpoch] = useState(0);
+  if (state.success !== prevSuccess) {
+    setPrevSuccess(state.success);
+    if (state.success) {
+      setSubmissionEpoch((n) => n + 1);
+    }
+  }
+
+  const activeRequestId = useMemo(
+    () => (isHydrated ? createRequestId() : ""),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isHydrated, submissionEpoch]
+  );
+
+  const errorBannerRef = useRef<HTMLDivElement>(null);
+  const lastLookedUpZip = useRef<string>("");
+
+  const [prevSearch, setPrevSearch] = useState<string>("");
+  if (searchString !== prevSearch) {
+    setPrevSearch(searchString);
+    if (initTabQuery === "inquiry") {
+      setActiveTab("inquiry");
+    }
+    if (prefillStore && !companyName) setCompanyName(prefillStore);
+    if (prefillName && !contactName) setContactName(prefillName);
+    if (prefillEmail && !email) setEmail(prefillEmail);
+    if (prefillPhone && !phone) {
+      setPhone(normalizeDomesticPhone(prefillPhone) || prefillPhone);
+    }
+  }
+
+  useEffect(() => {
+    const tok = customerToken.trim();
+    if (!tok || tok.length < 16 || tok.startsWith("lead:") || /^IG:|^SS-/i.test(tok)) return;
+    let cancelled = false;
+    const rpcBase = process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/rest/v1/rpc`
+      : "https://bnvudcxlvldrpilhcirr.supabase.co/rest/v1/rpc";
+    const pubKey =
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      "sb_publishable_6OSjYRgADIH8kYj4Jsi66A_WzFxvIRD";
+
+    void fetch(`${rpcBase}/get_oem_prefill_by_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: pubKey },
+      body: JSON.stringify({ p_token: tok }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            store_name?: string | null;
+            contact_name?: string | null;
+            email?: string | null;
+            phone?: string | null;
+          } | null
+        ) => {
+          if (cancelled || !data) return;
+          if (data.store_name) setCompanyName((prev) => prev || String(data.store_name));
+          if (data.contact_name) setContactName((prev) => prev || String(data.contact_name));
+          if (data.email) setEmail((prev) => prev || String(data.email));
+          if (data.phone) {
+            const p = normalizeDomesticPhone(String(data.phone)) || String(data.phone);
+            setPhone((prev) => prev || p);
+          }
+        }
+      )
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [customerToken]);
 
   useEffect(() => {
     if (!state.success && state.message && errorBannerRef.current) {
@@ -115,33 +212,37 @@ export default function DessertContactForm() {
     }
   }, [state]);
 
-  const handlePhoneBlur = (e: FocusEvent<HTMLInputElement>) => {
-    const normalized = normalizeDomesticPhone(e.target.value);
-    if (normalized && normalized !== e.target.value) {
-      e.target.value = normalized;
+  const handleFormAction = (fd: FormData) => {
+    if (!fd.get("requestId")) {
+      fd.set("requestId", activeRequestId || createRequestId());
+    }
+    formAction(fd);
+  };
+
+  const handlePhoneBlur = () => {
+    const normalized = normalizeDomesticPhone(phone);
+    if (normalized && normalized !== phone) {
+      setPhone(normalized);
     }
   };
 
-  const handlePostalCodeBlur = (e: FocusEvent<HTMLInputElement>) => {
-    const { formatted } = normalizePostalCode(e.target.value);
-    if (formatted && formatted !== e.target.value) {
-      e.target.value = formatted;
+  const handlePostalCodeBlur = () => {
+    const { formatted } = normalizePostalCode(postalCode);
+    if (formatted && formatted !== postalCode) {
+      setPostalCode(formatted);
     }
   };
 
   const handlePostalCodeChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const { digits } = normalizePostalCode(e.target.value);
+    const val = e.target.value;
+    setPostalCode(val);
+    const { digits } = normalizePostalCode(val);
     if (digits.length !== 7 || digits === lastLookedUpZip.current) return;
     lastLookedUpZip.current = digits;
 
     const hit = await lookupAddressByZipDigits(digits);
-    if (!hit || !addressInputRef.current) return;
-    addressInputRef.current.value = mergeZipPrefixIntoAddress(
-      addressInputRef.current.value,
-      hit.prefecture,
-      hit.city,
-      hit.town
-    );
+    if (!hit) return;
+    setAddress((prev) => mergeZipPrefixIntoAddress(prev, hit.prefecture, hit.city, hit.town));
   };
 
   const appendNoteChip = (snippet: string) => {
@@ -194,7 +295,7 @@ export default function DessertContactForm() {
       {(prefillStore || customerToken) && (
         <div className="bg-brand/10 text-brand mb-4 rounded-2xl px-4 py-3 text-xs leading-relaxed font-bold">
           {prefillStore ? `${prefillStore} 様、` : ""}
-          ご連絡ありがとうございます。お届け先をご入力いただくだけでサンプル（6個・商品代無料）を手配いたします。
+          ご連絡ありがとうございます。お届け先をご入力の上お申し込みください（商品代0円・冷凍便送料のみ着払い）。
         </div>
       )}
 
@@ -207,7 +308,7 @@ export default function DessertContactForm() {
           onClick={() => setActiveTab("sample")}
           className={tabClass("sample")}
         >
-          サンプルを申し込む
+          試食サンプル6個を申し込む
         </button>
         <button
           type="button"
@@ -220,10 +321,30 @@ export default function DessertContactForm() {
         </button>
       </div>
 
-      <form action={formAction} aria-label="お問い合わせフォーム" className="mt-5 space-y-4">
+      <form
+        action={handleFormAction}
+        aria-label="お問い合わせフォーム"
+        className="relative mt-5 space-y-4"
+      >
         <input type="hidden" name="formType" value={activeTab} />
         <input type="hidden" name="source" value={resolvedSource} />
+        <input type="hidden" name="requestId" value={activeRequestId} />
         {customerToken && <input type="hidden" name="customerToken" value={customerToken} />}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -top-[9999px] -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+        >
+          <label htmlFor="dessert-website-url">Website</label>
+          <input
+            type="text"
+            id="dessert-website-url"
+            name="websiteUrl"
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+          />
+        </div>
 
         {state.message && !state.success && (
           <div ref={errorBannerRef} className="rounded-xl bg-red-50 p-4 text-sm text-red-600">
@@ -231,12 +352,13 @@ export default function DessertContactForm() {
           </div>
         )}
 
-        <Field id="companyName" label="お店の名前" required error={state.errors?.companyName}>
+        <Field id="companyName" label="お店・施設名" required error={state.errors?.companyName}>
           <input
             type="text"
             id="companyName"
             name="companyName"
-            defaultValue={state.fields?.companyName ?? prefillStore}
+            value={companyName}
+            onChange={(e) => setCompanyName(e.target.value)}
             autoComplete="organization"
             disabled={isPending}
             className={`${inputClasses} ${state.errors?.companyName ? errorClasses : ""}`}
@@ -250,7 +372,8 @@ export default function DessertContactForm() {
               type="text"
               id="contactName"
               name="contactName"
-              defaultValue={state.fields?.contactName ?? ""}
+              value={contactName}
+              onChange={(e) => setContactName(e.target.value)}
               autoComplete="name"
               disabled={isPending}
               className={`${inputClasses} ${state.errors?.contactName ? errorClasses : ""}`}
@@ -260,7 +383,7 @@ export default function DessertContactForm() {
 
           <Field
             id="phone"
-            label="電話番号（配送伝票用）"
+            label={activeTab === "sample" ? "電話番号（配送伝票用）" : "折り返し先の電話番号"}
             required={activeTab === "sample"}
             error={state.errors?.phone}
           >
@@ -268,7 +391,8 @@ export default function DessertContactForm() {
               type="tel"
               id="phone"
               name="phone"
-              defaultValue={state.fields?.phone ?? ""}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
               inputMode="tel"
               onBlur={handlePhoneBlur}
@@ -284,7 +408,8 @@ export default function DessertContactForm() {
             type="email"
             id="email"
             name="email"
-            defaultValue={state.fields?.email ?? ""}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
             inputMode="email"
             disabled={isPending}
@@ -293,88 +418,101 @@ export default function DessertContactForm() {
           />
         </Field>
 
-        {activeTab === "sample" && (
-          <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[10rem_1fr]">
-              <Field id="postalCode" label="郵便番号" required error={state.errors?.postalCode}>
-                <input
-                  type="text"
-                  id="postalCode"
-                  name="postalCode"
-                  defaultValue={state.fields?.postalCode ?? ""}
-                  autoComplete="postal-code"
-                  inputMode="numeric"
-                  onChange={handlePostalCodeChange}
-                  onBlur={handlePostalCodeBlur}
-                  disabled={isPending}
-                  className={`${inputClasses} ${state.errors?.postalCode ? errorClasses : ""}`}
-                  placeholder="810-0022"
-                />
-              </Field>
-
-              <Field id="address" label="お届け先の住所" required error={state.errors?.address}>
-                <input
-                  ref={addressInputRef}
-                  type="text"
-                  id="address"
-                  name="address"
-                  defaultValue={state.fields?.address ?? ""}
-                  autoComplete="street-address"
-                  disabled={isPending}
-                  className={`${inputClasses} ${state.errors?.address ? errorClasses : ""}`}
-                  placeholder="都道府県・市区町村・番地・建物名"
-                />
-              </Field>
-            </div>
-
-            <SampleFlavorPicker disabled={isPending} error={state.errors?.sampleFlavors} />
-
-            <DeliveryPreferencePicker disabled={isPending} />
-
-            <Field
-              id="notes"
-              label="お店の業態・試したい使い方・確認したい点"
-              hint="タップで記入例が入ります。原材料や基準のご質問もこちらへどうぞ。"
-            >
-              <div className="mb-2 flex flex-wrap gap-1.5">
-                {NOTE_CHIPS.map((chip) => (
-                  <button
-                    key={chip.label}
-                    type="button"
-                    onClick={() => appendNoteChip(chip.text)}
-                    className="hover:border-brand hover:text-brand cursor-pointer rounded-full border border-gray-200 bg-[#fafaf8] px-2.5 py-1 text-[11px] font-bold text-gray-600 transition-colors"
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-              <textarea
-                id="notes"
-                name="notes"
-                rows={2}
-                value={notesValue}
-                onChange={(e) => setNotesValue(e.target.value)}
-                disabled={isPending}
-                className={`${inputClasses} resize-none`}
-                placeholder="例：定食とカフェのお店です。食後のデザートや100mlカップ販売も検討しています。"
+        <div className={activeTab === "sample" ? "space-y-4" : "hidden"}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[10rem_1fr]">
+            <Field id="postalCode" label="郵便番号" required error={state.errors?.postalCode}>
+              <input
+                type="text"
+                id="postalCode"
+                name="postalCode"
+                value={postalCode}
+                autoComplete="postal-code"
+                inputMode="numeric"
+                onChange={handlePostalCodeChange}
+                onBlur={handlePostalCodeBlur}
+                disabled={isPending || activeTab !== "sample"}
+                className={`${inputClasses} ${state.errors?.postalCode ? errorClasses : ""}`}
+                placeholder="810-0022"
               />
             </Field>
-          </>
-        )}
 
-        {activeTab === "inquiry" && (
+            <Field id="address" label="お届け先の住所" required error={state.errors?.address}>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                autoComplete="street-address"
+                disabled={isPending || activeTab !== "sample"}
+                className={`${inputClasses} ${state.errors?.address ? errorClasses : ""}`}
+                placeholder="都道府県・市区町村・番地・建物名"
+              />
+            </Field>
+          </div>
+
+          <Field id="receiveNote" label="受取時の連絡事項">
+            <input
+              type="text"
+              id="receiveNote"
+              name="receiveNote"
+              value={receiveNote}
+              onChange={(e) => setReceiveNote(e.target.value)}
+              disabled={isPending || activeTab !== "sample"}
+              className={inputClasses}
+              placeholder="例：火曜定休・午前中受取希望・厨房口納品など"
+            />
+          </Field>
+
+          <SampleFlavorPicker
+            disabled={isPending || activeTab !== "sample"}
+            error={state.errors?.sampleFlavors}
+          />
+
+          <Field
+            id="notes"
+            label="お店の業態・試したい使い方・確認したい点"
+            hint="タップで記入例が入ります。原材料や基準のご質問もこちらへどうぞ。"
+          >
+            <div className="mb-2 flex flex-wrap gap-1.5">
+              {NOTE_CHIPS.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  onClick={() => appendNoteChip(chip.text)}
+                  className="hover:border-brand hover:text-brand cursor-pointer rounded-full border border-gray-200 bg-[#fafaf8] px-2.5 py-1 text-[11px] font-bold text-gray-600 transition-colors"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+            <textarea
+              id="notes"
+              name="notes"
+              rows={2}
+              value={notesValue}
+              onChange={(e) => setNotesValue(e.target.value)}
+              disabled={isPending || activeTab !== "sample"}
+              className={`${inputClasses} resize-none`}
+              placeholder="例：定食とカフェのお店です。食後のデザートや100mlカップ販売も検討しています。"
+            />
+          </Field>
+        </div>
+
+        <div className={activeTab === "inquiry" ? "block" : "hidden"}>
           <Field id="message" label="ご相談内容" required error={state.errors?.message}>
             <textarea
               id="message"
               name="message"
               rows={5}
-              defaultValue={state.fields?.message ?? ""}
-              disabled={isPending}
+              value={messageValue}
+              onChange={(e) => setMessageValue(e.target.value)}
+              disabled={isPending || activeTab !== "inquiry"}
               className={`${inputClasses} resize-none ${state.errors?.message ? errorClasses : ""}`}
               placeholder="卸価格や最小ロット、100mlカップ販売・ロゴシールOEM、原材料のご質問などお気軽にご記入ください。"
             />
           </Field>
-        )}
+        </div>
 
         <div className="pt-2">
           <button
@@ -387,21 +525,19 @@ export default function DessertContactForm() {
             {isPending
               ? "送信中…"
               : activeTab === "sample"
-                ? "無料サンプル（6個）を申し込む →"
-                : "送信する →"}
+                ? "試食サンプル6個を申し込む →"
+                : "相談内容を送る →"}
           </button>
           <p className="text-ink-muted mt-2.5 text-center text-xs leading-relaxed">
             {activeTab === "sample"
-              ? "商品代 0円・クール便送料のみ着払い（原則お申し込みの翌日に発送）"
-              : "通常2営業日以内にメールにてご返信いたします"}
+              ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円・原則翌日発送）"
+              : "通常2〜3営業日以内にメールにてご返信いたします"}
           </p>
         </div>
       </form>
 
       <div className="mt-5 border-t border-gray-100 pt-5 text-center">
-        <p className="text-ink-light text-xs">
-          フォーム入力のお時間がない場合は、LINEから一言でも承ります
-        </p>
+        <p className="text-ink-light text-xs">公式LINEからのご質問も承っております</p>
         <a
           href={LINE_URL}
           target="_blank"
@@ -409,7 +545,7 @@ export default function DessertContactForm() {
           className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[#06C755] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#05b34c]"
         >
           <LineIcon />
-          LINEで申し込む・相談する
+          LINEで相談する
         </a>
       </div>
     </div>

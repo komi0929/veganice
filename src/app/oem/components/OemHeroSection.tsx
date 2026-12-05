@@ -66,10 +66,12 @@ export default function OemHeroSection() {
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2">
             <p className="text-ink-light max-w-[65ch] text-sm leading-[1.85] sm:text-[15px]">
               定番フレーバーを使い、天面シールをご支給いただいてカップアイスをつくる
-              <strong className="text-ink font-bold">「外側だけオリジナル（開発費0円）」</strong>
+              <strong className="text-ink font-bold">
+                「外側だけオリジナル（開発費0円・カップ税別286円／個）」
+              </strong>
               と、ご指定の食材をご提供いただき味から開発する
               <strong className="text-ink font-bold">
-                「中身も外もオリジナル（レシピ開発費 30,000円）」
+                「中身も外もオリジナル（レシピ開発費 30,000円・カップ税別286円／2L税別4,000円）」
               </strong>
               の2プランをご用意しています。
             </p>
@@ -89,12 +91,13 @@ export default function OemHeroSection() {
             </ul>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#contact-form"
-                className="bg-cta hover:bg-cta-hover inline-flex min-h-12 items-center justify-center rounded-full px-8 py-3.5 text-sm font-bold whitespace-nowrap text-white transition-colors sm:text-base"
+              <button
+                type="button"
+                onClick={() => dispatchOemIntent({ target: "contact", tab: "oem" })}
+                className="bg-cta hover:bg-cta-hover inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-8 py-3.5 text-sm font-bold whitespace-nowrap text-white transition-colors sm:text-base"
               >
                 無料で相談・見積りする
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={() => dispatchOemIntent({ target: "contact", tab: "sample" })}
@@ -103,6 +106,9 @@ export default function OemHeroSection() {
                 サンプル6個を試す（商品代0円）
               </button>
             </div>
+            <p className="text-ink-muted mt-2 text-xs">
+              ※試食サンプル6個は商品代0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円）・原則翌日発送
+            </p>
           </div>
         </div>
       </div>

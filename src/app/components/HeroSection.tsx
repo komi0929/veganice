@@ -82,34 +82,33 @@ export default function HeroSection() {
           </motion.p>
 
           {/* CTA */}
-          <motion.div variants={itemVariants} className="mt-2 flex flex-wrap items-center gap-3">
+          <motion.div variants={itemVariants} className="mt-2 flex flex-col items-start gap-2">
             <motion.a
               href="#contact-form"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="bg-cta hover:bg-cta-hover inline-block cursor-pointer rounded-full px-10 py-4 text-center text-base font-bold text-white shadow-lg transition-colors sm:text-lg"
             >
-              無料でサンプルを試す
+              試食サンプル6個を申し込む
             </motion.a>
+            <p className="font-sans text-xs text-white/85">
+              商品代0円・冷凍便送料のみ着払い（税込1,215〜2,205円）・原則翌日発送
+            </p>
           </motion.div>
 
-          {/* Trust badges */}
+          {/* Trust badges & Pricing */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/20 pt-5"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/20 pt-5"
           >
-            <span className="font-sans text-xs text-white/70 sm:text-sm">★ HappyCow 5.0</span>
-            <span className="text-white/30" aria-hidden="true">
-              ·
-            </span>
-            <span className="font-sans text-xs text-white/70 sm:text-sm">
-              Google ★4.7（270件以上）
+            <span className="font-sans text-xs font-bold text-white sm:text-sm">
+              業務用 1L ¥2,000・2L ¥4,000（4L〜）／ 100mlカップ ¥300（60個〜）※税別
             </span>
             <span className="text-white/30" aria-hidden="true">
               ·
             </span>
-            <span className="font-sans text-xs text-white/70 sm:text-sm">
-              最小ロット 4L〜（例: 1L×4本）／100mlカップ 60個〜
+            <span className="font-sans text-xs text-white/80 sm:text-sm">
+              直営店 Google ★4.7（270件以上）・HappyCow 5.0
             </span>
           </motion.div>
         </motion.div>

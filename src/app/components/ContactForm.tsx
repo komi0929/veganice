@@ -3,11 +3,11 @@
 import React, {
   useActionState,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type ChangeEvent,
-  type FocusEvent,
 } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -19,7 +19,6 @@ import {
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "./SampleFlavorPicker";
-import DeliveryPreferencePicker from "./DeliveryPreferencePicker";
 
 const initialState: ContactState = {
   success: false,
@@ -47,25 +46,123 @@ const NOTE_CHIPS = [
 const emptySubscribe = () => () => {};
 const getLocationSearchSnapshot = () => window.location.search;
 const getServerLocationSearchSnapshot = () => "";
+const getClientHydrated = () => true;
+const getServerHydrated = () => false;
+
+function createRequestId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
 
 export default function ContactForm() {
   const [state, formAction, isPending] = useActionState(submitContact, initialState);
   const [activeTab, setActiveTab] = useState<FormType>("sample");
-  const [notesValue, setNotesValue] = useState("");
-  const addressInputRef = useRef<HTMLInputElement>(null);
-  const errorBannerRef = useRef<HTMLDivElement>(null);
-  const lastLookedUpZip = useRef<string>("");
 
   const searchString = useSyncExternalStore(
     emptySubscribe,
     getLocationSearchSnapshot,
     getServerLocationSearchSnapshot
   );
+  const isHydrated = useSyncExternalStore(emptySubscribe, getClientHydrated, getServerHydrated);
+
   const queryParams = new URLSearchParams(searchString);
   const customerToken = queryParams.get("c") ?? "";
   const prefillStore = queryParams.get("store") ?? "";
+  const prefillName = queryParams.get("name") ?? "";
+  const prefillEmail = queryParams.get("email") ?? "";
+  const prefillPhone = queryParams.get("phone") ?? "";
   const channelTag = queryParams.get("s") ?? "";
-  const resolvedSource = channelTag ? `home:${channelTag}`.slice(0, 50) : "home";
+  const initTabQuery = queryParams.get("tab");
+  const resolvedSource = channelTag
+    ? `home:${channelTag}:${activeTab}`.slice(0, 80)
+    : `home:${activeTab}`;
+
+  const [companyName, setCompanyName] = useState("");
+  const [contactName, setContactName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [address, setAddress] = useState("");
+  const [receiveNote, setReceiveNote] = useState("");
+  const [notesValue, setNotesValue] = useState("");
+  const [messageValue, setMessageValue] = useState("");
+
+  const [prevSuccess, setPrevSuccess] = useState(false);
+  const [submissionEpoch, setSubmissionEpoch] = useState(0);
+  if (state.success !== prevSuccess) {
+    setPrevSuccess(state.success);
+    if (state.success) {
+      setSubmissionEpoch((n) => n + 1);
+    }
+  }
+
+  const activeRequestId = useMemo(
+    () => (isHydrated ? createRequestId() : ""),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isHydrated, submissionEpoch]
+  );
+
+  const errorBannerRef = useRef<HTMLDivElement>(null);
+  const lastLookedUpZip = useRef<string>("");
+
+  const [prevSearch, setPrevSearch] = useState<string>("");
+  if (searchString !== prevSearch) {
+    setPrevSearch(searchString);
+    if (initTabQuery === "inquiry") {
+      setActiveTab("inquiry");
+    }
+    if (prefillStore && !companyName) setCompanyName(prefillStore);
+    if (prefillName && !contactName) setContactName(prefillName);
+    if (prefillEmail && !email) setEmail(prefillEmail);
+    if (prefillPhone && !phone) {
+      setPhone(normalizeDomesticPhone(prefillPhone) || prefillPhone);
+    }
+  }
+
+  useEffect(() => {
+    const tok = customerToken.trim();
+    if (!tok || tok.length < 16 || tok.startsWith("lead:") || /^IG:|^SS-/i.test(tok)) return;
+    let cancelled = false;
+    const rpcBase = process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/rest/v1/rpc`
+      : "https://bnvudcxlvldrpilhcirr.supabase.co/rest/v1/rpc";
+    const pubKey =
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      "sb_publishable_6OSjYRgADIH8kYj4Jsi66A_WzFxvIRD";
+
+    void fetch(`${rpcBase}/get_oem_prefill_by_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: pubKey },
+      body: JSON.stringify({ p_token: tok }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            store_name?: string | null;
+            contact_name?: string | null;
+            email?: string | null;
+            phone?: string | null;
+          } | null
+        ) => {
+          if (cancelled || !data) return;
+          if (data.store_name) setCompanyName((prev) => prev || String(data.store_name));
+          if (data.contact_name) setContactName((prev) => prev || String(data.contact_name));
+          if (data.email) setEmail((prev) => prev || String(data.email));
+          if (data.phone) {
+            const p = normalizeDomesticPhone(String(data.phone)) || String(data.phone);
+            setPhone((prev) => prev || p);
+          }
+        }
+      )
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [customerToken]);
 
   useEffect(() => {
     if (!state.success && state.message && errorBannerRef.current) {
@@ -73,33 +170,37 @@ export default function ContactForm() {
     }
   }, [state]);
 
-  const handlePhoneBlur = (e: FocusEvent<HTMLInputElement>) => {
-    const normalized = normalizeDomesticPhone(e.target.value);
-    if (normalized && normalized !== e.target.value) {
-      e.target.value = normalized;
+  const handleFormAction = (fd: FormData) => {
+    if (!fd.get("requestId")) {
+      fd.set("requestId", activeRequestId || createRequestId());
+    }
+    formAction(fd);
+  };
+
+  const handlePhoneBlur = () => {
+    const normalized = normalizeDomesticPhone(phone);
+    if (normalized && normalized !== phone) {
+      setPhone(normalized);
     }
   };
 
-  const handlePostalCodeBlur = (e: FocusEvent<HTMLInputElement>) => {
-    const { formatted } = normalizePostalCode(e.target.value);
-    if (formatted && formatted !== e.target.value) {
-      e.target.value = formatted;
+  const handlePostalCodeBlur = () => {
+    const { formatted } = normalizePostalCode(postalCode);
+    if (formatted && formatted !== postalCode) {
+      setPostalCode(formatted);
     }
   };
 
   const handlePostalCodeChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const { digits } = normalizePostalCode(e.target.value);
+    const val = e.target.value;
+    setPostalCode(val);
+    const { digits } = normalizePostalCode(val);
     if (digits.length !== 7 || digits === lastLookedUpZip.current) return;
     lastLookedUpZip.current = digits;
 
     const hit = await lookupAddressByZipDigits(digits);
-    if (!hit || !addressInputRef.current) return;
-    addressInputRef.current.value = mergeZipPrefixIntoAddress(
-      addressInputRef.current.value,
-      hit.prefecture,
-      hit.city,
-      hit.town
-    );
+    if (!hit) return;
+    setAddress((prev) => mergeZipPrefixIntoAddress(prev, hit.prefecture, hit.city, hit.town));
   };
 
   const appendNoteChip = (snippet: string) => {
@@ -178,7 +279,7 @@ export default function ContactForm() {
         </motion.h2>
         <div className="mt-3 flex flex-wrap gap-2 md:justify-center">
           <span className="text-ink inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#fafaf8] px-3 py-1 font-sans text-xs font-bold">
-            <span className="text-brand">①</span> 6個無料サンプルをご試食（送料のみ着払い）
+            <span className="text-brand">①</span> 6個無料サンプルをご試食（冷凍便送料のみ着払い）
           </span>
           <span className="text-ink inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#fafaf8] px-3 py-1 font-sans text-xs font-bold">
             <span className="text-brand">②</span> ご納得後に4L〜味を選んで注文
@@ -195,9 +296,11 @@ export default function ContactForm() {
         className="mx-auto max-w-3xl scroll-mt-20 rounded-2xl border border-gray-100 bg-white shadow-sm"
       >
         {/* タブ切り替え */}
-        <div className="flex border-b border-gray-100">
+        <div className="flex border-b border-gray-100" role="tablist">
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "sample"}
             onClick={() => setActiveTab("sample")}
             className={`flex-1 cursor-pointer px-6 py-4 font-sans text-sm font-bold transition-colors ${
               activeTab === "sample"
@@ -205,10 +308,12 @@ export default function ContactForm() {
                 : "text-ink-light hover:text-ink bg-gray-50"
             }`}
           >
-            無料サンプルを申し込む（6個）
+            試食サンプル6個を申し込む
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "inquiry"}
             onClick={() => setActiveTab("inquiry")}
             className={`flex-1 cursor-pointer px-6 py-4 font-sans text-sm font-bold transition-colors ${
               activeTab === "inquiry"
@@ -224,14 +329,34 @@ export default function ContactForm() {
           {(prefillStore || customerToken) && (
             <div className="bg-brand/10 text-brand mb-6 rounded-2xl px-4 py-3 font-sans text-xs leading-relaxed font-bold">
               {prefillStore ? `${prefillStore} 様、` : ""}
-              ご連絡ありがとうございます。お届け先をご入力いただくだけで無料サンプルを手配いたします。
+              ご連絡ありがとうございます。お届け先をご入力の上お申し込みください（商品代0円・冷凍便送料のみ着払い）。
             </div>
           )}
 
-          <form action={formAction} aria-label="お問い合わせフォーム" className="space-y-5">
+          <form
+            action={handleFormAction}
+            aria-label="お問い合わせフォーム"
+            className="relative space-y-5"
+          >
             <input type="hidden" name="formType" value={activeTab} />
             <input type="hidden" name="source" value={resolvedSource} />
+            <input type="hidden" name="requestId" value={activeRequestId} />
             {customerToken && <input type="hidden" name="customerToken" value={customerToken} />}
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed -top-[9999px] -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+            >
+              <label htmlFor="home-website-url">Website</label>
+              <input
+                type="text"
+                id="home-website-url"
+                name="websiteUrl"
+                tabIndex={-1}
+                autoComplete="off"
+                defaultValue=""
+              />
+            </div>
 
             {state.message && !state.success && (
               <div ref={errorBannerRef} className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
@@ -255,7 +380,8 @@ export default function ContactForm() {
                   type="text"
                   id="companyName"
                   name="companyName"
-                  defaultValue={state.fields?.companyName ?? prefillStore}
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
                   autoComplete="organization"
                   disabled={isPending}
                   className={`${inputClasses} ${state.errors?.companyName ? errorClass : ""}`}
@@ -279,7 +405,8 @@ export default function ContactForm() {
                   type="text"
                   id="contactName"
                   name="contactName"
-                  defaultValue={state.fields?.contactName ?? ""}
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
                   autoComplete="name"
                   disabled={isPending}
                   className={`${inputClasses} ${state.errors?.contactName ? errorClass : ""}`}
@@ -304,7 +431,8 @@ export default function ContactForm() {
                   type="email"
                   id="email"
                   name="email"
-                  defaultValue={state.fields?.email ?? ""}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
                   inputMode="email"
                   disabled={isPending}
@@ -317,7 +445,7 @@ export default function ContactForm() {
               </div>
               <div>
                 <label htmlFor="phone" className="text-ink mb-2 block font-sans text-sm font-bold">
-                  電話番号（配送伝票用）{" "}
+                  {activeTab === "sample" ? "電話番号（配送伝票用）" : "折り返し先の電話番号"}{" "}
                   {activeTab === "sample" ? (
                     <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
                       必須
@@ -332,7 +460,8 @@ export default function ContactForm() {
                   type="tel"
                   id="phone"
                   name="phone"
-                  defaultValue={state.fields?.phone ?? ""}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   autoComplete="tel"
                   inputMode="tel"
                   onBlur={handlePhoneBlur}
@@ -346,130 +475,153 @@ export default function ContactForm() {
               </div>
             </div>
 
-            {/* ── サンプル申込：送付先 ── */}
-            {activeTab === "sample" && (
-              <div className="space-y-5 rounded-xl border border-gray-100 bg-gray-50/50 p-4 sm:p-6">
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-[11rem_1fr]">
-                  <div>
-                    <label
-                      htmlFor="postalCode"
-                      className="text-ink mb-2 block font-sans text-sm font-bold"
-                    >
-                      〒 郵便番号{" "}
-                      <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
-                        必須
-                      </span>
-                    </label>
-                    <input
-                      type="text"
-                      id="postalCode"
-                      name="postalCode"
-                      defaultValue={state.fields?.postalCode ?? ""}
-                      autoComplete="postal-code"
-                      onChange={handlePostalCodeChange}
-                      onBlur={handlePostalCodeBlur}
-                      disabled={isPending}
-                      className={`${inputClasses} ${state.errors?.postalCode ? errorClass : ""}`}
-                      placeholder="810-0022"
-                      inputMode="numeric"
-                    />
-                    {state.errors?.postalCode && (
-                      <p className="mt-1 text-xs text-red-500">{state.errors.postalCode[0]}</p>
-                    )}
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="address"
-                      className="text-ink mb-2 block font-sans text-sm font-bold"
-                    >
-                      お届け先ご住所{" "}
-                      <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
-                        必須
-                      </span>
-                    </label>
-                    <input
-                      ref={addressInputRef}
-                      type="text"
-                      id="address"
-                      name="address"
-                      defaultValue={state.fields?.address ?? ""}
-                      autoComplete="street-address"
-                      disabled={isPending}
-                      className={`${inputClasses} ${state.errors?.address ? errorClass : ""}`}
-                      placeholder="都道府県・市区町村・番地・建物名"
-                    />
-                    {state.errors?.address && (
-                      <p className="mt-1 text-xs text-red-500">{state.errors.address[0]}</p>
-                    )}
-                  </div>
-                </div>
-
-                <SampleFlavorPicker disabled={isPending} error={state.errors?.sampleFlavors} />
-
-                <DeliveryPreferencePicker disabled={isPending} />
-
+            {/* ── サンプル申込：送付先（タブ切替でも状態を保持） ── */}
+            <div
+              className={
+                activeTab === "sample"
+                  ? "space-y-5 rounded-xl border border-gray-100 bg-gray-50/50 p-4 sm:p-6"
+                  : "hidden"
+              }
+            >
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-[11rem_1fr]">
                 <div>
                   <label
-                    htmlFor="notes"
-                    className="text-ink mb-1.5 block font-sans text-sm font-bold"
+                    htmlFor="postalCode"
+                    className="text-ink mb-2 block font-sans text-sm font-bold"
                   >
-                    お店の業態・試したい使い方・確認したい点{" "}
-                    <span className="ml-1 rounded border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-400">
-                      任意
+                    〒 郵便番号{" "}
+                    <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
+                      必須
                     </span>
                   </label>
-                  <div className="mb-2 flex flex-wrap gap-1.5">
-                    {NOTE_CHIPS.map((chip) => (
-                      <button
-                        key={chip.label}
-                        type="button"
-                        onClick={() => appendNoteChip(chip.text)}
-                        className="hover:border-brand hover:text-brand cursor-pointer rounded-full border border-gray-200 bg-white px-2.5 py-1 font-sans text-[11px] font-bold text-gray-600 transition-colors"
-                      >
-                        {chip.label}
-                      </button>
-                    ))}
-                  </div>
-                  <textarea
-                    id="notes"
-                    name="notes"
-                    value={notesValue}
-                    onChange={(e) => setNotesValue(e.target.value)}
-                    disabled={isPending}
-                    rows={2}
-                    className={`${inputClasses} resize-none`}
-                    placeholder="例：カフェ・焼き菓子店です。お菓子の添えアイスや100mlカップ販売も検討しています。"
+                  <input
+                    type="text"
+                    id="postalCode"
+                    name="postalCode"
+                    value={postalCode}
+                    autoComplete="postal-code"
+                    onChange={handlePostalCodeChange}
+                    onBlur={handlePostalCodeBlur}
+                    disabled={isPending || activeTab !== "sample"}
+                    className={`${inputClasses} ${state.errors?.postalCode ? errorClass : ""}`}
+                    placeholder="810-0022"
+                    inputMode="numeric"
                   />
+                  {state.errors?.postalCode && (
+                    <p className="mt-1 text-xs text-red-500">{state.errors.postalCode[0]}</p>
+                  )}
+                </div>
+                <div>
+                  <label
+                    htmlFor="address"
+                    className="text-ink mb-2 block font-sans text-sm font-bold"
+                  >
+                    お届け先ご住所{" "}
+                    <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
+                      必須
+                    </span>
+                  </label>
+                  <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    autoComplete="street-address"
+                    disabled={isPending || activeTab !== "sample"}
+                    className={`${inputClasses} ${state.errors?.address ? errorClass : ""}`}
+                    placeholder="都道府県・市区町村・番地・建物名"
+                  />
+                  {state.errors?.address && (
+                    <p className="mt-1 text-xs text-red-500">{state.errors.address[0]}</p>
+                  )}
                 </div>
               </div>
-            )}
 
-            {/* ── お問い合わせ：メッセージ ── */}
-            {activeTab === "inquiry" && (
               <div>
                 <label
-                  htmlFor="message"
+                  htmlFor="receiveNote"
                   className="text-ink mb-2 block font-sans text-sm font-bold"
                 >
-                  お問い合わせ内容{" "}
-                  <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
-                    必須
+                  受取時の連絡事項{" "}
+                  <span className="ml-1 rounded border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-400">
+                    任意
                   </span>
                 </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  defaultValue={state.fields?.message ?? ""}
-                  disabled={isPending}
-                  rows={5}
-                  className={`${inputClasses} resize-none ${state.errors?.message ? errorClass : ""}`}
-                  placeholder="卸価格や100mlカップ販売・ロゴシールOEM、原材料のご質問など、お気軽にご記入ください。"
+                <input
+                  type="text"
+                  id="receiveNote"
+                  name="receiveNote"
+                  value={receiveNote}
+                  onChange={(e) => setReceiveNote(e.target.value)}
+                  disabled={isPending || activeTab !== "sample"}
+                  className={inputClasses}
+                  placeholder="例：火曜定休・午前中受取希望・厨房口納品など"
                 />
-                {state.errors?.message && (
-                  <p className="mt-1 text-xs text-red-500">{state.errors.message[0]}</p>
-                )}
               </div>
-            )}
+
+              <SampleFlavorPicker
+                disabled={isPending || activeTab !== "sample"}
+                error={state.errors?.sampleFlavors}
+              />
+
+              <div>
+                <label
+                  htmlFor="notes"
+                  className="text-ink mb-1.5 block font-sans text-sm font-bold"
+                >
+                  お店の業態・試したい使い方・確認したい点{" "}
+                  <span className="ml-1 rounded border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-400">
+                    任意
+                  </span>
+                </label>
+                <div className="mb-2 flex flex-wrap gap-1.5">
+                  {NOTE_CHIPS.map((chip) => (
+                    <button
+                      key={chip.label}
+                      type="button"
+                      onClick={() => appendNoteChip(chip.text)}
+                      className="hover:border-brand hover:text-brand cursor-pointer rounded-full border border-gray-200 bg-white px-2.5 py-1 font-sans text-[11px] font-bold text-gray-600 transition-colors"
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  value={notesValue}
+                  onChange={(e) => setNotesValue(e.target.value)}
+                  disabled={isPending || activeTab !== "sample"}
+                  rows={2}
+                  className={`${inputClasses} resize-none`}
+                  placeholder="例：カフェ・焼き菓子店です。お菓子の添えアイスや100mlカップ販売も検討しています。"
+                />
+              </div>
+            </div>
+
+            {/* ── お問い合わせ：メッセージ（タブ切替でも状態を保持） ── */}
+            <div className={activeTab === "inquiry" ? "block" : "hidden"}>
+              <label htmlFor="message" className="text-ink mb-2 block font-sans text-sm font-bold">
+                ご相談内容{" "}
+                <span className="text-cta border-cta/30 ml-1 rounded border px-1.5 py-0.5 text-[10px]">
+                  必須
+                </span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                value={messageValue}
+                onChange={(e) => setMessageValue(e.target.value)}
+                disabled={isPending || activeTab !== "inquiry"}
+                rows={5}
+                className={`${inputClasses} resize-none ${state.errors?.message ? errorClass : ""}`}
+                placeholder="卸価格や100mlカップ販売・ロゴシールOEM、原材料のご質問など、お気軽にご記入ください。"
+              />
+              {state.errors?.message && (
+                <p className="mt-1 text-xs text-red-500">{state.errors.message[0]}</p>
+              )}
+            </div>
 
             {/* 送信ボタン */}
             <div className="pt-2 text-center">
@@ -483,22 +635,20 @@ export default function ContactForm() {
                 {isPending
                   ? "送信中..."
                   : activeTab === "sample"
-                    ? "無料サンプル（6個）を申し込む →"
-                    : "送信する →"}
+                    ? "試食サンプル6個を申し込む →"
+                    : "相談内容を送る →"}
               </button>
               <p className="text-ink-muted mt-3 font-sans text-xs leading-relaxed">
                 {activeTab === "sample"
-                  ? "商品代 0円・ヤマト運輸クール冷凍便の送料のみ着払い（原則お申し込みの翌日に発送）"
-                  : "通常2営業日以内にメールにてご返信いたします"}
+                  ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円・原則翌日発送）"
+                  : "通常2〜3営業日以内にメールにてご返信いたします"}
               </p>
             </div>
           </form>
 
           {/* LINE CTA */}
           <div className="mt-6 border-t border-gray-100 pt-6 text-center">
-            <p className="text-ink-light font-sans text-xs">
-              フォーム入力のお時間がない場合は、LINEから一言お送りいただく形でも承ります
-            </p>
+            <p className="text-ink-light font-sans text-xs">公式LINEからのご質問も承っております</p>
             <a
               href="https://lin.ee/OnsWAWw2"
               target="_blank"
@@ -508,7 +658,7 @@ export default function ContactForm() {
               <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
                 <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
               </svg>
-              LINEで申し込む・相談する
+              LINEで相談する
             </a>
           </div>
         </div>

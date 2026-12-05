@@ -2,6 +2,7 @@ import Image from "next/image";
 import WholesaleFlavorGrid, {
   type WholesaleFlavorGroup,
 } from "@/app/components/wholesale/WholesaleFlavorGrid";
+import ShippingRatesDetails from "@/app/components/ShippingRatesDetails";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const cafeFlavorGroups: WholesaleFlavorGroup[] = [
@@ -12,12 +13,20 @@ const cafeFlavorGroups: WholesaleFlavorGroup[] = [
       {
         displayName: "UMAMIバニラ",
         image: "/images/flavors/umami_vanilla.png",
-        note: "人気No.1。甘酒と白みそのコク",
+        note: "甘酒と白みそのコク",
+        badge: "人気 1位",
       },
       {
         displayName: "抹茶",
         image: "/images/flavors/matcha.png",
         note: "抹茶のほろ苦さに甘酒のコク",
+        badge: "人気 2位",
+      },
+      {
+        displayName: "ショコラ",
+        image: "/images/flavors/chocolate.png",
+        note: "カカオが濃い生チョコのような食感",
+        badge: "人気 3位",
       },
       {
         displayName: "バニラココナッツ",
@@ -33,11 +42,6 @@ const cafeFlavorGroups: WholesaleFlavorGroup[] = [
         displayName: "アールグレイ",
         image: "/images/flavors/earl_gray.png",
         note: "ベルガモットと紅茶の華やかな香り",
-      },
-      {
-        displayName: "ショコラ",
-        image: "/images/flavors/chocolate.png",
-        note: "カカオが濃い生チョコのような食感",
       },
     ],
   },
@@ -84,8 +88,9 @@ const compactTerms = [
     value: "#18（50ml）約20杯＝約100円 ／ #12（80ml）約12杯＝約167円",
   },
   {
-    label: "配送・お支払い",
-    value: "通常5営業日前後で冷凍便発送 ／ 月末締め・翌月末請求書払い（銀行振込）",
+    label: "送料・お支払い",
+    value:
+      "福岡発冷凍便（税込：試食60サイズ ¥1,215〜2,205 ／ 本注文100サイズ ¥1,710〜2,810）・翌月末請求書払い",
   },
   {
     label: "アレルゲン管理",
@@ -165,6 +170,7 @@ export default function CafeFlavorsSection() {
               ))}
             </dl>
           </div>
+          <ShippingRatesDetails className="mt-4 bg-white" />
         </div>
       </div>
     </section>

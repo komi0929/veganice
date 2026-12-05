@@ -6,22 +6,32 @@ import Image from "next/image";
 import { getFlavorSpec } from "@/app/data/flavorSpecs";
 import FlavorSpecModal, { type SelectedFlavorTarget } from "./FlavorSpecModal";
 import { FlavorThumbnail } from "./FlavorThumbnail";
+import ShippingRatesDetails from "./ShippingRatesDetails";
 
 const flavors: {
   name: string;
   story: string;
   image?: string;
   color?: string;
+  badge?: string;
 }[] = [
   {
     name: "UMAMIバニラ",
-    story: "人気No.1。甘酒と白みそのコク",
+    story: "甘酒と白みそのコク",
     image: "/images/flavors/umami_vanilla.png",
+    badge: "人気 1位",
   },
   {
     name: "抹茶",
     story: "抹茶のほろ苦さに甘酒のコク",
     image: "/images/flavors/matcha.png",
+    badge: "人気 2位",
+  },
+  {
+    name: "ショコラ",
+    story: "カカオが濃い生チョコのような食感",
+    image: "/images/flavors/chocolate.png",
+    badge: "人気 3位",
   },
   {
     name: "バニラココナッツ",
@@ -37,11 +47,6 @@ const flavors: {
     name: "アールグレイ",
     story: "ベルガモットと紅茶の華やかな香り",
     image: "/images/flavors/earl_gray.png",
-  },
-  {
-    name: "ショコラ",
-    story: "カカオが濃い生チョコのような食感",
-    image: "/images/flavors/chocolate.png",
   },
   {
     name: "マンゴー",
@@ -82,7 +87,7 @@ const b2bTerms = [
   },
   {
     label: "不使用素材",
-    value: "乳・卵・小麦・白砂糖 不使用（全11種共通・氷菓）",
+    value: "乳・卵・小麦・白砂糖 不使用（全11種共通）",
   },
   {
     label: "アレルゲン管理",
@@ -90,8 +95,9 @@ const b2bTerms = [
       "卵・乳・小麦を持ち込まない専用工房製（持ち込みはナッツ類のみ。味により大豆・アーモンド・もも・りんごを含む）",
   },
   {
-    label: "配送・お支払い",
-    value: "通常5営業日前後でクール冷凍便発送 ／ 納品月の月末締め・翌月末請求書払い（銀行振込）",
+    label: "送料・お支払い",
+    value:
+      "福岡発クール冷凍便（税込：試食60サイズ ¥1,215〜2,205 ／ 本注文100サイズ ¥1,710〜2,810）・翌月末請求書払い",
   },
 ];
 
@@ -153,7 +159,7 @@ export default function ProductsSection() {
                 }}
                 className="group hover:border-brand/40 flex cursor-pointer flex-col items-center rounded-2xl border border-stone-200/80 bg-white p-3.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
               >
-                <div className="relative mb-2.5 aspect-square w-24 overflow-hidden transition-transform duration-200 group-hover:scale-105 sm:w-28">
+                <div className="relative mb-2 aspect-square w-24 overflow-hidden transition-transform duration-200 group-hover:scale-105 sm:w-28">
                   <FlavorThumbnail
                     name={flavor.name}
                     image={flavor.image}
@@ -161,6 +167,11 @@ export default function ProductsSection() {
                     sizes="(max-width: 640px) 104px, 120px"
                   />
                 </div>
+                {flavor.badge ? (
+                  <span className="bg-brand mb-1 inline-flex rounded-full px-2 py-0.5 font-sans text-[10px] font-bold text-white">
+                    {flavor.badge}
+                  </span>
+                ) : null}
                 <h3 className="text-ink font-serif text-sm font-bold whitespace-nowrap sm:text-base">
                   {flavor.name}
                 </h3>
@@ -209,19 +220,22 @@ export default function ProductsSection() {
               </div>
             </div>
 
-            <dl className="divide-y divide-gray-100 lg:col-span-8">
-              {b2bTerms.map((term) => (
-                <div
-                  key={term.label}
-                  className="grid grid-cols-1 gap-0.5 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4"
-                >
-                  <dt className="text-brand font-sans text-xs font-bold">{term.label}</dt>
-                  <dd className="text-ink-light font-sans text-xs leading-relaxed sm:text-[13px]">
-                    {term.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="lg:col-span-8">
+              <dl className="divide-y divide-gray-100">
+                {b2bTerms.map((term) => (
+                  <div
+                    key={term.label}
+                    className="grid grid-cols-1 gap-0.5 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-4"
+                  >
+                    <dt className="text-brand font-sans text-xs font-bold">{term.label}</dt>
+                    <dd className="text-ink-light font-sans text-xs leading-relaxed sm:text-[13px]">
+                      {term.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ShippingRatesDetails className="mt-3" />
+            </div>
           </div>
         </div>
       </div>

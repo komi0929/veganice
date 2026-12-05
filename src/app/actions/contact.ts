@@ -273,6 +273,14 @@ export async function submitContact(
   const resolvedAllergenStatus =
     rawOemCourse === "seal_only" ? "none_seal_only" : rawAllergenInput || "checking";
 
+  const rawSampleMode = (formData.get("sampleMode") as string) || "omakase";
+  const rawSampleFlavors = (formData.get("sampleFlavors") as string) || "[]";
+  const effectiveSampleMode =
+    rawSampleMode === "custom" &&
+    (rawSampleFlavors.trim() === "" || rawSampleFlavors.trim() === "[]")
+      ? "omakase"
+      : rawSampleMode;
+
   const rawData =
     formType === "sample"
       ? {
@@ -290,8 +298,8 @@ export async function submitContact(
           receiveNote: (formData.get("receiveNote") as string) || "",
           notes: formData.get("notes") || undefined,
           customerToken: (formData.get("customerToken") as string) || undefined,
-          sampleMode: (formData.get("sampleMode") as string) || "omakase",
-          sampleFlavors: (formData.get("sampleFlavors") as string) || "[]",
+          sampleMode: effectiveSampleMode,
+          sampleFlavors: rawSampleFlavors,
         }
       : formType === "oem"
         ? {
@@ -584,11 +592,11 @@ export async function submitContact(
   const caseLabel = caseNumber ? `（受付番号：${caseNumber}）` : "";
   const successMessage =
     data.formType === "sample"
-      ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。送料は着払いとなります。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}`
+      ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。クール冷凍便送料は着払い（福岡発60サイズ：税込1,215〜2,205円）となります。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}`
       : data.formType === "oem"
         ? data.oemCourse === "seal_only"
-          ? `OEM（プラン①：フタだけオリジナルロゴ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、丸シール用 .aiテンプレートと概算お見積り・納期目安のご案内をお送りいたします。`
-          : `オリジナルアイス開発の事前ヒアリングを受け付けました${caseLabel}。いただいた内容をもとに、ご希望の素材に合わせた「3つの味の方向性・アレンジ案」と概算お見積りを整理して、通常2〜3営業日以内にご提案いたします。`
+          ? `OEM（プラン①：天面シールご支給カップ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、概算お見積り・納期目安と天面丸シール型紙ダウンロードをまとめた「貴店専用の進行ページ」をメールでご案内いたします。`
+          : `オリジナルアイス開発のご相談を受け付けました${caseLabel}。いただいた内容をもとに、試作（2回まで開発費内）の進め方と概算お見積りをまとめた「貴店専用の進行ページ」を整理して、通常2〜3営業日以内にメールでご案内いたします。`
         : `お問い合わせありがとうございます${caseLabel}。通常2〜3営業日以内に担当者よりご連絡いたします。`;
 
   return {

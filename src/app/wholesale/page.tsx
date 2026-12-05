@@ -9,6 +9,7 @@ import WholesaleFlavorGrid, {
   type WholesaleFlavorGroup,
 } from "@/app/components/wholesale/WholesaleFlavorGrid";
 import WholesaleContactCard from "@/app/components/wholesale/WholesaleContactCard";
+import ShippingRatesDetails from "@/app/components/ShippingRatesDetails";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 import { PRICING_CONSTANTS } from "@/app/oem/data/oemSpecs";
 
@@ -60,12 +61,20 @@ const standardFlavorGroups: WholesaleFlavorGroup[] = [
       {
         displayName: "UMAMIバニラ",
         image: "/images/flavors/umami_vanilla.png",
-        note: "人気No.1。甘酒と白みそのコク",
+        note: "甘酒と白みそのコク",
+        badge: "人気 1位",
       },
       {
         displayName: "抹茶",
         image: "/images/flavors/matcha.png",
         note: "抹茶のほろ苦さに甘酒のコク",
+        badge: "人気 2位",
+      },
+      {
+        displayName: "ショコラ",
+        image: "/images/flavors/chocolate.png",
+        note: "カカオが濃い生チョコのような食感",
+        badge: "人気 3位",
       },
       {
         displayName: "バニラココナッツ",
@@ -81,11 +90,6 @@ const standardFlavorGroups: WholesaleFlavorGroup[] = [
         displayName: "アールグレイ",
         image: "/images/flavors/earl_gray.png",
         note: "ベルガモットと紅茶の華やかな香り",
-      },
-      {
-        displayName: "ショコラ",
-        image: "/images/flavors/chocolate.png",
-        note: "カカオが濃い生チョコのような食感",
       },
     ],
   },
@@ -133,11 +137,12 @@ const termsRows = [
   },
   { label: "1Lあたりの杯数目安", value: WHOLESALE_FACTS.scoopsPerLiter },
   { label: "無料試食サンプル", value: WHOLESALE_FACTS.sampleTerms },
+  { label: "クール冷凍便送料", value: WHOLESALE_FACTS.shippingGuide },
   { label: "お支払い条件", value: WHOLESALE_FACTS.payment },
   { label: "お届け目安", value: WHOLESALE_FACTS.leadTime },
   {
-    label: "保存方法・食品分類",
-    value: `${WHOLESALE_FACTS.storage} ／ 氷菓（食品表示基準上の賞味期限表示義務なし）`,
+    label: "保存・廃棄ロス",
+    value: "冷凍で長期保管でき、期限切れによる廃棄ロスが出にくい仕様です",
   },
   { label: "不使用素材", value: WHOLESALE_FACTS.freeFromAdditivesAndWhiteSugar },
   { label: "アレルゲン管理", value: WHOLESALE_FACTS.allergen },
@@ -279,13 +284,16 @@ export default async function WholesaleBriefPage({ searchParams }: WholesaleBrie
 
             {/* アクション＆相互リンク */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-sans text-xs">
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href="#contact-form"
                   className="bg-cta hover:bg-cta-hover rounded-full px-5 py-2.5 font-bold text-white transition-colors"
                 >
-                  無料試食サンプル（6個）を申し込む ↓
+                  試食サンプル6個を申し込む ↓
                 </a>
+                <span className="text-ink-muted text-[11.5px]">
+                  商品代0円・送料のみ着払い（税込1,215〜2,205円）
+                </span>
                 <Link
                   href="/dessert"
                   className="text-ink-light hover:text-brand rounded-full border border-stone-300 bg-white px-4 py-2.5 font-bold transition-colors"
@@ -345,6 +353,8 @@ export default async function WholesaleBriefPage({ searchParams }: WholesaleBrie
                 ))}
               </dl>
             </div>
+
+            <ShippingRatesDetails defaultOpen className="mt-5" />
           </div>
         </section>
 

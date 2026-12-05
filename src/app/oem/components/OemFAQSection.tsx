@@ -1,12 +1,9 @@
-import type { ReactNode } from "react";
-import { ChevronDown, Download } from "lucide-react";
-import { LID_STICKER_SPEC } from "../data/oemSpecs";
+import { ChevronDown } from "lucide-react";
 
 interface FaqItem {
   id: string;
   q: string;
   answer: string;
-  extra?: ReactNode;
 }
 
 const FAQ_ITEMS: readonly FaqItem[] = [
@@ -18,48 +15,27 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     id: "seal-spec",
-    q: "ご支給する天面シールのサイズやテンプレートはありますか？",
+    q: "ご支給する天面シールの進め方や型紙データはどうなりますか？",
     answer:
-      "正円・直径72mm（塗り足し込み78mm）の丸シールを、ご発注数＋予備5〜10%ご支給いただきます（結露や剥がれを防ぐため、耐水フィルム＋ラミネート加工＋冷凍用強粘着糊を推奨しています。側面の法定一括表示ラベルは当社で作成・貼付します）。入稿用テンプレートは下記からダウンロードいただけます。",
-    extra: (
-      <div className="mt-2.5 flex flex-wrap gap-2">
-        <a
-          href={LID_STICKER_SPEC.guidePdfHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-brand border-brand/30 hover:bg-brand/8 inline-flex items-center gap-1.5 rounded-full border bg-[#fafaf8] px-3.5 py-1.5 text-xs font-bold transition-colors"
-        >
-          <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          {LID_STICKER_SPEC.guidePdfLabel}
-        </a>
-        <a
-          href={LID_STICKER_SPEC.aiTemplateHref}
-          download
-          className="text-brand border-brand/30 hover:bg-brand/8 inline-flex items-center gap-1.5 rounded-full border bg-[#fafaf8] px-3.5 py-1.5 text-xs font-bold transition-colors"
-        >
-          <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          {LID_STICKER_SPEC.aiTemplateLabel}
-        </a>
-      </div>
-    ),
+      "側面の法定一括表示ラベルは当社で作成・貼付しますので、お客様にはフタ用の丸シール（正円・直径72mm）のみご準備いただきます。無料相談をお送りいただいた後、貴店専用の進行ページを発行いたしますので、レシピ確定から丸シールの型紙データ（.ai）・制作ガイドPDFのダウンロードまで、すべてその専用ページ内でスムーズに進めていただけます。",
   },
   {
     id: "plan2-ingredient-and-cost",
-    q: "プラン②（食材ご提供でのレシピ開発）で必要な食材量と費用は？",
+    q: "プラン②（食材ご提供でのレシピ開発）で必要な食材量と試作の進め方は？",
     answer:
-      "ご指定の食材を無償でご支給いただきます（果物ピューレ・果汁なら試作で約400〜800g・量産最小60個／6Lで約1.8〜3.2kg目安、茶葉粉末なら試作40〜90g・量産180〜360g目安）。費用は専用レシピ開発費 30,000円（税別）のほか、試作1回につき原材料費 1,500円（税別）・梱包資材費 200円（税別）・60サイズ冷凍便送料の実費をご負担いただきます（2回目まで追加開発費0円）。※事前に卵・乳・小麦を含まないことを確認できた食材のみお預かりします。",
+      "ご指定の食材を無償でご支給いただきます（果物ピューレ・果汁なら試作で約400〜800g・量産最小60個／6Lで約1.8〜3.2kg目安、茶葉粉末なら試作40〜90g・量産180〜360g目安）。専用レシピ開発費 30,000円（税別）の中で試作サンプルを2回まで作成でき、1回目のご試食後のご意見をもとに2回目の調整試作まで開発費内で対応します（試作1回ごとに原材料費税別1,500円・梱包資材費税別200円・60サイズ冷凍便送料の実費がかかります）。※事前に卵・乳・小麦を含まないことを確認できた食材のみお預かりします。",
   },
   {
     id: "freezer-and-shelf-life",
-    q: "小型の冷凍庫でも保管できますか？賞味期限はありますか？",
+    q: "小型の冷凍庫でも保管できますか？廃棄ロスは出ませんか？",
     answer:
-      "カップ60〜120個（または2Lバルク3本＝6L）は、ヤマト冷凍便100サイズの段ボール1箱に収まる量です。種類別「氷菓（−18℃以下保存）」のため食品表示基準上の賞味期限表示義務はなく、期限切れによる廃棄ロスが出にくい仕様です。",
+      "カップ60〜120個（または2Lバルク3本＝6L）は、ヤマト冷凍便100サイズの段ボール1箱に収まる量です。冷凍で長期間品質が安定して保たれるため、期限切れによる廃棄ロスが出にくい仕様です。",
   },
   {
     id: "allergen-and-soy-free",
     q: "豆乳・ナッツを使わない味や、アレルギー対応はどうなっていますか？",
     answer:
-      "福岡の「卵・乳・小麦を持ち込まない専用工房」で製造しており、全品とも乳・卵・小麦・白砂糖不使用です。定番11種のうち果実系5種（マンゴー・ミックスベリー・りんご・もも・ドラゴンフルーツ）は大豆・ナッツも不使用です（ショコラのみアーモンド使用）。",
+      "福岡の「卵・乳・小麦を持ち込まない専用工房」で製造しており、全品とも乳・卵・小麦・白砂糖不使用です。定番11種のうち果実系5種（マンゴー・ミックスベリー・りんご・もも・ドラゴンフルーツ）は豆乳・ナッツも不使用です（ショコラのみアーモンド使用）。",
   },
   {
     id: "lead-time-and-payment",
@@ -95,7 +71,6 @@ export default function OemFAQSection() {
               </summary>
               <div className="text-ink-light mt-2.5 pl-6 text-xs leading-[1.8] sm:text-sm">
                 <p>{item.answer}</p>
-                {item.extra}
               </div>
             </details>
           ))}

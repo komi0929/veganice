@@ -17,7 +17,7 @@ const QUALITY_POINTS: ReadonlyArray<{
   },
   {
     title: "甘酒・白みそのコクと、軽い後味",
-    body: "日本の発酵素材で深いコクを引き出しつつ、乳脂肪はゼロ。品数の多いコース料理やお食事の後でも重くならずさっぱり召し上がれます。",
+    body: "UMAMIバニラや抹茶・ほうじ茶には甘酒・白みそで深いコクを引き出しつつ、乳脂肪はゼロ。品数の多いコース料理やお食事の後でも重くならずさっぱり召し上がれます。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "国産米と米麹甘酒の発酵素材",
   },
@@ -28,7 +28,7 @@ const QUALITY_POINTS: ReadonlyArray<{
         乳・卵・小麦を持ち込まない<span className="whitespace-nowrap">専用工房</span>
       </>
     ),
-    body: "福岡の専用工房で製造し、白砂糖も不使用です。アレルギーをお持ちの方や海外からのゲストにも安心してお出しいただけます。",
+    body: "福岡の専用工房で製造し、白砂糖も不使用です。乳・卵・小麦アレルギーの方にも安心してお召し上がりいただけ、海外のヴィーガンのお客様にもそのままお出しできます。",
     image: "/images/serving/serving_monaka.jpg",
     imagePosition: "object-[center_72%]",
     alt: "食後デザートや海外のお客様対応にも選ばれるヴィーガンアイス提供例",

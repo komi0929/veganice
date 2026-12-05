@@ -5,12 +5,14 @@ import Link from "next/link";
 import { getFlavorSpec } from "@/app/data/flavorSpecs";
 import FlavorSpecModal, { type SelectedFlavorTarget } from "@/app/components/FlavorSpecModal";
 import { FlavorThumbnail } from "@/app/components/FlavorThumbnail";
+import ShippingRatesDetails from "@/app/components/ShippingRatesDetails";
 
 interface Flavor {
   name: string;
   note: string;
   image?: string;
   color?: string;
+  badge?: string;
 }
 
 const flavorGroups: {
@@ -26,10 +28,22 @@ const flavorGroups: {
     items: [
       {
         name: "UMAMIバニラ",
-        note: "人気No.1。甘酒と白みそのコク",
+        note: "甘酒と白みそのコク",
         image: "/images/flavors/umami_vanilla.png",
+        badge: "人気 1位",
       },
-      { name: "抹茶", note: "抹茶のほろ苦さに甘酒のコク", image: "/images/flavors/matcha.png" },
+      {
+        name: "抹茶",
+        note: "抹茶のほろ苦さに甘酒のコク",
+        image: "/images/flavors/matcha.png",
+        badge: "人気 2位",
+      },
+      {
+        name: "ショコラ",
+        note: "カカオが濃い生チョコのような食感",
+        image: "/images/flavors/chocolate.png",
+        badge: "人気 3位",
+      },
       {
         name: "バニラココナッツ",
         note: "ココナッツが香るさっぱりした甘さ",
@@ -44,11 +58,6 @@ const flavorGroups: {
         name: "アールグレイ",
         note: "ベルガモットと紅茶の華やかな香り",
         image: "/images/flavors/earl_gray.png",
-      },
-      {
-        name: "ショコラ",
-        note: "カカオが濃い生チョコのような食感",
-        image: "/images/flavors/chocolate.png",
       },
     ],
   },
@@ -96,15 +105,16 @@ const specs = [
     label: "杯数目安",
     value: "1Lあたり 約20杯（#18・50ml＝1杯約100円）／ 約12杯（#12・80ml＝1杯約167円）",
   },
-  { label: "不使用素材", value: "乳・卵・小麦・白砂糖 不使用（全11種共通・氷菓）" },
+  { label: "不使用素材", value: "乳・卵・小麦・白砂糖 不使用（全11種共通）" },
   {
     label: "アレルゲン",
     value:
       "卵・乳・小麦を持ち込まない専用工房製（持ち込みはナッツ類のみ。味により大豆・アーモンド・もも・りんごを含む）",
   },
   {
-    label: "配送・支払",
-    value: "通常5営業日前後でクール冷凍便発送 ／ 納品月の月末締め・翌月末請求書払い（銀行振込）",
+    label: "送料・支払",
+    value:
+      "福岡発冷凍便（税込：試食60サイズ ¥1,215〜2,205 ／ 本注文100サイズ ¥1,710〜2,810）・翌月末請求書払い",
   },
 ];
 
@@ -163,7 +173,16 @@ export default function DessertProductsSection() {
                             sizes="(max-width: 640px) 96px, 112px"
                           />
                         </div>
-                        <p className="text-ink mt-2 text-xs leading-snug font-bold">
+                        {flavor.badge ? (
+                          <span className="bg-brand mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
+                            {flavor.badge}
+                          </span>
+                        ) : null}
+                        <p
+                          className={`text-ink text-xs leading-snug font-bold ${
+                            flavor.badge ? "mt-1" : "mt-2"
+                          }`}
+                        >
                           {flavor.name}
                         </p>
                         <p className="text-ink-muted mt-0.5 mb-2 text-[11px] leading-snug">
@@ -232,6 +251,8 @@ export default function DessertProductsSection() {
               ))}
             </dl>
           </details>
+
+          <ShippingRatesDetails className="mt-3" />
         </div>
       </div>
 
