@@ -40,7 +40,8 @@ export default function OemCoursesSection() {
                 プラン①｜外側だけオリジナル（既存フレーバー使用）
               </p>
               <h3 className="text-ink mt-1.5 font-serif text-xl leading-snug font-bold sm:text-2xl">
-                天面シールのご支給で、オリジナルカップをつくる
+                天面シールのご支給で、
+                <span className="whitespace-nowrap">オリジナルカップ</span>をつくる
               </h3>
 
               <div className="mt-5 border-y border-stone-100 py-4">
@@ -94,7 +95,8 @@ export default function OemCoursesSection() {
                 プラン②｜中身も外もオリジナル（カップ・業務用バルク両対応）
               </p>
               <h3 className="text-ink mt-1.5 font-serif text-xl leading-snug font-bold sm:text-2xl">
-                ご指定の食材から、オリジナルアイスを開発する
+                ご指定の食材から、
+                <span className="whitespace-nowrap">オリジナルアイス</span>を開発する
               </h3>
 
               <div className="mt-5 border-y border-stone-100 py-4">
@@ -109,13 +111,24 @@ export default function OemCoursesSection() {
                 <p className="text-ink-muted mt-1 text-xs leading-relaxed">
                   ＋ ご指定の主役食材は無償ご支給 ／ 試作時の原材料費・クール便送料は実費ご負担
                 </p>
-                <p className="text-ink mt-2 text-sm font-bold tabular-nums">
-                  100mlカップ 60個〜（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円{" "}
-                  <span className="text-ink-muted text-xs font-normal">税別</span>） ／{" "}
-                  <span className="whitespace-nowrap">業務用2Lバルク</span> 6L＝2L×3本〜（1本{" "}
-                  {PRICING_CONSTANTS.bulk2LPriceExTax.toLocaleString("ja-JP")}円{" "}
-                  <span className="text-ink-muted text-xs font-normal">税別</span>）
-                </p>
+                <div className="text-ink mt-2 space-y-0.5 text-sm font-bold tabular-nums">
+                  <p>
+                    100mlカップ：60個〜（1個{" "}
+                    <span className="whitespace-nowrap">
+                      {PRICING_CONSTANTS.cupOemPriceExTax}円{" "}
+                      <span className="text-ink-muted text-xs font-normal">税別</span>
+                    </span>
+                    ）
+                  </p>
+                  <p>
+                    業務用2Lバルク：6L＝2L×3本〜（1本{" "}
+                    <span className="whitespace-nowrap">
+                      {PRICING_CONSTANTS.bulk2LPriceExTax.toLocaleString("ja-JP")}円{" "}
+                      <span className="text-ink-muted text-xs font-normal">税別</span>
+                    </span>
+                    ）
+                  </p>
+                </div>
               </div>
 
               <p className="text-ink-light mt-4 text-xs leading-[1.8] sm:text-sm">

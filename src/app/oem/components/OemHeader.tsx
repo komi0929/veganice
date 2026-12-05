@@ -19,7 +19,16 @@ const NAV_ITEMS = [
   { id: "faq", label: "よくある質問" },
 ] as const;
 
-function OemHeaderInner({ logoHref, isGuidePage }: { logoHref: string; isGuidePage: boolean }) {
+function OemHeaderInner({
+  logoHref,
+  isPlanPage,
+  isGuidePage,
+}: {
+  logoHref: string;
+  isPlanPage: boolean;
+  isGuidePage: boolean;
+}) {
+  const visibleItems = isPlanPage ? NAV_ITEMS.filter((item) => item.id !== "about-oem") : NAV_ITEMS;
   const hrefFor = (id: string) => {
     if (isGuidePage && id !== "faq") {
       return `/oem#${id}`;
@@ -46,7 +55,7 @@ function OemHeaderInner({ logoHref, isGuidePage }: { logoHref: string; isGuidePa
           className="flex items-center gap-4 text-xs font-bold text-gray-600 xl:gap-5 xl:text-sm"
           aria-label="OEMページ内ナビ"
         >
-          {NAV_ITEMS.map((item) => (
+          {visibleItems.map((item) => (
             <a
               key={item.id}
               href={hrefFor(item.id)}
@@ -85,7 +94,7 @@ function OemHeaderContent({ isPlanPage: propIsPlanPage, isGuidePage = false }: O
   const querySuffix = qs ? `?${qs}` : "";
   const logoHref = `${isPlanPage ? "/oem/plan" : "/oem"}${querySuffix}`;
 
-  return <OemHeaderInner logoHref={logoHref} isGuidePage={isGuidePage} />;
+  return <OemHeaderInner logoHref={logoHref} isPlanPage={isPlanPage} isGuidePage={isGuidePage} />;
 }
 
 export default function OemHeader({ isPlanPage = false, isGuidePage = false }: OemHeaderProps) {
@@ -93,7 +102,11 @@ export default function OemHeader({ isPlanPage = false, isGuidePage = false }: O
     <header className="fixed top-0 right-0 left-0 z-50 border-b border-gray-100 bg-white/95 py-3 backdrop-blur-xs">
       <Suspense
         fallback={
-          <OemHeaderInner logoHref={isPlanPage ? "/oem/plan" : "/oem"} isGuidePage={isGuidePage} />
+          <OemHeaderInner
+            logoHref={isPlanPage ? "/oem/plan" : "/oem"}
+            isPlanPage={isPlanPage}
+            isGuidePage={isGuidePage}
+          />
         }
       >
         <OemHeaderContent isPlanPage={isPlanPage} isGuidePage={isGuidePage} />

@@ -29,7 +29,8 @@ export default function HotelNoExtraPrepSection() {
           選ばれる3つの理由
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          食事制限のないお客様にも、普段の食後デザートとして選ばれている味です。
+          食事制限のないお客様にも、普段の食後デザートとして
+          <span className="whitespace-nowrap">選ばれている味です。</span>
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

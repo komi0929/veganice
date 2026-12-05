@@ -41,7 +41,8 @@ export default function OemPremiseSection() {
       <span id="premise" className="-mt-16 block pt-16" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-6">
         <h2 className="text-ink max-w-3xl font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-          国産米粉を使った独自製法で、濃厚なコクとなめらかな口どけを実現。
+          国産米粉を使った独自製法で、濃厚なコクとなめらかな
+          <span className="whitespace-nowrap">口どけを実現。</span>
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">

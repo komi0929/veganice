@@ -37,10 +37,12 @@ export default function OemHeroSection() {
               乳・卵・小麦・白砂糖不使用｜国産米粉製法のヴィーガンアイスOEM
             </p>
 
-            <h1 className="text-ink mt-2.5 font-serif text-[24px] leading-[1.38] font-bold tracking-[-0.02em] sm:text-4xl sm:leading-[1.34] lg:text-[38px]">
-              60個・<span className="whitespace-nowrap">6Lバルク（2L×3本）</span>からつくれる、
+            <h1 className="text-ink mt-2.5 font-serif text-[23px] leading-[1.38] font-bold tracking-[-0.02em] sm:text-3xl sm:leading-[1.36] lg:text-[34px]">
+              <span className="whitespace-nowrap">60個・6Lバルク（2L×3本）</span>
+              <span className="whitespace-nowrap">からつくれる、</span>
               <span className="mt-1 block">
-                オリジナルの<span className="whitespace-nowrap">ヴィーガンアイス。</span>
+                <span className="whitespace-nowrap">オリジナルの</span>
+                <span className="whitespace-nowrap">ヴィーガンアイス。</span>
               </span>
             </h1>
           </div>

@@ -28,7 +28,8 @@ export default function HotelSampleSection() {
               無料試食サンプル（6個）
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              まずは6個、厨房で器に盛って味をお確かめください。
+              まずは6個、厨房で器に盛って味を
+              <span className="whitespace-nowrap">お確かめください。</span>
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {badges.map((b) => (

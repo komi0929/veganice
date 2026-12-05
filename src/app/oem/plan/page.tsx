@@ -104,10 +104,12 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
             <p className="text-brand text-xs font-bold tracking-wide">
               乳・卵・小麦・白砂糖不使用｜国産米粉製法のヴィーガンアイスOEM
             </p>
-            <h1 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-4xl">
-              60個・<span className="whitespace-nowrap">6Lバルク（2L×3本）</span>からつくれる、
+            <h1 className="text-ink mt-2 font-serif text-[23px] leading-[1.38] font-bold tracking-[-0.02em] sm:text-4xl">
+              <span className="whitespace-nowrap">60個・6Lバルク（2L×3本）</span>
+              <span className="whitespace-nowrap">からつくれる、</span>
               <span className="mt-0.5 block">
-                オリジナルの<span className="whitespace-nowrap">ヴィーガンアイス。</span>
+                <span className="whitespace-nowrap">オリジナルの</span>
+                <span className="whitespace-nowrap">ヴィーガンアイス。</span>
               </span>
             </h1>
             <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
