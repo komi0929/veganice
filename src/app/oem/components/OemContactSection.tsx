@@ -292,6 +292,13 @@ export default function OemContactSection() {
         );
         if (found) setOemRegionLabel(found.label);
       }
+      if (detail.simulatorSummary) {
+        const summaryLine = detail.simulatorSummary;
+        setTasteMemo((prev) => {
+          const cleaned = prev.replace(/^【試算条件】[^\n]*\n?/, "").trim();
+          return cleaned ? `${summaryLine}\n${cleaned}` : summaryLine;
+        });
+      }
       setSyncedNotice(true);
       const timer = window.setTimeout(() => setSyncedNotice(false), 3500);
       return () => window.clearTimeout(timer);
@@ -350,11 +357,12 @@ export default function OemContactSection() {
           <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
             お見積り・方向性提案・試食サンプル
           </p>
-          <h2 className="text-ink text-2xl font-bold sm:text-3xl">
-            OEM無料相談・6個試食サンプルお申し込み
+          <h2 className="text-ink text-xl leading-snug font-bold sm:text-3xl">
+            OEM無料相談・<span className="whitespace-nowrap">6個試食サンプル</span>
+            <span className="whitespace-nowrap">お申し込み</span>
           </h2>
           <p className="text-ink-light mt-2 text-sm leading-relaxed sm:text-[15px]">
-            数量や素材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、お客様専用のご提案・お見積りページをご案内いたします。
+            数量や素材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、お客様専用のご提案・お見積りページをご案内します。
           </p>
         </div>
 
@@ -660,7 +668,7 @@ export default function OemContactSection() {
                             disabled={isPending}
                             className={inputClasses}
                           >
-                            <option value="checking">後ほど原材料表・規格書で確認したい</option>
+                            <option value="checking">後ほど原材料・規格書で確認する</option>
                             <option value="free_confirmed">
                               素材・加工場所ともに卵・乳・小麦を含まない
                             </option>
@@ -744,7 +752,10 @@ export default function OemContactSection() {
 
                     <details className="group rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5">
                       <summary className="text-ink-light flex cursor-pointer list-none items-center justify-between text-xs font-bold [&::-webkit-details-marker]:hidden">
-                        <span>＋ 素材の状態・販売希望時期も伝える（任意）</span>
+                        <span>
+                          ＋ 素材の状態・販売希望時期も伝える
+                          <span className="whitespace-nowrap">（任意）</span>
+                        </span>
                         <ChevronDown
                           className="text-brand h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
                           aria-hidden="true"

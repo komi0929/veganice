@@ -76,11 +76,11 @@ export default function OemYakuinProofSection() {
             <div className="grid grid-cols-2 gap-2.5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-100">
                 <Image
-                  src="/images/craft_moment.jpg"
-                  alt="福岡の直営店での仕込みと接客の様子"
+                  src="/images/soystories_icecream.1.jpg"
+                  alt="専用工房で製造する植物性クラフトアイス実物"
                   fill
                   sizes="(max-width: 768px) 48vw, 180px"
-                  className="object-cover object-[center_35%]"
+                  className="object-cover"
                 />
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-100">

@@ -93,7 +93,7 @@ const OEM_FLAVOR_LIST: readonly OemFlavorItem[] = [
 
 const FILTER_TABS: { id: FlavorCategory; label: string }[] = [
   { id: "all", label: "すべて（11種）" },
-  { id: "top6", label: "人気フレーバー TOP6" },
+  { id: "top6", label: "導入・試食人気 TOP6" },
   { id: "fruit_soy_free", label: "大豆・ナッツ不使用（果実5種）" },
   { id: "soy_base", label: "豆乳・発酵ベース（5種）" },
   { id: "nut_base", label: "アーモンドミルク（1種）" },
@@ -197,7 +197,16 @@ export default function OemFlavorsCatalogSection() {
                         </span>
                       )}
                     </div>
-                    <p className="text-brand truncate text-[11px] font-bold">{item.baseLabel}</p>
+                    <p className="text-brand text-[11px] leading-snug font-bold">
+                      {item.baseLabel.includes("（大豆・ナッツ不使用）") ? (
+                        <>
+                          {item.baseLabel.replace("（大豆・ナッツ不使用）", "")}
+                          <span className="whitespace-nowrap">（大豆・ナッツ不使用）</span>
+                        </>
+                      ) : (
+                        item.baseLabel
+                      )}
+                    </p>
                     <p className="text-ink-muted text-[10.5px]">アレルゲン：{allergenText}</p>
                   </div>
                   <span className="text-brand shrink-0 text-[11px] font-bold">

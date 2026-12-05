@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
@@ -13,6 +14,29 @@ import {
   type ShippingRegionKey,
 } from "../data/oemSpecs";
 import { dispatchOemIntent, subscribeOemIntent } from "../lib/oemInteraction";
+
+function SimulatorQuerySync({
+  onSync,
+}: {
+  onSync: (course: OemCourseId | null, format: OemFormatId | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  const rawCourse = searchParams.get("course") || searchParams.get("plan");
+  const rawFormat = searchParams.get("format");
+
+  useEffect(() => {
+    const parsedCourse: OemCourseId | null =
+      rawCourse === "seal_only" || rawCourse === "custom_recipe" ? rawCourse : null;
+    const parsedFormat: OemFormatId | null =
+      rawFormat === "cup" || rawFormat === "bulk" ? rawFormat : null;
+    if (parsedCourse || parsedFormat) {
+      onSync(parsedCourse, parsedFormat);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rawCourse, rawFormat]);
+
+  return null;
+}
 
 export default function OemSimulatorSection() {
   const [courseId, setCourseId] = useState<OemCourseId>("custom_recipe");
@@ -77,6 +101,17 @@ export default function OemSimulatorSection() {
 
   return (
     <section id="simulator" className="scroll-mt-16 bg-[#f7f3ec] py-12 sm:py-16">
+      <Suspense fallback={null}>
+        <SimulatorQuerySync
+          onSync={(qCourse, qFormat) => {
+            if (qCourse) {
+              handleCourseChange(qCourse, qFormat ?? undefined);
+            } else if (qFormat) {
+              handleFormatChange(qFormat);
+            }
+          }}
+        />
+      </Suspense>
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
           <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">
@@ -300,11 +335,14 @@ export default function OemSimulatorSection() {
                     courseId,
                     formatId,
                     regionKey,
+                    simulatorSummary: `【試算条件】${selectedCourse.shortTitle} ／ ${
+                      formatId === "bulk" ? "2Lバルク" : "100mlカップ"
+                    } ／ 想定売価 税込¥${sellingPrice.toLocaleString("ja-JP")}／1${result.servingUnitLabel}`,
                   })
                 }
-                className="bg-cta hover:bg-cta-hover min-h-12 w-full cursor-pointer rounded-full px-5 py-3 text-sm font-bold text-white shadow-2xs transition-colors"
+                className="bg-cta hover:bg-cta-hover min-h-12 w-full cursor-pointer rounded-full px-4 py-3 text-xs font-bold whitespace-nowrap text-white shadow-2xs transition-colors sm:px-5 sm:text-sm"
               >
-                この条件（{formatId === "bulk" ? "2Lバルク" : "100mlカップ"}）で無料相談する →
+                この条件（{formatId === "bulk" ? "2Lバルク" : "100mlカップ"}）で無料相談 →
               </button>
               <p className="text-ink-muted mt-2 text-[11px] leading-relaxed">
                 ※カップ天面丸シールの印刷代およびプラン②の主役素材ご支給分は別途です。

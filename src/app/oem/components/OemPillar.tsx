@@ -29,8 +29,8 @@ const PILLAR_VISUALS: Record<string, PillarVisual> = {
     showStickerDownloads: true,
   },
   "/oem/allergen-free": {
-    src: "/images/craft_moment.jpg",
-    alt: "卵・乳・小麦を持ち込まないSoyStories専用工房での製造風景",
+    src: "/images/soystories_icecream.1.jpg",
+    alt: "卵・乳・小麦を持ち込まないSoyStories専用工房で製造する植物性クラフトアイス",
     caption:
       "卵・乳・小麦を持ち込まない専用工房製。Find Me Gluten Free 福岡2位（Top Pick）・Atly 1位。",
   },

@@ -9,6 +9,7 @@ export interface OemIntentDetail {
   courseId?: OemSelectableCourse;
   formatId?: OemSelectableFormat;
   regionKey?: ShippingRegionKey;
+  simulatorSummary?: string;
 }
 
 const EVENT_NAME = "oem:intent";

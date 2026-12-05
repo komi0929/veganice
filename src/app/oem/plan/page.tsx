@@ -102,18 +102,24 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
                 {storeName} 様 向け オリジナルアイスOEM・小ロット製造のご案内
               </p>
             )}
-            <h1 className="text-ink text-2xl leading-snug font-bold sm:text-3xl">
-              こだわりの素材やロゴでつくる｜小ロット・低コストのクラフトアイスOEM
+            <h1 className="text-ink text-xl leading-snug font-bold sm:text-3xl">
+              こだわりの素材やロゴでつくる｜
+              <span className="whitespace-nowrap">小ロット・低コスト</span>の
+              <span className="whitespace-nowrap">クラフトアイスOEM</span>
             </h1>
             <p className="text-ink-light mt-2.5 text-sm leading-relaxed sm:text-[15px]">
               乳・卵・小麦・白砂糖不使用。海外のお客様（ヴィーガン・GF・HappyCow
-              ★5.0）やアレルギー対応から一般のお客様まで喜ばれる植物性クラフトアイスです。実店舗がない方や宿泊施設・生産者様でも、
+              ★5.0）やアレルギー対応から一般のお客様まで喜ばれる植物性
+              <span className="whitespace-nowrap">クラフトアイス</span>
+              です。実店舗がない方や宿泊施設・生産者様でも、
               <strong>
                 ②「こだわりの素材でオリジナル開発（2Lバルク6L〜／100mlカップ60個〜・試作費
                 税別¥30,000）」
               </strong>
               と<strong>①「フタだけロゴ変更（100mlカップ60個〜・初期開発費¥0）」</strong>
-              の2プランからスピーディーに始められます（定期縛りなし・
+              の2プランからスピーディーに
+              <span className="whitespace-nowrap">始められます</span>（
+              <span className="whitespace-nowrap">定期縛りなし</span>・
               <strong>納品月末締め翌月末請求書払い</strong>）。
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">

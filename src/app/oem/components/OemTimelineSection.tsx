@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   MessageSquareText,
   FlaskConical,
@@ -66,12 +65,8 @@ export default function OemTimelineSection() {
             {TIMELINE_STEPS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <motion.div
+                <div
                   key={item.week}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
                   className="relative flex flex-col rounded-2xl border border-gray-200/90 bg-[#faf8f4] p-4 sm:p-5"
                 >
                   <div className="flex items-center justify-between">
@@ -98,7 +93,7 @@ export default function OemTimelineSection() {
                       <ArrowRight className="h-3.5 w-3.5" />
                     </div>
                   )}
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -174,8 +169,9 @@ export default function OemTimelineSection() {
                 <span className="text-brand text-xs font-bold">
                   100ml個食カップをご希望の場合（※2Lバルクは不要）
                 </span>
-                <h3 className="text-ink text-base font-bold sm:text-lg">
-                  天面は「オリジナル丸シール」、側面表示は「当社貼付」
+                <h3 className="text-ink text-base leading-snug font-bold sm:text-lg">
+                  天面は<span className="whitespace-nowrap">「オリジナル丸シール」、</span>
+                  側面表示は<span className="whitespace-nowrap">「当社貼付」</span>
                 </h3>
               </div>
             </div>
@@ -183,7 +179,7 @@ export default function OemTimelineSection() {
             <p className="text-ink-light mt-3.5 rounded-2xl bg-white p-3.5 text-xs leading-relaxed">
               お客様には天面用の丸シール（<strong>{LID_STICKER_SPEC.shortSize}</strong>／
               {LID_STICKER_SPEC.material}
-              推奨）のみ、ご発注数＋予備5〜10%をご支給いただきます。食品表示法に基づく側面の一括表示ラベルはすべて当社で作成・貼付します。
+              推奨）のみ、ご発注数＋予備5〜10%をご支給いただきます（印刷会社から当社工房への直送手配も可・シール貼付と側面の法定一括表示ラベル作成はすべて当社で行います）。
             </p>
 
             <div className="mt-auto flex flex-wrap gap-2 pt-3.5">

@@ -33,11 +33,19 @@ export default function Footer({ isOemGuide = false }: { isOemGuide?: boolean })
               alt="SoyStories — plant base sweets"
               className="mb-4 h-16 w-auto sm:h-20"
             />
-            <p className="font-sans text-base leading-relaxed text-white/80">
-              飲食店のデザートメニューに、
-              <br />
-              新しい選択肢を。
-            </p>
+            {isOem ? (
+              <p className="font-sans text-sm leading-relaxed text-white/80 sm:text-base">
+                こだわりの素材やロゴでつくる、
+                <br />
+                植物性クラフトアイスの小ロットOEM。
+              </p>
+            ) : (
+              <p className="font-sans text-base leading-relaxed text-white/80">
+                飲食店のデザートメニューに、
+                <br />
+                新しい選択肢を。
+              </p>
+            )}
           </div>
 
           {/* Column 2: Navigation */}

@@ -73,11 +73,11 @@ const FLAVOR_GROUPS: EnglishFlavorGroup[] = [
       {
         id: "umami-vanilla",
         name: "UMAMI Vanilla",
-        badge: "No. 1 Best Seller",
+        badge: "Signature Flavor",
         baseSummary: "Soy Milk · Amazake · White Miso · Real Vanilla Beans",
         image: "/images/flavors/umami_vanilla.png",
         description:
-          "Our most popular flavor pairs Japanese non-GMO soy milk with sweet fermented rice (amazake), mellow white miso, and real vanilla beans. Crafted with brown rice flour for a smooth, crystal-free texture, it offers custard-like depth with a remarkably light finish.",
+          "Our signature vanilla pairs Japanese non-GMO soy milk with sweet fermented rice (amazake), mellow white miso, and real vanilla beans. Crafted with brown rice flour for a smooth, crystal-free texture, it offers custard-like depth with a remarkably light finish.",
         ingredients:
           "Soy milk (made in Japan, non-GMO), amazake (fermented rice), rice bran oil, unrefined cane sugar, beet sugar, brown rice flour, white miso, apple purée, vanilla beans, salt, vanilla extract.",
         allergens: "Soy, Apple",

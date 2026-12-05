@@ -64,7 +64,8 @@ export default function OemCoursesSection() {
                 プラン ②｜オリジナルレシピ開発
               </span>
               <h3 className="text-ink mt-2 text-xl leading-snug font-bold sm:text-2xl">
-                こだわりの素材（果物・お茶・珈琲など）で専用アイスをつくる
+                こだわりの素材（果物・お茶・珈琲など）で
+                <span className="whitespace-nowrap">専用アイスをつくる</span>
               </h3>
 
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl bg-[#f7f3ec] px-4 py-3">
@@ -189,7 +190,8 @@ export default function OemCoursesSection() {
                 プラン ①｜フタだけオリジナルロゴ
               </span>
               <h3 className="text-ink mt-2 text-xl leading-snug font-bold">
-                定番11種に、屋号・ブランド丸シールを貼る
+                定番11種に、屋号・ブランドの
+                <span className="whitespace-nowrap">丸シールを貼る</span>
               </h3>
 
               <div className="mt-3 rounded-2xl bg-[#f7f3ec] px-4 py-3">
@@ -253,7 +255,10 @@ export default function OemCoursesSection() {
             <strong>合計4L〜（1L×4本など味ミックス自由・1L税別2,000円）</strong>
             から都度ご注文いただけます。
           </p>
-          <Link href="/" className="text-brand shrink-0 font-bold underline underline-offset-4">
+          <Link
+            href="/wholesale"
+            className="text-brand shrink-0 font-bold underline underline-offset-4"
+          >
             定番業務用卸の詳細を見る →
           </Link>
         </div>
