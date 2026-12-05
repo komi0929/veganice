@@ -1,6 +1,5 @@
 import type React from "react";
 import Image from "next/image";
-import Link from "next/link";
 
 const QUALITY_POINTS: ReadonlyArray<{
   title: string;
@@ -9,13 +8,18 @@ const QUALITY_POINTS: ReadonlyArray<{
   image: string;
   imagePosition?: string;
   alt: string;
-  extraLink?: { href: string; label: string };
 }> = [
   {
     title: "氷っぽさのない、なめらかな舌触り",
-    body: "国産米粉を使った独自製法でシャリシャリ感をなくし、甘酒と白みそで深いコクを引き出しました。乳脂肪ゼロのため食後はすっきり軽やかです。",
+    body: "国産米粉を使った独自製法で植物性アイス特有のシャリシャリ感をなくし、冷凍庫で出し入れしてもなめらかな口どけが続きます。",
     image: "/images/gelato_spoon_moment.jpg",
     alt: "国産米粉製法によるなめらかなヴィーガンアイス",
+  },
+  {
+    title: "甘酒・白みそのコクと、軽い後味",
+    body: "日本の発酵素材で深いコクを引き出しつつ、乳脂肪はゼロ。品数の多いコース料理やお食事の後でも重くならずさっぱり召し上がれます。",
+    image: "/images/koji_amazake_ac.jpg",
+    alt: "国産米と米麹甘酒の発酵素材",
   },
   {
     title: "乳・卵・小麦を持ち込まない専用工房",
@@ -28,18 +32,6 @@ const QUALITY_POINTS: ReadonlyArray<{
     image: "/images/serving/serving_monaka.jpg",
     imagePosition: "object-[center_72%]",
     alt: "食後デザートや海外のお客様対応にも選ばれるヴィーガンアイス提供例",
-    extraLink: { href: "/flavors", label: "店頭・客室で使える英語案内ページを見る" },
-  },
-  {
-    title: "食事制限のない方からも選ばれるおいしさ",
-    titleNode: (
-      <>
-        食事制限のない方からも選ばれる<span className="whitespace-nowrap">おいしさ</span>
-      </>
-    ),
-    body: "福岡の直営店には普段乳製品のアイスを食べるお客様も多く来店され、Google口コミ270件以上で★4.7、海外グルメサイトHappyCowで★5.0の評価をいただいています。",
-    image: "/images/koji_amazake_ac.jpg",
-    alt: "国産米と米麹甘酒の発酵素材",
   },
 ];
 
@@ -49,7 +41,7 @@ export default function OemPremiseSection() {
       <span id="premise" className="-mt-16 block pt-16" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-6">
         <h2 className="text-ink max-w-3xl font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-          乳・卵・小麦を使わずに、濃厚なコクとなめらかな口どけを実現しました。
+          国産米粉を使った独自製法で、濃厚なコクとなめらかな口どけを実現。
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
@@ -72,15 +64,6 @@ export default function OemPremiseSection() {
                   {item.titleNode ?? item.title}
                 </h3>
                 <p className="text-ink-light mt-2 text-xs leading-[1.75] sm:text-sm">{item.body}</p>
-                {item.extraLink && (
-                  <Link
-                    href={item.extraLink.href}
-                    target="_blank"
-                    className="text-brand mt-auto pt-3 text-xs font-bold underline underline-offset-4 hover:opacity-80"
-                  >
-                    {item.extraLink.label}
-                  </Link>
-                )}
               </div>
             </div>
           ))}

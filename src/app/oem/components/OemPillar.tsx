@@ -299,7 +299,7 @@ export default function OemPillar({
           <section id="about-ice" className={pillarCard}>
             <p className="text-brand text-xs font-bold tracking-wide">ABOUT SOYSTORIES ICE CREAM</p>
             <h2 className="text-ink mt-1 text-lg font-bold sm:text-xl">
-              「ヴィーガン用」ではなく、国内外のお客様から美味しいと選ばれる専門店の味をベースに。
+              国内外のお客様から「普通のアイスより美味しい」と選ばれる専門店の味をベースに。
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
@@ -330,9 +330,9 @@ export default function OemPillar({
                   />
                 </div>
                 <div className="p-3.5">
-                  <h3 className="text-sm font-bold">100mlカップ60個〜開発費0円</h3>
+                  <h3 className="text-sm font-bold">天面シールご支給でカップ60個〜</h3>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                    天面はオリジナルロゴの丸シール（φ72mm）、側面の法定一括表示ラベルは当社が作成・貼付。
+                    既存11フレーバーを使い、ご支給いただいた天面丸シールを貼って仕上げます（開発費0円）。
                   </p>
                 </div>
               </div>
@@ -388,7 +388,7 @@ export default function OemPillar({
                 href="/oem#simulator"
                 className="bg-brand hover:bg-brand-dark rounded-full px-6 py-3 text-center text-sm font-bold text-white transition-colors"
               >
-                初期費用・粗利シミュレーターで試算
+                販売シミュレーションを見る
               </Link>
               <Link
                 href={secondary.href}

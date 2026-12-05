@@ -15,20 +15,20 @@ export default function OemCoursesSection() {
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
           <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-            目的とご予算に合わせて、2つの作り方から選べます。
+            選べる2つのプラン
           </h2>
-          <p className="text-ink-muted mt-2.5 text-xs sm:text-sm">
-            どちらも定期ノルマなし・納品月末締め翌月末の請求書払い
+          <p className="text-ink-light mt-2.5 text-xs sm:text-sm">
+            「外側（フタシール）だけ貴社仕様にするか」「中身（味）からオリジナルで開発するか」でお選びいただけます
           </p>
         </div>
 
         <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
-          {/* ── プラン①：オリジナルデザインのカップアイスをつくる ── */}
+          {/* ── プラン①：外側だけオリジナル（既存味＋天面シールご支給） ── */}
           <article className="flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white">
             <div className="relative aspect-[16/10] w-full bg-[#faf8f4]">
               <Image
                 src="/images/cup_seal_houjicha_real.jpg"
-                alt="オリジナルデザインの丸シールを貼った100mlカップアイス"
+                alt="ご支給いただいた天面丸シールを貼った100mlオリジナルカップアイス"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 480px"
@@ -36,23 +36,33 @@ export default function OemCoursesSection() {
             </div>
 
             <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <p className="text-brand text-xs font-bold">プラン①｜一番手軽・試作なし</p>
+              <p className="text-brand text-xs font-bold">
+                プラン①｜外側だけオリジナル（既存フレーバー使用）
+              </p>
               <h3 className="text-ink mt-1.5 font-serif text-xl leading-snug font-bold sm:text-2xl">
-                オリジナルデザインのカップアイスをつくる
+                天面シールのご支給で、オリジナルカップをつくる
               </h3>
 
               <div className="mt-5 border-y border-stone-100 py-4">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-ink-muted text-xs font-bold">初期開発費</span>
-                  <span className="text-brand text-3xl font-bold tabular-nums">0円</span>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-ink-muted text-xs font-bold">レシピ開発費</span>
+                  <span className="text-brand font-bold tabular-nums">
+                    <span className="text-3xl">0</span>
+                    <span className="ml-0.5 text-sm">円</span>
+                    <span className="text-ink-muted ml-1.5 text-xs font-normal">（試作なし）</span>
+                  </span>
                 </div>
-                <p className="text-ink mt-1.5 text-sm font-bold tabular-nums">
-                  100mlカップ 1味 60個から（1個 税別 {PRICING_CONSTANTS.cupOemPriceExTax}円）
+                <p className="text-ink mt-2 text-sm font-bold tabular-nums">
+                  100mlカップ：1味 60個から（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円{" "}
+                  <span className="text-ink-muted text-xs font-normal">税別</span>）
+                </p>
+                <p className="text-ink-muted mt-1 text-xs leading-relaxed">
+                  ※フタ用の天面丸シールはお客様にてデザイン・印刷のうえご支給いただきます
                 </p>
               </div>
 
               <p className="text-ink-light mt-4 text-xs leading-[1.8] sm:text-sm">
-                人気の定番11フレーバーから味を選び、フタにオリジナルデザインの丸シールを貼って仕上げます。試作なしで一番手軽に自社ブランドのカップアイスを作れます（側面の食品表示ラベルは当社で作成・貼付します）。
+                当社の定番11フレーバーから味を選び、お客様にご支給いただいた天面シールをフタに貼って仕上げるプランです。試作なしで手軽にオリジナル仕様のカップアイスを作れます。
               </p>
 
               <div className="mt-auto pt-6">
@@ -67,12 +77,12 @@ export default function OemCoursesSection() {
             </div>
           </article>
 
-          {/* ── プラン②：こだわりの食材で専用フレーバーをつくる ── */}
+          {/* ── プラン②：中身も外もオリジナル（食材ご提供＋専用レシピ開発） ── */}
           <article className="border-brand flex flex-col overflow-hidden rounded-2xl border-2 bg-white">
             <div className="relative aspect-[16/10] w-full bg-[#faf8f4]">
               <Image
                 src="/images/strawberry_harvest_ac.jpg"
-                alt="果物やお茶などこだわりの食材からつくる専用フレーバー"
+                alt="ご指定の果物やお茶などから開発するオリジナルアイス"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 480px"
@@ -81,26 +91,35 @@ export default function OemCoursesSection() {
 
             <div className="flex flex-1 flex-col p-6 sm:p-8">
               <p className="text-brand text-xs font-bold">
-                プラン②｜2案食べ比べ試作つき・カップも業務用も対応
+                プラン②｜中身も外もオリジナル（カップ・業務用バルク両対応）
               </p>
               <h3 className="text-ink mt-1.5 font-serif text-xl leading-snug font-bold sm:text-2xl">
-                こだわりの食材で専用フレーバーをつくる
+                ご指定の食材から、オリジナルアイスを開発する
               </h3>
 
               <div className="mt-5 border-y border-stone-100 py-4">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-ink-muted text-xs font-bold">試作開発費</span>
-                  <span className="text-brand text-3xl font-bold tabular-nums">税別 30,000円</span>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-ink-muted text-xs font-bold">専用レシピ開発費</span>
+                  <span className="text-brand font-bold tabular-nums">
+                    <span className="text-3xl">30,000</span>
+                    <span className="ml-0.5 text-sm">円</span>
+                    <span className="text-ink-muted ml-1 text-xs font-normal">（税別）</span>
+                  </span>
                 </div>
-                <p className="text-ink mt-1.5 text-sm font-bold tabular-nums">
-                  100mlカップ 60個から（税別 {PRICING_CONSTANTS.cupOemPriceExTax}円／個）または{" "}
-                  <span className="whitespace-nowrap">業務用2Lバルク</span> 3本＝6Lから（2L 税別{" "}
-                  {PRICING_CONSTANTS.bulk2LPriceExTax.toLocaleString("ja-JP")}円／本）
+                <p className="text-ink-muted mt-1 text-xs leading-relaxed">
+                  ＋ ご指定の主役食材は無償ご支給 ／ 試作時の原材料費・クール便送料は実費ご負担
+                </p>
+                <p className="text-ink mt-2 text-sm font-bold tabular-nums">
+                  100mlカップ 60個〜（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円{" "}
+                  <span className="text-ink-muted text-xs font-normal">税別</span>） ／{" "}
+                  <span className="whitespace-nowrap">業務用2Lバルク</span> 6L＝2L×3本〜（1本{" "}
+                  {PRICING_CONSTANTS.bulk2LPriceExTax.toLocaleString("ja-JP")}円{" "}
+                  <span className="text-ink-muted text-xs font-normal">税別</span>）
                 </p>
               </div>
 
               <p className="text-ink-light mt-4 text-xs leading-[1.8] sm:text-sm">
-                果物・お茶・コーヒーなど、ご支給いただいた食材から専用レシピを開発します。完成したアイスは、販売用の個食カップでも、店内で盛り付ける業務用バルクでも注文できます。
+                ご指定の食材（例：いちご等の果物、抹茶・ほうじ茶、焙煎コーヒーなど）をご提供いただき、専用レシピを開発するプランです（初回は配合違い2案×各3個をお届け・2回目まで追加開発費0円）。中身もパッケージもオリジナルの商品を作れます。
               </p>
 
               <div className="mt-auto pt-6">
@@ -117,7 +136,7 @@ export default function OemCoursesSection() {
         </div>
 
         <p className="text-ink-light mt-6 text-center text-xs sm:text-sm">
-          オリジナル加工なしでそのまま仕入れられる
+          定番品をそのまま仕入れられる
           <Link
             href="/wholesale"
             className="text-brand mx-1 font-bold underline underline-offset-4"

@@ -3,7 +3,7 @@ import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
   "乳・卵・小麦・白砂糖不使用（専用工房製）",
-  "定期発注なし・4Lから必要な時だけ",
+  "最小4Lから必要な分だけ都度注文可能",
   "1皿 約100円〜（50ml・税別）",
 ] as const;
 

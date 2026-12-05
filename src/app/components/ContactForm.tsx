@@ -152,7 +152,7 @@ export default function ContactForm() {
                 href="/oem/plan?src=home_thanks"
                 className="text-brand hover:bg-brand/10 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-2 transition-colors"
               >
-                お店ロゴシール・オリジナルOEM案内を見る →
+                天面シール支給・オリジナル開発（OEM）を見る →
               </Link>
             </div>
           </motion.div>
@@ -182,9 +182,6 @@ export default function ContactForm() {
           </span>
           <span className="text-ink inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#fafaf8] px-3 py-1 font-sans text-xs font-bold">
             <span className="text-brand">②</span> ご納得後に4L〜味を選んで注文
-          </span>
-          <span className="text-ink inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#fafaf8] px-3 py-1 font-sans text-xs font-bold">
-            <span className="text-brand">✓</span> 電話営業なし
           </span>
         </div>
       </div>
@@ -491,7 +488,7 @@ export default function ContactForm() {
               </button>
               <p className="text-ink-muted mt-3 font-sans text-xs leading-relaxed">
                 {activeTab === "sample"
-                  ? "商品代は無料・ヤマト運輸クール冷凍便の送料のみ着払い（原則お申し込みの翌日に発送）／営業電話はいたしません"
+                  ? "商品代 0円・ヤマト運輸クール冷凍便の送料のみ着払い（原則お申し込みの翌日に発送）"
                   : "通常2営業日以内にメールにてご返信いたします"}
               </p>
             </div>

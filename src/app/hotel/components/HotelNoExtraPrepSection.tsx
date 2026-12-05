@@ -29,7 +29,7 @@ export default function HotelNoExtraPrepSection() {
           選ばれる3つの理由
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          「ヴィーガン用」ではなく、普段のデザートとして出せる味です。
+          食事制限のないお客様にも、普段の食後デザートとして選ばれている味です。
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

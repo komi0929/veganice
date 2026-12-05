@@ -12,9 +12,10 @@ import OemFAQSection from "../components/OemFAQSection";
 import OemContactSection from "../components/OemContactSection";
 import OemFloatingCTA from "../components/OemFloatingCTA";
 
-const PLAN_TITLE = "60個・6Lからつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
+const PLAN_TITLE =
+  "60個・6Lバルク（2L×3本）からつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
 const PLAN_DESC =
-  "オリジナルデザインのカップアイス（初期開発費0円・60個〜）と、こだわりの食材を使った専用フレーバー開発（60個・業務用6L〜）。乳・卵・小麦・白砂糖不使用で濃厚なめらかな植物性アイスを小ロットでお作りします。";
+  "天面シールのご支給でオリジナルカップをつくるプラン（レシピ開発費0円・60個〜）と、ご指定の食材から専用レシピを開発するプラン（開発費30,000円・60個／業務用6L〜）。国産米粉の独自製法による濃厚でなめらかな植物性アイスを小ロットで製造します。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -101,16 +102,22 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
               </p>
             )}
             <p className="text-brand text-xs font-bold tracking-wide">
-              乳・卵・小麦・白砂糖不使用｜植物性アイスの小ロットOEM製造
+              乳・卵・小麦・白砂糖不使用｜国産米粉製法のヴィーガンアイスOEM
             </p>
             <h1 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-4xl">
-              60個・6Lからつくれる、
-              <span className="mt-0.5 block sm:inline">
+              60個・<span className="whitespace-nowrap">6Lバルク（2L×3本）</span>からつくれる、
+              <span className="mt-0.5 block">
                 オリジナルの<span className="whitespace-nowrap">ヴィーガンアイス。</span>
               </span>
             </h1>
             <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
-              オリジナルデザインのカップアイス（初期開発費0円）と、こだわりの食材を使った専用フレーバー開発。濃厚でなめらかな植物性アイスを、必要な数だけ小ロットでお作りします。
+              定番フレーバーを使って天面シールをご支給いただく
+              <strong className="text-ink font-bold">「外側だけオリジナル（開発費0円）」</strong>
+              と、ご指定の食材をご提供いただき味から開発する
+              <strong className="text-ink font-bold">
+                「中身も外もオリジナル（レシピ開発費 30,000円）」
+              </strong>
+              の2プランからお選びいただけます。
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-bold">
               <a

@@ -17,9 +17,9 @@ import OemContactSection from "./components/OemContactSection";
 import OemFloatingCTA from "./components/OemFloatingCTA";
 import { OEM_COURSES, PRICING_CONSTANTS } from "./data/oemSpecs";
 
-const TITLE = "60個・6Lからつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
+const TITLE = "60個・6Lバルク（2L×3本）からつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
 const DESCRIPTION =
-  "オリジナルデザインのカップアイス（初期開発費0円・60個〜）と、こだわりの食材を使った専用フレーバー開発（60個・業務用6L〜）。乳・卵・小麦・白砂糖不使用で濃厚なめらかな植物性アイスを小ロットでお作りします。";
+  "天面シールのご支給でオリジナルカップをつくるプラン（レシピ開発費0円・60個〜）と、ご指定の食材から専用レシピを開発するプラン（開発費30,000円・60個／業務用6L〜）。国産米粉の独自製法による濃厚でなめらかな植物性アイスを小ロットで製造します。";
 
 export const metadata: Metadata = {
   title: TITLE,

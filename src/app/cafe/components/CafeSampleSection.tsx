@@ -12,9 +12,9 @@ const CAFE_PRESET_FLAVORS: readonly SampleFlavorName[] = [
 ];
 
 const badges = [
-  "6個無料（クール便送料のみ着払い）",
+  "商品代 0円（クール便送料のみ着払い）",
   "原則お申し込みの翌日に発送",
-  "初期登録費・月間ノルマ0円",
+  "最小4L〜（個食カップは60個〜）必要な時だけ注文可能",
 ] as const;
 
 export default function CafeSampleSection() {

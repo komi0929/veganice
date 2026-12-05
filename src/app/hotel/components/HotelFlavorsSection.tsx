@@ -216,7 +216,7 @@ export default function HotelFlavorsSection() {
               </div>
 
               <p className="text-ink-muted mt-2.5 font-sans text-[11px] leading-relaxed">
-                ※特定原材料等のうち工房で扱う品目はナッツ類のみです。「（記載なし）」は表示対象品目の記載なしを示し、アレルギーの安全をお約束するものではありません。
+                ※特定原材料等のうち工房で扱う品目はナッツ類のみです。
               </p>
             </div>
           </details>
@@ -263,7 +263,7 @@ export default function HotelFlavorsSection() {
         >
           <p className="text-brand mb-1 font-sans text-xs font-bold tracking-wider">お取引条件</p>
           <h2 className="text-ink font-serif text-xl leading-snug font-bold sm:text-2xl">
-            定期発注なし・4Lから必要な時だけ・冷凍で常備
+            最小4Lから必要な分だけ都度注文・冷凍で長期保管可能
           </h2>
 
           <div className="mt-5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">

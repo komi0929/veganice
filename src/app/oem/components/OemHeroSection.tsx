@@ -18,9 +18,9 @@ function StoreGreetingBadge() {
 }
 
 const TRUST_POINTS = [
-  "福岡の直営店で Google ★4.7・海外評価 HappyCow ★5.0 の味",
-  "定期ノルマなし・納品月末締め翌月末の請求書払い",
-  "初回ご提案 2〜3営業日・ご相談から最短約1か月でお届け",
+  "福岡の直営店で Google ★4.7・海外評価 HappyCow ★5.0",
+  "ご相談から初回のお届けまで最短約1か月",
+  "お支払いは納品月末締め・翌月末の請求書払い",
 ] as const;
 
 export default function OemHeroSection() {
@@ -34,11 +34,11 @@ export default function OemHeroSection() {
               <StoreGreetingBadge />
             </Suspense>
             <p className="text-brand text-xs font-bold tracking-wide">
-              乳・卵・小麦・白砂糖不使用｜植物性アイスの小ロットOEM製造
+              乳・卵・小麦・白砂糖不使用｜国産米粉製法のヴィーガンアイスOEM
             </p>
 
-            <h1 className="text-ink mt-2.5 font-serif text-[26px] leading-[1.36] font-bold tracking-[-0.02em] sm:text-4xl sm:leading-[1.34] lg:text-[40px]">
-              60個・6Lからつくれる、
+            <h1 className="text-ink mt-2.5 font-serif text-[24px] leading-[1.38] font-bold tracking-[-0.02em] sm:text-4xl sm:leading-[1.34] lg:text-[38px]">
+              60個・<span className="whitespace-nowrap">6Lバルク（2L×3本）</span>からつくれる、
               <span className="mt-1 block">
                 オリジナルの<span className="whitespace-nowrap">ヴィーガンアイス。</span>
               </span>
@@ -60,10 +60,16 @@ export default function OemHeroSection() {
             </div>
           </div>
 
-          {/* 3. サブコピー・3つの安心ポイント・ボタン（PC左下 ／ スマホは実写直下） */}
+          {/* 3. 2プランの仕組み説明・実績・ボタン（PC左下 ／ スマホは実写直下） */}
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2">
-            <p className="text-ink-light max-w-[65ch] text-sm leading-[1.8] sm:text-[15px]">
-              オリジナルデザインのカップアイス（初期開発費0円）と、こだわりの食材を使った専用フレーバー開発。濃厚でなめらかな植物性アイスを、必要な数だけ小ロットでお作りします。
+            <p className="text-ink-light max-w-[65ch] text-sm leading-[1.85] sm:text-[15px]">
+              定番フレーバーを使い、天面シールをご支給いただいてカップアイスをつくる
+              <strong className="text-ink font-bold">「外側だけオリジナル（開発費0円）」</strong>
+              と、ご指定の食材をご提供いただき味から開発する
+              <strong className="text-ink font-bold">
+                「中身も外もオリジナル（レシピ開発費 30,000円）」
+              </strong>
+              の2プランをご用意しています。
             </p>
 
             <ul className="mt-4 space-y-2">
@@ -92,7 +98,7 @@ export default function OemHeroSection() {
                 onClick={() => dispatchOemIntent({ target: "contact", tab: "sample" })}
                 className="border-brand text-brand hover:bg-brand/5 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border bg-white px-7 py-3.5 text-sm font-bold whitespace-nowrap transition-colors"
               >
-                6個無料サンプルを試す
+                サンプル6個を試す（商品代0円）
               </button>
             </div>
           </div>

@@ -35,7 +35,7 @@ export default function Footer({ isOemGuide = false }: { isOemGuide?: boolean })
             />
             {isOem ? (
               <p className="font-sans text-sm leading-relaxed text-white/80 sm:text-base">
-                60個・6Lからつくれる、
+                60個・6Lバルク（2L×3本）からつくれる、
                 <br />
                 オリジナルのヴィーガンアイス。
               </p>

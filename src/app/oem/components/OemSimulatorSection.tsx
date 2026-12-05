@@ -39,9 +39,9 @@ function SimulatorQuerySync({
 }
 
 export default function OemSimulatorSection() {
-  const [courseId, setCourseId] = useState<OemCourseId>("custom_recipe");
-  const [formatId, setFormatId] = useState<OemFormatId>("bulk");
-  const [sellingPrice, setSellingPrice] = useState<number>(550);
+  const [courseId, setCourseId] = useState<OemCourseId>("seal_only");
+  const [formatId, setFormatId] = useState<OemFormatId>("cup");
+  const [sellingPrice, setSellingPrice] = useState<number>(600);
   const [regionKey, setRegionKey] = useState<ShippingRegionKey>("kanto_shinetsu");
   const [bundleTrial, setBundleTrial] = useState<boolean>(false);
 
@@ -93,7 +93,7 @@ export default function OemSimulatorSection() {
     bundleTrialWithRegularOrder: bundleTrial,
   });
 
-  const selectedCourse = OEM_COURSES.find((c) => c.id === courseId) ?? OEM_COURSES[1];
+  const selectedCourse = OEM_COURSES.find((c) => c.id === courseId) ?? OEM_COURSES[0];
   const minSlider = formatId === "cup" ? 480 : 400;
   const maxSlider = formatId === "cup" ? 800 : 750;
   const profitPctClamped = Math.min(80, Math.max(10, result.storeGrossMarginPercent));
@@ -115,20 +115,17 @@ export default function OemSimulatorSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
           <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-            送料込みの初期費用・粗利シミュレーター
+            販売シミュレーション
           </h2>
-          <p className="text-ink-muted mt-2 text-xs sm:text-sm">
-            プランと想定販売価格を選ぶと、初回総額と1食あたりの粗利がその場でわかります
-          </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* 左側：タップで選ぶ条件パネル */}
+          {/* 左側：条件パネル（① → ② の正順） */}
           <div className="space-y-5 rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 lg:col-span-7">
             <div>
               <label className="text-ink block text-sm font-bold">1. プランを選ぶ</label>
               <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {[OEM_COURSES[1], OEM_COURSES[0]].map((course) => {
+                {OEM_COURSES.map((course) => {
                   const active = course.id === courseId;
                   return (
                     <button
@@ -142,10 +139,10 @@ export default function OemSimulatorSection() {
                       }`}
                     >
                       <p className="text-xs font-bold">{course.shortTitle}</p>
-                      <p className="text-brand mt-1 text-xs font-bold">
+                      <p className="text-brand mt-1 text-xs font-bold tabular-nums">
                         {course.devFeeExTax > 0
-                          ? `初期開発費 税別 ¥${course.devFeeExTax.toLocaleString("ja-JP")}`
-                          : "初期開発費 ¥0（カップ専用）"}
+                          ? `レシピ開発費 ${course.devFeeExTax.toLocaleString("ja-JP")}円（税別）`
+                          : "レシピ開発費 0円"}
                       </p>
                     </button>
                   );
@@ -156,6 +153,21 @@ export default function OemSimulatorSection() {
             <div>
               <label className="text-ink block text-sm font-bold">2. 納品形態を選ぶ</label>
               <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => handleFormatChange("cup")}
+                  className={`min-h-14 cursor-pointer rounded-2xl border p-3.5 text-left transition-all ${
+                    formatId === "cup"
+                      ? "border-brand bg-brand/8 text-ink ring-brand/20 ring-2"
+                      : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
+                  }`}
+                >
+                  <p className="text-sm font-bold">100ml 個食カップ（60個〜）</p>
+                  <p className="text-ink-muted mt-0.5 text-xs">
+                    客室・売店・物販・ECに（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円 税別）
+                  </p>
+                </button>
+
                 <button
                   type="button"
                   disabled={courseId === "seal_only"}
@@ -171,23 +183,8 @@ export default function OemSimulatorSection() {
                   <p className="text-sm font-bold">2L 業務用バルク（6L〜）</p>
                   <p className="mt-0.5 text-xs">
                     {courseId === "seal_only"
-                      ? "※既存味のバルクは定番卸(4L〜)で対応"
-                      : "夕食・皿盛り提供に（2L 税別¥4,000・約24皿分）"}
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleFormatChange("cup")}
-                  className={`min-h-14 cursor-pointer rounded-2xl border p-3.5 text-left transition-all ${
-                    formatId === "cup"
-                      ? "border-brand bg-brand/8 text-ink ring-brand/20 ring-2"
-                      : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
-                  }`}
-                >
-                  <p className="text-sm font-bold">100ml 個食カップ（60個〜）</p>
-                  <p className="text-ink-muted mt-0.5 text-xs">
-                    客室・売店・物販・ECに（税別¥{PRICING_CONSTANTS.cupOemPriceExTax}／個）
+                      ? "※既存フレーバーのバルクは定番卸（4L〜）で対応"
+                      : "店内デザート提供に（2L 4,000円 税別・約24皿分）"}
                   </p>
                 </button>
               </div>
@@ -196,10 +193,11 @@ export default function OemSimulatorSection() {
             <div className="rounded-2xl bg-[#faf8f4] p-4 sm:p-5">
               <div className="flex items-baseline justify-between gap-2">
                 <label htmlFor="oem-selling-price" className="text-ink text-sm font-bold">
-                  3. 想定ご提供・販売価格（税込）
+                  3. 想定販売価格（税込）
                 </label>
-                <span className="text-brand shrink-0 text-2xl font-bold whitespace-nowrap">
-                  ¥{sellingPrice.toLocaleString("ja-JP")}
+                <span className="text-brand shrink-0 text-2xl font-bold whitespace-nowrap tabular-nums">
+                  {sellingPrice.toLocaleString("ja-JP")}
+                  <span className="text-sm">円</span>
                   <span className="text-ink-muted ml-1 text-xs font-normal">
                     ／1{result.servingUnitLabel}
                   </span>
@@ -215,10 +213,10 @@ export default function OemSimulatorSection() {
                 onChange={(e) => setSellingPrice(Number(e.target.value))}
                 className="slider-brand mt-3.5 h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
               />
-              <div className="text-ink-muted mt-1.5 flex justify-between text-xs">
-                <span>¥{minSlider}</span>
-                <span>目安：{formatId === "bulk" ? "1皿 ¥550前後" : "1個 ¥600前後"}</span>
-                <span>¥{maxSlider}</span>
+              <div className="text-ink-muted mt-1.5 flex justify-between text-xs tabular-nums">
+                <span>{minSlider}円</span>
+                <span>目安：{formatId === "bulk" ? "1皿 550円前後" : "1個 600円前後"}</span>
+                <span>{maxSlider}円</span>
               </div>
             </div>
 
@@ -250,22 +248,19 @@ export default function OemSimulatorSection() {
                       onChange={(e) => setBundleTrial(e.target.checked)}
                       className="h-4 w-4 shrink-0 rounded accent-[#3e6044]"
                     />
-                    <span className="text-ink-light">定番卸と試作を同梱（試作送料 ¥0）</span>
+                    <span className="text-ink-light">定番卸の納品と試作を同梱（試作送料 0円）</span>
                   </label>
                 </div>
               )}
             </div>
           </div>
 
-          {/* 右側：結果パネル＋1タップ相談ブリッジ */}
+          {/* 右側：結果パネル */}
           <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 lg:col-span-5">
             <div className="space-y-4">
-              <div>
-                <p className="text-brand text-xs font-bold">リアルタイム試算結果</p>
-                <h3 className="text-ink mt-0.5 text-lg font-bold">
-                  1{result.servingUnitLabel}あたりの内訳と初期総額目安
-                </h3>
-              </div>
+              <h3 className="text-ink text-lg font-bold">
+                1{result.servingUnitLabel}あたりの収支と初回費用の目安
+              </h3>
 
               <div>
                 <div className="flex h-11 w-full overflow-hidden rounded-2xl bg-gray-100 text-xs font-bold">
@@ -284,42 +279,48 @@ export default function OemSimulatorSection() {
                     粗利率 {result.storeGrossMarginPercent}%
                   </motion.div>
                 </div>
-                <div className="text-ink-light mt-2 flex justify-between text-xs">
-                  <span>送料込仕入（税抜）：約¥{result.unitCostExTaxRecommended}</span>
+                <div className="text-ink-light mt-2 flex justify-between text-xs tabular-nums">
+                  <span>送料込仕入（税抜）：約{result.unitCostExTaxRecommended}円</span>
                   <span className="text-brand font-bold">
-                    1{result.servingUnitLabel}の利益（税抜）：約¥{result.unitGrossProfitExTax}
+                    1{result.servingUnitLabel}の粗利（税抜）：約{result.unitGrossProfitExTax}円
                   </span>
                 </div>
               </div>
 
               <div className="border-brand/25 bg-brand/5 rounded-2xl border p-4 text-center">
                 <p className="text-brand text-xs font-bold">
-                  リピート1回・{result.recommendedLotLabel}の粗利目安（税抜）
+                  {result.recommendedLotLabel}販売時の粗利目安（税抜）
                 </p>
-                <p className="text-brand mt-1 text-3xl font-bold">
-                  約 ¥{result.recommendedLotProfitExTax.toLocaleString("ja-JP")}
+                <p className="text-brand mt-1 font-bold tabular-nums">
+                  <span className="text-sm">約 </span>
+                  <span className="text-3xl">
+                    {result.recommendedLotProfitExTax.toLocaleString("ja-JP")}
+                  </span>
+                  <span className="ml-0.5 text-sm">円</span>
                 </p>
               </div>
 
               <div className="space-y-2 rounded-2xl bg-[#faf8f4] p-4 text-xs">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-ink-light">初回ご試作のご負担（税込・送料込）</span>
-                  <span className="text-ink text-base font-bold">
-                    ¥{result.initialTrialTotalTaxIncl.toLocaleString("ja-JP")}
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between">
+                <div className="flex items-baseline justify-between gap-2">
                   <span className="text-ink-light">
-                    初回最小ロット（{formatId === "cup" ? "60個" : "6L"}・税込・送料込）
+                    初回試作費用（開発費＋試作材料・送料／税込）
                   </span>
-                  <span className="text-ink text-base font-bold">
-                    ¥{result.firstLotTotalTaxIncl.toLocaleString("ja-JP")}
+                  <span className="text-ink shrink-0 text-base font-bold tabular-nums">
+                    {result.initialTrialTotalTaxIncl.toLocaleString("ja-JP")}円
                   </span>
                 </div>
-                <div className="flex items-baseline justify-between border-t border-gray-200/80 pt-2">
-                  <span className="text-ink font-bold">初回納品までのご負担総額（税込）</span>
-                  <span className="text-brand text-lg font-bold">
-                    ¥{result.initialGrandTotalTaxIncl.toLocaleString("ja-JP")}
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-ink-light">
+                    初回最小ロット（{formatId === "cup" ? "60個" : "6L"}・送料込／税込）
+                  </span>
+                  <span className="text-ink shrink-0 text-base font-bold tabular-nums">
+                    {result.firstLotTotalTaxIncl.toLocaleString("ja-JP")}円
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2 border-t border-gray-200/80 pt-2">
+                  <span className="text-ink font-bold">初回お届けまでの合計目安（税込）</span>
+                  <span className="text-brand shrink-0 text-lg font-bold tabular-nums">
+                    {result.initialGrandTotalTaxIncl.toLocaleString("ja-JP")}円
                   </span>
                 </div>
               </div>
@@ -337,7 +338,7 @@ export default function OemSimulatorSection() {
                     regionKey,
                     simulatorSummary: `【試算条件】${selectedCourse.shortTitle} ／ ${
                       formatId === "bulk" ? "2Lバルク" : "100mlカップ"
-                    } ／ 想定売価 税込¥${sellingPrice.toLocaleString("ja-JP")}／1${result.servingUnitLabel}`,
+                    } ／ 想定売価 税込${sellingPrice.toLocaleString("ja-JP")}円／1${result.servingUnitLabel}`,
                   })
                 }
                 className="bg-cta hover:bg-cta-hover min-h-12 w-full cursor-pointer rounded-full px-4 py-3 text-xs font-bold whitespace-nowrap text-white transition-colors sm:px-5 sm:text-sm"
@@ -345,17 +346,17 @@ export default function OemSimulatorSection() {
                 この条件（{formatId === "bulk" ? "2Lバルク" : "100mlカップ"}）で無料相談する
               </button>
               <p className="text-ink-muted mt-2 text-[11px] leading-relaxed">
-                ※カップ天面丸シールの印刷代およびプラン②の主役食材ご支給分は別途です。
+                ※天面丸シールの印刷手配費およびプラン②のご指定食材（無償ご支給分）は含みません。
               </p>
             </div>
           </div>
         </div>
 
-        {/* 送料一覧・保管目安は折りたたみにして縦長化を防止 */}
+        {/* 送料一覧 */}
         <details className="group mt-5 rounded-2xl border border-stone-200/90 bg-white px-5 py-3.5">
           <summary className="text-ink flex cursor-pointer list-none items-center justify-between text-xs font-bold sm:text-sm [&::-webkit-details-marker]:hidden">
             <span>
-              地域別クール冷凍便の税込送料一覧・冷凍庫の保管サイズ目安を見る（100サイズ1箱＝カップ60〜120個／2L×3本）
+              地域別クール冷凍便の送料一覧・箱サイズ目安を見る（100サイズ1箱＝カップ60〜120個／2L×3本）
             </span>
             <ChevronDown
               className="text-brand h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
@@ -368,7 +369,7 @@ export default function OemSimulatorSection() {
                 <thead className="bg-[#f7f3ec]">
                   <tr>
                     <th scope="col" className="p-2 font-bold">
-                      地域（福岡発）
+                      地域（福岡発・税込）
                     </th>
                     <th scope="col" className="p-2 text-right font-bold">
                       60サイズ（試作）
@@ -388,13 +389,13 @@ export default function OemSimulatorSection() {
                         {r.label}
                       </th>
                       <td className="p-2 text-right tabular-nums">
-                        ¥{r.coolFareTaxIncl.size60.toLocaleString("ja-JP")}
+                        {r.coolFareTaxIncl.size60.toLocaleString("ja-JP")}円
                       </td>
                       <td className="text-brand p-2 text-right font-bold tabular-nums">
-                        ¥{r.coolFareTaxIncl.size100.toLocaleString("ja-JP")}
+                        {r.coolFareTaxIncl.size100.toLocaleString("ja-JP")}円
                       </td>
                       <td className="p-2 text-right tabular-nums">
-                        ¥{r.coolFareTaxIncl.size120.toLocaleString("ja-JP")}
+                        {r.coolFareTaxIncl.size120.toLocaleString("ja-JP")}円
                       </td>
                     </tr>
                   ))}

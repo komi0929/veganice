@@ -43,8 +43,8 @@ const COURSE_CHOICES: {
   title: string;
   badge: string;
 }[] = [
-  { id: "seal_only", title: "① オリジナルデザインのカップ", badge: "開発費 0円・60個〜" },
-  { id: "custom_recipe", title: "② こだわりの食材で専用開発", badge: "カップ・2Lバルク両対応" },
+  { id: "seal_only", title: "① 天面シールご支給（カップ）", badge: "開発費 0円・60個〜" },
+  { id: "custom_recipe", title: "② ご指定食材でレシピ開発", badge: "3万円・カップ/バルク対応" },
   { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
 ];
 
@@ -59,20 +59,20 @@ const FORMAT_CHOICES: {
 
 const QUICK_MEMO_CHIPS = [
   {
-    label: "＋ オリジナルデザインカップの見積り希望",
-    text: "プラン①（オリジナルデザインのカップ・開発費0円）でのお見積りと進め方を相談したいです。",
+    label: "＋ 天面シール支給カップの見積り希望",
+    text: "プラン①（天面シールご支給のオリジナルカップ・開発費0円）でのお見積りと進め方を相談したいです。",
   },
   {
     label: "＋ 海外ゲスト・アレルギー対応で検討",
     text: "海外のお客様（ヴィーガン・GF）や乳・卵・小麦アレルギー対応のデザートとして検討しています。",
   },
   {
-    label: "＋ こだわりの果物・特産品で作りたい",
-    text: "こだわりの果物・地域食材を使った専用フレーバー開発（カップ／2Lバルク）を検討しています。",
+    label: "＋ 果物・特産品でレシピ開発したい",
+    text: "ご指定の果物・特産品を使った専用レシピ開発（プラン②・カップ／2Lバルク）を検討しています。",
   },
   {
-    label: "＋ お茶・焙煎コーヒーで作りたい",
-    text: "茶葉・焙煎コーヒーを使った専用フレーバーを検討しています。",
+    label: "＋ お茶・焙煎コーヒーで開発したい",
+    text: "茶葉・焙煎コーヒーを使った専用レシピ開発（プラン②）を検討しています。",
   },
 ];
 
@@ -345,10 +345,10 @@ export default function OemContactSection() {
 
   const summaryBanner =
     activeTab === "sample"
-      ? "商品代無料（クール便送料のみ着払い）・原則翌日に冷凍便で発送します。"
+      ? "商品代 0円（クール便送料のみ着払い）・原則お申し込みの翌日に発送します。"
       : selectedCourse === "seal_only"
         ? "通常2〜3営業日以内に、お客様専用の概算お見積り・条件確認ページをメールでお送りします。"
-        : "通常2〜3営業日以内に、3つの味の方向性案と概算お見積りページをメールでお送りします。";
+        : "通常2〜3営業日以内に、レシピ開発のご提案とお見積りページをメールでお送りします。";
 
   return (
     <section id="contact-form" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
@@ -874,8 +874,8 @@ export default function OemContactSection() {
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="text-brand h-3.5 w-3.5" aria-hidden="true" />
                     {activeTab === "oem"
-                      ? "相談・お見積り無料 ／ 営業電話なし"
-                      : "商品代無料（クール便送料のみ着払い） ／ 営業電話なし"}
+                      ? "ご相談・お見積り無料（通常2〜3営業日以内にご返信）"
+                      : "商品代 0円・クール便送料のみ着払い（原則翌日発送）"}
                   </span>
                 </div>
               </form>

@@ -486,7 +486,7 @@ export default function WholesaleContactCard({
           </button>
           <p className="text-ink-muted mt-2.5 text-center font-sans text-xs leading-relaxed">
             {activeTab === "sample"
-              ? "商品代は無料・クール便の送料のみ着払い（原則お申し込みの翌日に発送）／電話での営業連絡は一切いたしません"
+              ? "商品代 0円・クール便の送料のみ着払い（原則お申し込みの翌日に発送）"
               : "通常2営業日以内にメールにてご返信いたします"}
           </p>
         </div>

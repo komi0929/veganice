@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { FLAVOR_SPECS } from "@/app/data/flavorSpecs";
 import { dispatchOemIntent } from "../lib/oemInteraction";
 
@@ -93,7 +92,7 @@ const OEM_FLAVOR_LIST: readonly OemFlavorItem[] = [
 
 const FILTER_TABS: { id: FlavorCategory; label: string }[] = [
   { id: "all", label: "すべて（11種）" },
-  { id: "top6", label: "導入・試食人気 TOP6" },
+  { id: "top6", label: "人気 TOP6" },
   { id: "fruit_soy_free", label: "大豆・ナッツ不使用（果実5種）" },
   { id: "soy_base", label: "豆乳・発酵ベース（5種）" },
   { id: "nut_base", label: "アーモンドミルク（1種）" },
@@ -111,37 +110,16 @@ export default function OemFlavorsCatalogSection() {
   return (
     <section
       id="flavors"
-      className="scroll-mt-16 border-t border-gray-200/80 bg-[#faf8f4] py-10 sm:py-14"
+      className="scroll-mt-16 border-t border-gray-200/80 bg-[#faf8f4] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-              ベースになる定番11フレーバー
-            </h2>
-            <p className="text-ink-muted mt-1.5 text-xs">
-              プラン①のカップ製造や、6個無料サンプルでお選びいただけます（タップで原材料を表示）
-            </p>
-          </div>
-          <div className="space-y-0.5 sm:text-right">
-            <p className="text-ink-muted text-xs">
-              全品：乳・卵・小麦・白砂糖・乳化剤・安定剤・着色料 不使用
-            </p>
-            <p className="text-xs">
-              <Link
-                href="/flavors"
-                target="_blank"
-                className="text-brand font-bold underline underline-offset-4 hover:opacity-80"
-              >
-                海外ゲスト向けの英語フレーバー案内（/flavors）を見る
-              </Link>
-            </p>
-          </div>
-        </div>
+        <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
+          定番11フレーバー
+        </h2>
 
         {/* 絞り込みチップ */}
         <div
-          className="no-scrollbar mt-3.5 flex gap-1.5 overflow-x-auto pb-1"
+          className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto pb-1"
           role="tablist"
           aria-label="フレーバー絞り込み"
         >
@@ -166,8 +144,8 @@ export default function OemFlavorsCatalogSection() {
           })}
         </div>
 
-        {/* 1タップ開閉のスリム一覧グリッド（二重ボタン枠を廃止） */}
-        <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* フレーバー一覧グリッド */}
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => {
             const spec = FLAVOR_SPECS[item.name];
             const allergenText = !spec || spec.allergens === "—" ? "表示対象なし" : spec.allergens;
@@ -235,17 +213,25 @@ export default function OemFlavorsCatalogSection() {
           })}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3">
-          <p className="text-ink text-xs sm:text-sm">
-            <strong>まずは実物で口どけを確認：</strong>
-            お好きな6個を選べる無料サンプル（商品代0円・クール便送料のみ着払い・原則翌日発送）
-          </p>
+        {/* 無料試食サンプル大きく明快な導線 */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-stone-200/90 bg-white p-5 sm:flex-row sm:items-center sm:px-7 sm:py-5">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span className="text-ink text-sm font-bold sm:text-base">
+              お好きな6個おためしサンプル
+            </span>
+            <span className="text-brand text-2xl font-bold tabular-nums sm:text-3xl">
+              商品代 0<span className="text-base sm:text-lg">円</span>
+            </span>
+            <span className="text-ink text-sm font-bold sm:text-base">
+              クール便送料のみご負担（着払い）
+            </span>
+          </div>
           <button
             type="button"
             onClick={() => dispatchOemIntent({ target: "contact", tab: "sample" })}
-            className="border-brand text-brand hover:bg-brand/5 cursor-pointer rounded-full border bg-white px-4 py-1.5 text-xs font-bold transition-colors"
+            className="bg-cta hover:bg-cta-hover min-h-11 w-full shrink-0 cursor-pointer rounded-full px-6 py-2.5 text-sm font-bold text-white transition-colors sm:w-auto"
           >
-            6個無料サンプルを申し込む
+            サンプル6個を申し込む
           </button>
         </div>
       </div>

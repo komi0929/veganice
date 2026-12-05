@@ -11,11 +11,11 @@ interface OemHeaderProps {
 }
 
 const NAV_ITEMS = [
-  { id: "for-whom", label: "こんな方に" },
-  { id: "about-oem", label: "選ばれる理由" },
-  { id: "courses", label: "2つの作り方" },
-  { id: "flavors", label: "11種の味" },
-  { id: "simulator", label: "料金試算" },
+  { id: "for-whom", label: "おすすめの方" },
+  { id: "about-oem", label: "独自製法" },
+  { id: "courses", label: "2つのプラン" },
+  { id: "flavors", label: "定番11種" },
+  { id: "simulator", label: "販売シミュレーション" },
   { id: "faq", label: "よくある質問" },
 ] as const;
 
@@ -64,16 +64,10 @@ function OemHeaderInner({ logoHref, isGuidePage }: { logoHref: string; isGuidePa
         </a>
       </div>
 
-      <div className="flex items-center gap-2 lg:hidden">
-        <a
-          href={hrefFor("faq")}
-          className="text-brand border-brand/30 rounded-full border bg-[#fafaf8] px-3 py-1.5 text-[11px] font-bold"
-        >
-          Q&amp;A検索
-        </a>
+      <div className="flex items-center lg:hidden">
         <a
           href={contactHref}
-          className="bg-cta hover:bg-cta-hover rounded-full px-3.5 py-1.5 text-[11px] font-bold text-white"
+          className="bg-cta hover:bg-cta-hover rounded-full px-4 py-1.5 text-xs font-bold text-white"
         >
           相談・サンプル
         </a>

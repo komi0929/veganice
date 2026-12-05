@@ -2,9 +2,9 @@ import Image from "next/image";
 import DessertContactForm from "./DessertContactForm";
 
 const badges = [
-  "全11種から6個無料（クール便送料のみ着払い）",
+  "全11種から6個おためし（商品代 0円・送料のみ着払い）",
   "原則お申し込みの翌日に専用工房から発送",
-  "初期登録費・月間ノルマすべて0円",
+  "最小4L〜（個食カップは60個〜）必要な時だけ注文可能",
 ] as const;
 
 export default function DessertSampleSection() {
