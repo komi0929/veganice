@@ -73,7 +73,7 @@ export default function OemFloatingCTA() {
       }`}
     >
       <p className="text-ink-muted mb-1.5 text-center text-[10.5px]">
-        相談・3方向案のご提案 0円 ／ 営業電話なし
+        ご相談・お見積り無料 ／ 営業電話なし
       </p>
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
         <a
