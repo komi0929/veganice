@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/app/components/Footer";
 import OemHeader from "../components/OemHeader";
+import OemForWhomSection from "../components/OemForWhomSection";
 import OemCoursesSection from "../components/OemCoursesSection";
 import OemFlavorsCatalogSection from "../components/OemFlavorsCatalogSection";
 import OemSimulatorSection from "../components/OemSimulatorSection";
@@ -11,9 +12,9 @@ import OemFAQSection from "../components/OemFAQSection";
 import OemContactSection from "../components/OemContactSection";
 import OemFloatingCTA from "../components/OemFloatingCTA";
 
-const PLAN_TITLE = "こだわりの素材やロゴでつくる｜小ロット・低コストのクラフトアイスOEM";
+const PLAN_TITLE = "ヴィーガンアイスの小ロットOEM｜あなたの素材やロゴで60個・6Lから";
 const PLAN_DESC =
-  "宿泊施設・飲食店・農園・ブランド開発まで（実店舗がない方もOK）。海外ゲストやアレルギー対応にも好評な植物性クラフトアイスを、初期開発費0円のロゴカップ（60個〜）または試作費税別3万円の専用レシピ開発（2Lバルク6L〜／カップ60個〜）で製造。";
+  "乳・卵・小麦・白砂糖不使用なのに濃厚でなめらかなヴィーガンアイスを小ロットOEM製造。初期開発費0円のロゴカップ（60個〜）と、こだわりの素材からつくる専用開発（60個・業務用6L〜）の2プラン。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
         url: "/images/gelato_circle_lineup.jpg",
         width: 1200,
         height: 630,
-        alt: "SoyStories オリジナルロゴカップ・クラフトアイスOEMのご案内",
+        alt: "SoyStories ヴィーガンアイスOEMのご案内",
       },
     ],
   },
@@ -92,71 +93,42 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
     <>
       <OemHeader isPlanPage />
       <main className="lp-friendly flex-1 pt-14 sm:pt-16">
-        <section
-          id="about-oem"
-          className="scroll-mt-16 border-b border-gray-200 bg-[#f7f3ec] py-9 sm:py-12"
-        >
+        <section className="bg-bg-white border-b border-stone-200/70 py-10 sm:py-14">
           <div className="mx-auto max-w-5xl px-6">
             {storeName && (
               <p className="bg-brand/10 text-brand mb-3 inline-block rounded-full px-4 py-1 text-xs font-bold">
-                {storeName} 様 向け オリジナルアイスOEM・小ロット製造のご案内
+                {storeName} 様 向け オリジナルアイス製造のご案内
               </p>
             )}
-            <h1 className="text-ink text-xl leading-snug font-bold sm:text-3xl">
-              こだわりの素材やロゴでつくる｜
-              <span className="whitespace-nowrap">小ロット・低コスト</span>の
-              <span className="whitespace-nowrap">クラフトアイスOEM</span>
-            </h1>
-            <p className="text-ink-light mt-2.5 text-sm leading-relaxed sm:text-[15px]">
-              乳・卵・小麦・白砂糖不使用。海外のお客様（ヴィーガン・GF・HappyCow
-              ★5.0）やアレルギー対応から一般のお客様まで喜ばれる植物性
-              <span className="whitespace-nowrap">クラフトアイス</span>
-              です。実店舗がない方や宿泊施設・生産者様でも、
-              <strong>
-                ②「こだわりの素材でオリジナル開発（2Lバルク6L〜／100mlカップ60個〜・試作費
-                税別¥30,000）」
-              </strong>
-              と<strong>①「フタだけロゴ変更（100mlカップ60個〜・初期開発費¥0）」</strong>
-              の2プランからスピーディーに
-              <span className="whitespace-nowrap">始められます</span>（
-              <span className="whitespace-nowrap">定期縛りなし</span>・
-              <strong>納品月末締め翌月末請求書払い</strong>）。
+            <p className="text-brand text-xs font-bold tracking-wider">
+              乳・卵・小麦・白砂糖不使用の植物性ジェラート
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-              <a
-                href="#courses"
-                className="bg-brand rounded-full px-4 py-2 text-white transition-colors"
-              >
-                2プラン比較表 ↓
-              </a>
-              <a
-                href="#flavors"
-                className="text-ink rounded-full border border-gray-300 bg-white px-4 py-2"
-              >
-                11種の味・原材料 ↓
-              </a>
-              <a
-                href="#faq"
-                className="text-ink rounded-full border border-gray-300 bg-white px-4 py-2"
-              >
-                🔍 疑問を検索（Q&amp;A） ↓
-              </a>
+            <h1 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold sm:text-4xl">
+              あなたの素材やロゴでつくる、
+              <span className="whitespace-nowrap">ヴィーガンアイス</span>の
+              <span className="whitespace-nowrap">小ロットOEM。</span>
+            </h1>
+            <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
+              フタにロゴを貼るだけの60個（初期開発費0円）から、果物やお茶を使った専用レシピ開発（60個・業務用6L〜）まで、定期ノルマなしで手軽に始められます。
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold">
               <a
                 href="#contact-form"
-                className="bg-cta hover:bg-cta-hover rounded-full px-4 py-2 text-white transition-colors"
+                className="bg-cta hover:bg-cta-hover rounded-full px-6 py-2.5 text-sm text-white transition-colors"
               >
-                相談・サンプル申込フォームへ ↓
+                無料で相談・見積りする
               </a>
               <Link
                 href={fullOemHref}
-                className="text-ink-light hover:text-brand rounded-full border border-gray-300 bg-white px-4 py-2 transition-colors"
+                className="text-brand underline underline-offset-4 hover:opacity-80"
               >
-                直営店実績も含めた全体ページへ
+                おいしさの理由・直営店実績も含めて見る
               </Link>
             </div>
           </div>
         </section>
 
+        <OemForWhomSection />
         <OemCoursesSection />
         <OemFlavorsCatalogSection />
         <OemSimulatorSection />

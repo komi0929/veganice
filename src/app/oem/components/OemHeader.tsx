@@ -11,11 +11,12 @@ interface OemHeaderProps {
 }
 
 const NAV_ITEMS = [
-  { id: "courses", label: "2プラン比較" },
-  { id: "flavors", label: "11種の味・原材料" },
-  { id: "simulator", label: "総額・利益試算" },
-  { id: "specs", label: "丸シール・素材条件" },
-  { id: "faq", label: "疑問を検索（Q&A）" },
+  { id: "for-whom", label: "こんな方に" },
+  { id: "about-oem", label: "選ばれる理由" },
+  { id: "courses", label: "2つの作り方" },
+  { id: "flavors", label: "11種の味" },
+  { id: "simulator", label: "料金試算" },
+  { id: "faq", label: "よくある質問" },
 ] as const;
 
 function OemHeaderInner({ logoHref, isGuidePage }: { logoHref: string; isGuidePage: boolean }) {
