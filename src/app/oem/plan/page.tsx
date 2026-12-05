@@ -104,8 +104,10 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
               乳・卵・小麦・白砂糖不使用｜植物性アイスの小ロットOEM製造
             </p>
             <h1 className="text-ink mt-2 font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-4xl">
-              60個・6Lからつくれる、オリジナルの
-              <span className="whitespace-nowrap">ヴィーガンアイス。</span>
+              60個・6Lからつくれる、
+              <span className="mt-0.5 block sm:inline">
+                オリジナルの<span className="whitespace-nowrap">ヴィーガンアイス。</span>
+              </span>
             </h1>
             <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
               オリジナルデザインのカップアイス（初期開発費0円）と、こだわりの食材を使った専用フレーバー開発。濃厚でなめらかな植物性アイスを、必要な数だけ小ロットでお作りします。

@@ -93,8 +93,8 @@ export default function OemCoursesSection() {
                   <span className="text-brand text-3xl font-bold tabular-nums">税別 30,000円</span>
                 </div>
                 <p className="text-ink mt-1.5 text-sm font-bold tabular-nums">
-                  100mlカップ 60個から（税別 {PRICING_CONSTANTS.cupOemPriceExTax}円／個）または
-                  業務用2Lバルク 3本＝6Lから（2L 税別{" "}
+                  100mlカップ 60個から（税別 {PRICING_CONSTANTS.cupOemPriceExTax}円／個）または{" "}
+                  <span className="whitespace-nowrap">業務用2Lバルク</span> 3本＝6Lから（2L 税別{" "}
                   {PRICING_CONSTANTS.bulk2LPriceExTax.toLocaleString("ja-JP")}円／本）
                 </p>
               </div>

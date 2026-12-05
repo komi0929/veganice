@@ -1,8 +1,10 @@
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 const QUALITY_POINTS: ReadonlyArray<{
   title: string;
+  titleNode?: React.ReactNode;
   body: string;
   image: string;
   imagePosition?: string;
@@ -17,6 +19,11 @@ const QUALITY_POINTS: ReadonlyArray<{
   },
   {
     title: "乳・卵・小麦を持ち込まない専用工房",
+    titleNode: (
+      <>
+        乳・卵・小麦を持ち込まない<span className="whitespace-nowrap">専用工房</span>
+      </>
+    ),
     body: "福岡の専用工房で製造し、白砂糖も不使用です。アレルギーをお持ちの方や海外からのゲストにも安心してお出しいただけます。",
     image: "/images/serving/serving_monaka.jpg",
     imagePosition: "object-[center_72%]",
@@ -25,6 +32,11 @@ const QUALITY_POINTS: ReadonlyArray<{
   },
   {
     title: "食事制限のない方からも選ばれるおいしさ",
+    titleNode: (
+      <>
+        食事制限のない方からも選ばれる<span className="whitespace-nowrap">おいしさ</span>
+      </>
+    ),
     body: "福岡の直営店には普段乳製品のアイスを食べるお客様も多く来店され、Google口コミ270件以上で★4.7、海外グルメサイトHappyCowで★5.0の評価をいただいています。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "国産米と米麹甘酒の発酵素材",
@@ -57,7 +69,7 @@ export default function OemPremiseSection() {
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-ink font-serif text-base leading-snug font-bold sm:text-lg">
-                  {item.title}
+                  {item.titleNode ?? item.title}
                 </h3>
                 <p className="text-ink-light mt-2 text-xs leading-[1.75] sm:text-sm">{item.body}</p>
                 {item.extraLink && (
