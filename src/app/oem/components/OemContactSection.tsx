@@ -295,7 +295,7 @@ export default function OemContactSection() {
   const summaryBanner =
     activeTab === "sample"
       ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円）・原則翌日発送"
-      : "通常2〜3営業日以内に、お見積り・進行内容をまとめた「貴店専用の進行ページ」をメールでご案内します。";
+      : "通常2〜3営業日以内に、お見積り条件と今後の進め方をメールでご案内します。";
 
   return (
     <section id="contact-form" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
@@ -333,11 +333,12 @@ export default function OemContactSection() {
                   <p className="text-ink font-bold">今後の流れ</p>
                   <ol className="text-ink-light mt-2 list-decimal space-y-1 pl-4">
                     <li>
-                      通常2〜3営業日以内に、<strong>貴店専用の進行・お見積り確認ページ</strong>
-                      をメールでご案内します。
+                      通常2〜3営業日以内に、<strong>お見積り条件・仕様と今後の進め方</strong>
+                      をメールでご案内します（お見積り・ご検討段階でのシールデザイン準備は不要です）。
                     </li>
                     <li>
-                      レシピ確定までのやり取り（試作サンプル2回までのご確認）や、丸シール型紙（.ai）・制作ガイドPDFのダウンロードも、すべてその専用ページ1つで進められます。
+                      条件にご納得いただき<strong>正式にご発注いただいた後</strong>
+                      、必要事項のご提出と丸シール台紙データ（.ai）のダウンロードができる専用お手続きページをご案内します。
                     </li>
                   </ol>
                 </div>
