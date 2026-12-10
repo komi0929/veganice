@@ -19,6 +19,11 @@ import {
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "./SampleFlavorPicker";
+import { SampleShippingConfirmModal, SampleShippingNotice } from "./SampleShippingConfirmModal";
+import {
+  summarizeSampleFlavorsFromForm,
+  validateSampleBeforeConfirm,
+} from "@/app/lib/sampleShippingHelper";
 
 const initialState: ContactState = {
   success: false,
@@ -105,7 +110,12 @@ export default function ContactForm() {
   );
 
   const errorBannerRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const confirmedSubmitRef = useRef(false);
   const lastLookedUpZip = useRef<string>("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [precheckError, setPrecheckError] = useState<string | null>(null);
+  const [sampleSummaryForModal, setSampleSummaryForModal] = useState("おまかせ6個");
 
   const [prevSearch, setPrevSearch] = useState<string>("");
   if (searchString !== prevSearch) {
@@ -175,6 +185,39 @@ export default function ContactForm() {
       fd.set("requestId", activeRequestId || createRequestId());
     }
     formAction(fd);
+  };
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (activeTab !== "sample") return;
+    if (confirmedSubmitRef.current) {
+      confirmedSubmitRef.current = false;
+      return;
+    }
+    e.preventDefault();
+    const err = validateSampleBeforeConfirm({
+      companyName,
+      contactName,
+      email,
+      phone,
+      postalCode,
+      address,
+    });
+    if (err) {
+      setPrecheckError(err);
+      requestAnimationFrame(() => {
+        errorBannerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      return;
+    }
+    setPrecheckError(null);
+    setSampleSummaryForModal(summarizeSampleFlavorsFromForm(formRef.current));
+    setConfirmOpen(true);
+  };
+
+  const handleConfirmSampleSubmit = () => {
+    confirmedSubmitRef.current = true;
+    setConfirmOpen(false);
+    formRef.current?.requestSubmit();
   };
 
   const handlePhoneBlur = () => {
@@ -334,7 +377,9 @@ export default function ContactForm() {
           )}
 
           <form
+            ref={formRef}
             action={handleFormAction}
+            onSubmit={handleFormSubmit}
             aria-label="お問い合わせフォーム"
             className="relative space-y-5"
           >
@@ -358,10 +403,14 @@ export default function ContactForm() {
               />
             </div>
 
-            {state.message && !state.success && (
+            {((state.message && !state.success) || precheckError) && (
               <div ref={errorBannerRef} className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
-                {state.message}
+                {precheckError || state.message}
               </div>
+            )}
+
+            {activeTab === "sample" && (
+              <SampleShippingNotice address={address} postalCode={postalCode} />
             )}
 
             {/* 共通フィールド: 店舗名・担当者名 */}
@@ -624,27 +673,51 @@ export default function ContactForm() {
             </div>
 
             {/* 送信ボタン */}
-            <div className="pt-2 text-center">
+            <div className="space-y-3 pt-2 text-center">
+              {activeTab === "sample" && (
+                <SampleShippingNotice address={address} postalCode={postalCode} compact />
+              )}
               <button
                 type="submit"
                 disabled={isPending}
-                className={`bg-cta hover:bg-cta-hover inline-flex w-full cursor-pointer items-center justify-center rounded-full px-12 py-4 font-sans text-base font-bold text-white shadow-sm transition-all md:w-auto md:text-lg ${
+                className={`bg-cta hover:bg-cta-hover inline-flex w-full cursor-pointer items-center justify-center rounded-full px-10 py-4 font-sans text-base font-bold text-white shadow-sm transition-all md:w-auto md:text-lg ${
                   isPending ? "cursor-wait opacity-70" : "animate-breathe hover:shadow-md"
                 }`}
               >
                 {isPending
                   ? "送信中..."
                   : activeTab === "sample"
-                    ? "試食サンプル6個を申し込む →"
+                    ? "入力内容・着払い送料を確認して申し込む →"
                     : "相談内容を送る →"}
               </button>
-              <p className="text-ink-muted mt-3 font-sans text-xs leading-relaxed">
+              <p
+                className={`font-sans text-xs leading-relaxed ${
+                  activeTab === "sample" ? "font-bold text-amber-900" : "text-ink-muted"
+                }`}
+              >
                 {activeTab === "sample"
-                  ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円・原則翌日発送）"
+                  ? "※次の確認画面で着払い送料をご確認のうえ、お申し込み確定となります（商品代0円・原則翌日発送）"
                   : "通常2〜3営業日以内にメールにてご返信いたします"}
               </p>
             </div>
           </form>
+
+          <SampleShippingConfirmModal
+            open={confirmOpen}
+            summary={{
+              companyName,
+              contactName,
+              email,
+              phone,
+              postalCode,
+              address,
+              receiveNote,
+              sampleSummary: sampleSummaryForModal,
+            }}
+            isPending={isPending}
+            onCancel={() => setConfirmOpen(false)}
+            onConfirm={handleConfirmSampleSubmit}
+          />
 
           {/* LINE CTA */}
           <div className="mt-6 border-t border-gray-100 pt-6 text-center">

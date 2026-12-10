@@ -19,6 +19,14 @@ import {
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
 import SampleFlavorPicker from "../../components/SampleFlavorPicker";
+import {
+  SampleShippingConfirmModal,
+  SampleShippingNotice,
+} from "../../components/SampleShippingConfirmModal";
+import {
+  summarizeSampleFlavorsFromForm,
+  validateSampleBeforeConfirm,
+} from "@/app/lib/sampleShippingHelper";
 
 const initialState: ContactState = {
   success: false,
@@ -147,7 +155,12 @@ export default function DessertContactForm() {
   );
 
   const errorBannerRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const confirmedSubmitRef = useRef(false);
   const lastLookedUpZip = useRef<string>("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [precheckError, setPrecheckError] = useState<string | null>(null);
+  const [sampleSummaryForModal, setSampleSummaryForModal] = useState("おまかせ6個");
 
   const [prevSearch, setPrevSearch] = useState<string>("");
   if (searchString !== prevSearch) {
@@ -217,6 +230,39 @@ export default function DessertContactForm() {
       fd.set("requestId", activeRequestId || createRequestId());
     }
     formAction(fd);
+  };
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (activeTab !== "sample") return;
+    if (confirmedSubmitRef.current) {
+      confirmedSubmitRef.current = false;
+      return;
+    }
+    e.preventDefault();
+    const err = validateSampleBeforeConfirm({
+      companyName,
+      contactName,
+      email,
+      phone,
+      postalCode,
+      address,
+    });
+    if (err) {
+      setPrecheckError(err);
+      requestAnimationFrame(() => {
+        errorBannerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      return;
+    }
+    setPrecheckError(null);
+    setSampleSummaryForModal(summarizeSampleFlavorsFromForm(formRef.current));
+    setConfirmOpen(true);
+  };
+
+  const handleConfirmSampleSubmit = () => {
+    confirmedSubmitRef.current = true;
+    setConfirmOpen(false);
+    formRef.current?.requestSubmit();
   };
 
   const handlePhoneBlur = () => {
@@ -322,7 +368,9 @@ export default function DessertContactForm() {
       </div>
 
       <form
+        ref={formRef}
         action={handleFormAction}
+        onSubmit={handleFormSubmit}
         aria-label="お問い合わせフォーム"
         className="relative mt-5 space-y-4"
       >
@@ -346,10 +394,14 @@ export default function DessertContactForm() {
           />
         </div>
 
-        {state.message && !state.success && (
+        {((state.message && !state.success) || precheckError) && (
           <div ref={errorBannerRef} className="rounded-xl bg-red-50 p-4 text-sm text-red-600">
-            {state.message}
+            {precheckError || state.message}
           </div>
+        )}
+
+        {activeTab === "sample" && (
+          <SampleShippingNotice address={address} postalCode={postalCode} />
         )}
 
         <Field id="companyName" label="お店・施設名" required error={state.errors?.companyName}>
@@ -514,7 +566,10 @@ export default function DessertContactForm() {
           </Field>
         </div>
 
-        <div className="pt-2">
+        <div className="space-y-3 pt-2">
+          {activeTab === "sample" && (
+            <SampleShippingNotice address={address} postalCode={postalCode} compact />
+          )}
           <button
             type="submit"
             disabled={isPending}
@@ -525,16 +580,37 @@ export default function DessertContactForm() {
             {isPending
               ? "送信中…"
               : activeTab === "sample"
-                ? "試食サンプル6個を申し込む →"
+                ? "入力内容・着払い送料を確認して申し込む →"
                 : "相談内容を送る →"}
           </button>
-          <p className="text-ink-muted mt-2.5 text-center text-xs leading-relaxed">
+          <p
+            className={`text-center text-xs leading-relaxed ${
+              activeTab === "sample" ? "font-bold text-amber-900" : "text-ink-muted"
+            }`}
+          >
             {activeTab === "sample"
-              ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円・原則翌日発送）"
+              ? "※次の確認画面で着払い送料をご確認のうえ、お申し込み確定となります（商品代0円・原則翌日発送）"
               : "通常2〜3営業日以内にメールにてご返信いたします"}
           </p>
         </div>
       </form>
+
+      <SampleShippingConfirmModal
+        open={confirmOpen}
+        summary={{
+          companyName,
+          contactName,
+          email,
+          phone,
+          postalCode,
+          address,
+          receiveNote,
+          sampleSummary: sampleSummaryForModal,
+        }}
+        isPending={isPending}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={handleConfirmSampleSubmit}
+      />
 
       <div className="mt-5 border-t border-gray-100 pt-5 text-center">
         <p className="text-ink-light text-xs">公式LINEからのご質問も承っております</p>

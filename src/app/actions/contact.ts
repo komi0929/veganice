@@ -8,6 +8,7 @@ import {
   normalizeDomesticPhone,
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
+import { resolveSampleShippingRegion } from "@/app/lib/sampleShippingHelper";
 
 const ALLOWED_FLAVORS = [
   "もも",
@@ -590,9 +591,14 @@ export async function submitContact(
   }
 
   const caseLabel = caseNumber ? `（受付番号：${caseNumber}）` : "";
+  const sampleRegion =
+    data.formType === "sample" ? resolveSampleShippingRegion(data.address, data.postalCode) : null;
+  const sampleShippingText = sampleRegion
+    ? `${sampleRegion.label}・税込${sampleRegion.coolFareTaxIncl.size60.toLocaleString()}円（福岡発60サイズ）`
+    : "福岡発60サイズ：税込1,215〜2,205円";
   const successMessage =
     data.formType === "sample"
-      ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。クール冷凍便送料は着払い（福岡発60サイズ：税込1,215〜2,205円）となります。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}`
+      ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}\n\n【着払い送料のご案内】\nヤマト運輸クール冷凍便の送料（目安：${sampleShippingText}）はお客様ご負担（着払い）となります。お受け取り時に配送ドライバーへお支払いください。\n万一、発送前の変更・キャンセルをご希望の場合は、確認メールへのご返信にてお早めにご連絡ください。`
       : data.formType === "oem"
         ? data.oemCourse === "seal_only"
           ? `OEM（プラン①：天面シールご支給カップ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、ご希望に合わせたお見積り条件と納期目安をメールでご案内いたします（ご検討段階でのシールデザイン準備は不要です）。`
