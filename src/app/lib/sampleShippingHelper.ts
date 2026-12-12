@@ -1,8 +1,8 @@
 import { SHIPPING_REGIONS, type ShippingRegion } from "@/app/oem/data/oemSpecs";
 
 const PREF_TO_REGION_KEY: ReadonlyArray<{ pref: string; key: ShippingRegion["key"] }> = [
-  { pref: "北海道", key: "hokkaido_okinawa" },
-  { pref: "沖縄", key: "hokkaido_okinawa" },
+  { pref: "北海道", key: "hokkaido" },
+  { pref: "沖縄", key: "okinawa" },
   { pref: "青森", key: "tohoku" },
   { pref: "岩手", key: "tohoku" },
   { pref: "宮城", key: "tohoku" },
@@ -53,7 +53,8 @@ const PREF_TO_REGION_KEY: ReadonlyArray<{ pref: string; key: ShippingRegion["key
 function regionKeyFromPostalDigits(digits: string): ShippingRegion["key"] | null {
   if (digits.length < 2) return null;
   const p2 = Number(digits.slice(0, 2));
-  if (p2 === 0 || (p2 >= 4 && p2 <= 9) || p2 === 90) return "hokkaido_okinawa";
+  if (p2 === 90) return "okinawa";
+  if (p2 === 0 || (p2 >= 4 && p2 <= 9)) return "hokkaido";
   if (p2 >= 1 && p2 <= 3) return "tohoku";
   if (p2 >= 96 && p2 <= 99) return "tohoku";
   if ((p2 >= 10 && p2 <= 40) || p2 === 94 || p2 === 95) return "kanto_shinetsu";

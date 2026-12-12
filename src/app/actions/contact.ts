@@ -594,8 +594,8 @@ export async function submitContact(
   const sampleRegion =
     data.formType === "sample" ? resolveSampleShippingRegion(data.address, data.postalCode) : null;
   const sampleShippingText = sampleRegion
-    ? `${sampleRegion.label}・税込${sampleRegion.coolFareTaxIncl.size60.toLocaleString()}円（福岡発60サイズ）`
-    : "福岡発60サイズ：税込1,215〜2,205円";
+    ? `${sampleRegion.label}・税込${sampleRegion.sampleCodSize60.toLocaleString()}円（福岡発60サイズ・着払い通常料金）`
+    : "福岡発60サイズ：税込1,215〜2,615円（着払い通常料金）";
   const successMessage =
     data.formType === "sample"
       ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}\n\n【着払い送料のご案内】\nヤマト運輸クール冷凍便の送料（目安：${sampleShippingText}）はお客様ご負担（着払い）となります。お受け取り時に配送ドライバーへお支払いください。\n万一、発送前の変更・キャンセルをご希望の場合は、確認メールへのご返信にてお早めにご連絡ください。`

@@ -292,7 +292,7 @@ export default async function WholesaleBriefPage({ searchParams }: WholesaleBrie
                   試食サンプル6個を申し込む ↓
                 </a>
                 <span className="text-ink-muted text-[11.5px]">
-                  商品代0円・送料のみ着払い（税込1,215〜2,205円）
+                  商品代0円・送料のみ着払い（税込1,215〜2,615円）
                 </span>
                 <Link
                   href="/dessert"

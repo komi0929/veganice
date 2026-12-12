@@ -220,7 +220,7 @@ export default function OemFlavorsCatalogSection() {
               商品代 0<span className="text-base sm:text-lg">円</span>
             </span>
             <span className="text-ink text-sm font-bold sm:text-base">
-              冷凍便送料のみ着払い（税込1,215〜2,205円・原則翌日発送）
+              冷凍便送料のみ着払い（税込1,215〜2,615円・原則翌日発送）
             </span>
           </div>
           <button

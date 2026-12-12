@@ -54,7 +54,7 @@ export function SampleShippingNotice({
                 ご入力のお届け先（{matchedRegion.label}）の着払い送料目安：
               </span>
               <span className="ml-1 text-sm font-extrabold text-amber-900 tabular-nums">
-                税込 {matchedRegion.coolFareTaxIncl.size60.toLocaleString()}円
+                税込 {matchedRegion.sampleCodSize60.toLocaleString()}円
               </span>
             </div>
           ) : (
@@ -67,7 +67,7 @@ export function SampleShippingNotice({
                   <div key={r.key} className="flex items-center justify-between gap-1">
                     <span className="text-amber-900/80">{r.label}</span>
                     <span className="font-bold tabular-nums">
-                      {r.coolFareTaxIncl.size60.toLocaleString()}円
+                      {r.sampleCodSize60.toLocaleString()}円
                     </span>
                   </div>
                 ))}
@@ -187,7 +187,7 @@ function SampleShippingConfirmModalInner({
                 お届け先エリア（{matchedRegion.label}）の着払い送料目安
               </p>
               <p className="mt-0.5 text-base font-extrabold tabular-nums">
-                税込 {matchedRegion.coolFareTaxIncl.size60.toLocaleString()}円
+                税込 {matchedRegion.sampleCodSize60.toLocaleString()}円
                 <span className="ml-1.5 text-xs font-normal text-amber-900/80">
                   （福岡発・60サイズ）
                 </span>
@@ -197,8 +197,8 @@ function SampleShippingConfirmModalInner({
             <div className="mt-3 rounded-xl border border-amber-300 bg-white px-3 py-2 text-[11px] text-amber-950">
               <p className="font-bold">福岡発・60サイズ クール冷凍便 着払い送料目安（税込）</p>
               <p className="mt-1 leading-relaxed">
-                九州・中国 1,215円 ／ 四国・関西 1,325円 ／ 中部・北陸 1,435円 ／ 関東・信越 1,655円
-                ／ 東北 1,875円 ／ 北海道・沖縄 2,205円
+                九州・中国 1,215円 ／ 四国・関西 1,335円 ／ 中部・北陸 1,465円 ／ 関東・信越 1,735円
+                ／ 東北 2,035円 ／ 北海道 2,615円 ／ 沖縄 1,595円
               </p>
             </div>
           )}

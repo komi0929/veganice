@@ -107,7 +107,7 @@ export default function OemHeroSection() {
               </button>
             </div>
             <p className="text-ink-muted mt-2 text-xs">
-              ※試食サンプル6個は商品代0円・冷凍便送料のみ着払い（福岡発60サイズ：税込1,215〜2,205円）・原則翌日発送
+              ※試食サンプル6個は商品代0円・冷凍便送料のみ着払い（福岡発60サイズ通常料金：税込1,215〜2,615円）・原則翌日発送
             </p>
           </div>
         </div>

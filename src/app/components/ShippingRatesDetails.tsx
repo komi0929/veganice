@@ -32,13 +32,18 @@ export default function ShippingRatesDetails({
                 お届け地域
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                60サイズ（試食6個）
+                試食サンプル着払い
+                <br />
+                <span className="text-[10px] font-normal text-stone-500">60サイズ通常料金</span>
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                100サイズ（4〜6L／60〜120個）
+                80サイズ（〜4L）
               </th>
               <th scope="col" className="px-3 py-2 text-right">
-                120サイズ（8〜12L）
+                100サイズ（5〜10L／60〜120個）
+              </th>
+              <th scope="col" className="px-3 py-2 text-right">
+                120サイズ（11〜12L）
               </th>
             </tr>
           </thead>
@@ -49,7 +54,10 @@ export default function ShippingRatesDetails({
                   {r.label}
                 </th>
                 <td className="text-ink-light px-3 py-2 text-right tabular-nums">
-                  ¥{r.coolFareTaxIncl.size60.toLocaleString()}
+                  ¥{r.sampleCodSize60.toLocaleString()}
+                </td>
+                <td className="text-ink-light px-3 py-2 text-right tabular-nums">
+                  ¥{r.coolFareTaxIncl.size80.toLocaleString()}
                 </td>
                 <td className="text-ink px-3 py-2 text-right font-bold tabular-nums">
                   ¥{r.coolFareTaxIncl.size100.toLocaleString()}
@@ -62,6 +70,9 @@ export default function ShippingRatesDetails({
           </tbody>
         </table>
       </div>
+      <p className="mt-2 font-sans text-[11px] leading-relaxed text-stone-600">
+        ※無料試食サンプル（着払い）はヤマト運輸一般通常料金、本注文（80／100／120サイズ）は契約運賃＋梱包資材費（税込220円）を含みます。
+      </p>
     </details>
   );
 }

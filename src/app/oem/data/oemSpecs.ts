@@ -11,9 +11,16 @@ export interface ShippingRegion {
   key: ShippingRegionKey;
   label: string;
   prefecturesHint: string;
-  /** クール冷凍便 税込送料（60サイズ：試作6個 ／ 100サイズ：カップ60〜120個・バルク6L ／ 120サイズ：バルク12L） */
+  /** 無料試食サンプル着払い 税込送料（ヤマト運輸一般通常運賃・福岡発60サイズ・クール275円込） */
+  sampleCodSize60: number;
+  /**
+   * 本注文・OEM元払い クール冷凍便 税込送料（福岡発ヤマト契約運賃 090876653730-01）
+   * - size60: OEM試作6カップ（梱包資材費200円税抜は試作実費欄で別途計上するため契約運賃実費）
+   * - size80 / size100 / size120: 本注文・OEM量産（契約運賃＋クール代＋梱包資材費200円税抜 × 1.10、注文ページ完全一致）
+   */
   coolFareTaxIncl: {
     size60: number;
+    size80: number;
     size100: number;
     size120: number;
   };
@@ -25,44 +32,58 @@ export type ShippingRegionKey =
   | "chubu_hokuriku"
   | "kanto_shinetsu"
   | "tohoku"
-  | "hokkaido_okinawa";
+  | "hokkaido"
+  | "okinawa";
 
 export const SHIPPING_REGIONS: ReadonlyArray<ShippingRegion> = [
   {
     key: "kyushu_chugoku",
     label: "九州・中国",
     prefecturesHint: "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・山口・広島・岡山・島根・鳥取",
-    coolFareTaxIncl: { size60: 1215, size100: 1710, size120: 2040 },
+    sampleCodSize60: 1215,
+    coolFareTaxIncl: { size60: 1210, size80: 1771, size100: 2189, size120: 2970 },
   },
   {
     key: "shikoku_kansai",
     label: "四国・関西",
     prefecturesHint: "大阪・京都・兵庫・滋賀・奈良・和歌山・香川・徳島・愛媛・高知",
-    coolFareTaxIncl: { size60: 1325, size100: 1820, size120: 2150 },
+    sampleCodSize60: 1335,
+    coolFareTaxIncl: { size60: 1331, size80: 1892, size100: 2310, size120: 3102 },
   },
   {
     key: "chubu_hokuriku",
     label: "中部・北陸",
     prefecturesHint: "愛知・静岡・岐阜・三重・石川・富山・福井",
-    coolFareTaxIncl: { size60: 1435, size100: 1930, size120: 2260 },
+    sampleCodSize60: 1465,
+    coolFareTaxIncl: { size60: 1463, size80: 2024, size100: 2442, size120: 3245 },
   },
   {
     key: "kanto_shinetsu",
     label: "関東・信越",
     prefecturesHint: "東京・神奈川・千葉・埼玉・茨城・栃木・群馬・山梨・長野・新潟",
-    coolFareTaxIncl: { size60: 1655, size100: 2150, size120: 2480 },
+    sampleCodSize60: 1735,
+    coolFareTaxIncl: { size60: 1727, size80: 2288, size100: 2706, size120: 3542 },
   },
   {
     key: "tohoku",
     label: "東北",
     prefecturesHint: "宮城・山形・福島・青森・岩手・秋田",
-    coolFareTaxIncl: { size60: 1875, size100: 2370, size120: 2700 },
+    sampleCodSize60: 2035,
+    coolFareTaxIncl: { size60: 2035, size80: 2596, size100: 3014, size120: 3872 },
   },
   {
-    key: "hokkaido_okinawa",
-    label: "北海道・沖縄",
-    prefecturesHint: "北海道・沖縄",
-    coolFareTaxIncl: { size60: 2205, size100: 2810, size120: 3250 },
+    key: "hokkaido",
+    label: "北海道",
+    prefecturesHint: "北海道",
+    sampleCodSize60: 2615,
+    coolFareTaxIncl: { size60: 2607, size80: 3168, size100: 3586, size120: 4510 },
+  },
+  {
+    key: "okinawa",
+    label: "沖縄",
+    prefecturesHint: "沖縄",
+    sampleCodSize60: 1595,
+    coolFareTaxIncl: { size60: 1595, size80: 2486, size100: 3234, size120: 4158 },
   },
 ];
 

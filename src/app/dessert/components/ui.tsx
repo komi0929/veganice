@@ -67,7 +67,7 @@ interface CtaButtonProps {
 /** サンプル申込への主CTA。ボタン内の文言は短く、補足は下のキャプションへ逃がす */
 export function CtaButton({
   label = "試食サンプル6個を申し込む",
-  caption = "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,205円）・原則翌日発送",
+  caption = "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円）・原則翌日発送",
   href = "#contact-form",
   fullWidthOnMobile = true,
 }: CtaButtonProps) {
