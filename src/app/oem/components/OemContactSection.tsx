@@ -451,6 +451,14 @@ export default function OemContactSection() {
                         );
                       })}
                     </div>
+                    {selectedCourse === "seal_only" && (
+                      <p className="mt-2.5 border-l-4 border-amber-500 bg-amber-50/80 px-3.5 py-2 text-xs leading-relaxed text-amber-950">
+                        <strong>
+                          ※天面シールはお客様ご手配（デザイン・印刷は弊社では行いません）：
+                        </strong>
+                        そのぶん通常の定番カップ（税別300円）よりシール代分（税込15円／個）をお値引きした税別286円（税込目安309円）でご提供しています。ご検討段階でのデザイン準備は不要です。
+                      </p>
+                    )}
                   </div>
                 )}
 

@@ -164,7 +164,8 @@ export default function OemSimulatorSection() {
                 >
                   <p className="text-sm font-bold">100ml 個食カップ（60個〜）</p>
                   <p className="text-ink-muted mt-0.5 text-xs">
-                    客室・売店・物販・ECに（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円 税別）
+                    客室・売店・物販・ECに（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円
+                    税別・シールご手配値引き後）
                   </p>
                 </button>
 
@@ -347,7 +348,11 @@ export default function OemSimulatorSection() {
                 この条件（{formatId === "bulk" ? "2Lバルク" : "100mlカップ"}）で無料相談する
               </button>
               <p className="text-ink-muted mt-2 text-[11px] leading-relaxed">
-                ※天面丸シールの印刷手配費およびプラン②のご指定食材（無償ご支給分）は含みません。
+                ※天面丸シールのデザイン・印刷手配はお客様ご負担（弊社では行いません）。そのぶん通常価格（税別
+                {PRICING_CONSTANTS.cupBasePriceExTax}円）よりシール代分（税込
+                {PRICING_CONSTANTS.cupStickerDiscountTaxIncl}円／個）をお値引きした税別
+                {PRICING_CONSTANTS.cupOemPriceExTax}
+                円で試算しています（プラン②のご指定食材は無償ご支給）。
               </p>
             </div>
           </div>

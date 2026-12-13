@@ -55,11 +55,25 @@ export default function OemCoursesSection() {
                 </div>
                 <p className="text-ink mt-2 text-sm font-bold tabular-nums">
                   100mlカップ：1味 60個から（1個 {PRICING_CONSTANTS.cupOemPriceExTax}円{" "}
-                  <span className="text-ink-muted text-xs font-normal">税別</span>）
+                  <span className="text-ink-muted text-xs font-normal">
+                    税別／税込目安 {PRICING_CONSTANTS.cupOemPriceTaxIncl}円
+                  </span>
+                  ）
                 </p>
-                <p className="text-ink-muted mt-1 text-xs leading-relaxed">
-                  ※フタ用の天面丸シールはお客様にてデザイン・印刷のうえご支給いただきます
-                </p>
+                <div className="mt-3 border-l-4 border-amber-500 bg-amber-50/80 px-3.5 py-2.5 text-xs leading-relaxed">
+                  <p className="text-ink font-bold">
+                    天面シールはお客様ご手配（デザイン・印刷は弊社では行いません）
+                  </p>
+                  <p className="text-ink-light mt-1">
+                    そのぶん、通常の定番カップ（税別{PRICING_CONSTANTS.cupBasePriceExTax}円／税込
+                    {PRICING_CONSTANTS.cupBasePriceTaxIncl}円）から
+                    <strong className="text-ink font-bold">
+                      シール代分（1個あたり税込{PRICING_CONSTANTS.cupStickerDiscountTaxIncl}
+                      円）をお値引き
+                    </strong>
+                    した価格でご提供しています。お預かりしたシールを弊社で貼付して納品します。
+                  </p>
+                </div>
               </div>
 
               <p className="text-ink-light mt-4 text-xs leading-[1.8] sm:text-sm">
