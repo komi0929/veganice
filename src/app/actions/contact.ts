@@ -207,7 +207,7 @@ const FORMAT_LABELS: Record<z.infer<typeof oemSchema>["packageFormat"], string> 
 
 const ALLERGEN_LABELS: Record<z.infer<typeof oemSchema>["allergenStatus"], string> = {
   free_confirmed: "素材・加工場所ともに卵・乳・小麦不使用を確認済み",
-  checking: "確認中（後ほど規格書等で確認）",
+  checking: "確認中（ご相談時に確認）",
   contains_or_unknown:
     "卵・乳・小麦を含む可能性あり／不明（工房持ち込み不可のため代替・別案を要確認）",
   none_seal_only: "素材の持ち込みなし（シール変更のみ）",
