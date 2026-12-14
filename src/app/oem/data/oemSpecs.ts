@@ -116,8 +116,8 @@ export const PRICING_CONSTANTS = {
   bulkOemMinTubs: 3,
   /** オリジナルバルク推奨ロット（12L ＝ 2L×6本） */
   bulkOemRecommendedTubs: 6,
-  /** 試作1回あたりの原材料実費（1.5L × 1円/ml・税別） */
-  trialIngredientFeeExTax: 1500,
+  /** 試作1回あたりのベース原材料実費（2026-12-14改定：初期開発費30,000円に含むため0円） */
+  trialIngredientFeeExTax: 0,
   /** 試作1回あたりの梱包資材費（税別） */
   trialMaterialFeeExTax: 200,
   /** 3回戦目以降の追加調整費（税別） */
@@ -181,7 +181,7 @@ export const OEM_COURSES: ReadonlyArray<OemCourseSpec> = [
     availableFormats: ["cup", "bulk"],
     idealFor: "こだわりの果物や特産品を使って、中身からオリジナルのアイスを作りたい方に",
     detailPoints: [
-      "専用レシピ開発費 30,000円（税別）＋主役食材は無償ご支給＋試作時の原材料費・送料実費",
+      "専用レシピ開発費 30,000円（税別・最大2回までの試作作業・ベース原材料費込）＋主役食材ご支給（仕入代行時は実費）＋発送時の梱包・送料実費",
       "試作サンプルを2回まで作成可能（1回目のご試食後、味の微調整をして2回目の試作まで開発費内で対応）",
       "量産は100ml個食カップ（60個〜・税別286円／個）または業務用2Lバルク（6L〜・税別4,000円／本）",
     ],
@@ -199,7 +199,7 @@ export interface SimulationInput {
 }
 
 export interface SimulationResult {
-  /** 初回試作にかかるご負担合計（税込：開発費＋材料1500円＋資材200円＋送料） */
+  /** 初回試作にかかるご負担合計（税込：開発費＋資材200円＋送料 ※ベース原材料費は開発費込） */
   initialTrialTotalTaxIncl: number;
   /** 初回最小ロット（カップ60個 or バルク6L＝3本）の仕入＋送料合計（税込） */
   firstLotTotalTaxIncl: number;
