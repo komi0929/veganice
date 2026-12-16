@@ -12,9 +12,9 @@ const INBOUND_PRESET_FLAVORS: readonly SampleFlavorName[] = [
 ];
 
 const badges = [
-  "全11種から6個おためし（商品代 0円・送料のみ着払い）",
-  "原則お申し込みの翌日に専用工房から発送",
-  "最小4L〜（個食カップは60個〜）必要な時だけ都度注文",
+  "全11種から6個（商品代0円・送料のみ着払い）",
+  "原則お申し込みの翌日に発送",
+  "本注文は4L〜必要な時だけ",
 ] as const;
 
 export default function InboundSampleSection() {
@@ -28,7 +28,7 @@ export default function InboundSampleSection() {
               無料試食サンプル（6個）
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              海外のお客様に喜ばれる味かどうか、まずは6個
+              まずは無料サンプル6個で、味を
               <span className="whitespace-nowrap">お確かめください。</span>
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">

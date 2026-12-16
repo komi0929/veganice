@@ -80,12 +80,12 @@ const inboundFlavorGroups: WholesaleFlavorGroup[] = [
 
 const menuExamples = [
   {
-    label: "単品アイス・植物性甘味として出す場合",
+    label: "単品・植物性甘味用",
     ja: "植物性クラフトアイス（乳・卵・小麦・白砂糖不使用）",
     en: "Vegan Craft Ice Cream (Made without dairy, eggs, wheat, or refined white sugar)",
   },
   {
-    label: "既存メニューの「選べるアイス変更」として出す場合",
+    label: "既存メニューのアイス変更用",
     ja: "アイスは植物性（乳・卵・小麦不使用）に変更できます",
     en: "Vegan ice cream option available (dairy-, egg- & wheat-free). *Other ingredients may contain dairy or eggs.",
   },
@@ -123,12 +123,10 @@ export default function InboundFlavorsSection() {
               全11種の味・英語メニュー対応
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              海外のお客様に「日本の味」として喜ばれる和茶・国産果実など全11種。
+              「日本の味」として喜ばれる全11種（同価格・4L〜）。
             </h2>
           </div>
-          <p className="text-ink-muted font-sans text-xs">
-            ※カードをタップで全原材料・栄養成分を表示
-          </p>
+          <p className="text-ink-muted font-sans text-xs">※タップで原材料・栄養を表示</p>
         </div>
 
         <div className="mt-6">
@@ -141,21 +139,16 @@ export default function InboundFlavorsSection() {
           className="mt-8 scroll-mt-16 rounded-3xl border border-stone-200/80 bg-white p-5 sm:p-6"
         >
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-brand font-sans text-xs font-bold">
-                海外のお客様への英語案内もそのまま使えます
-              </p>
-              <h3 className="text-ink mt-0.5 font-serif text-lg font-bold">
-                英語メニュー表記のワンタップコピー ＆ 英語11種フレーバーページ
-              </h3>
-            </div>
+            <h3 className="text-ink font-serif text-base font-bold sm:text-lg">
+              英語メニュー表記もワンタップでコピーできます
+            </h3>
             <a
               href="/flavors"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand mt-1 inline-flex items-center font-sans text-xs font-bold underline underline-offset-4 sm:mt-0"
+              className="text-brand inline-flex items-center font-sans text-xs font-bold underline underline-offset-4"
             >
-              英語の11種・原材料ページ（/flavors）を見る ↗
+              英語の11種・成分ページ（/flavors）を見る ↗
             </a>
           </div>
 

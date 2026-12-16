@@ -2,9 +2,9 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
-  "抹茶・ほうじ茶・甘酒バニラなど全11種（乳・卵・小麦・白砂糖不使用）",
-  "英語メニュー表記のコピー＆英語11種案内ページをそのまま利用OK",
-  "最小4Lから味自由・都度注文（1皿 約100円〜／100mlカップも対応）",
+  "乳・卵・小麦・白砂糖不使用（和茶・国産果実など全11種）",
+  "英語メニュー文のコピー＆英語の11種案内ページ付き",
+  "4Lから味自由・都度注文（1皿 約100円〜／100mlカップ可）",
 ] as const;
 
 export default function InboundHeroSection() {
@@ -13,21 +13,21 @@ export default function InboundHeroSection() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 md:grid-cols-12 md:gap-12 md:px-8">
         <div className="md:col-span-7">
           <p className="text-brand font-sans text-xs font-bold tracking-wide">
-            海外のお客様が訪れる甘味処・抹茶カフェ・喫茶店へ
+            海外のお客様が多い甘味処・抹茶カフェ・喫茶店向け
           </p>
 
-          <h1 className="text-ink mt-2.5 font-serif text-[clamp(21px,6.3vw,26px)] leading-[1.38] font-bold tracking-tight sm:mt-3.5 sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
+          <h1 className="text-ink mt-2.5 font-serif text-[clamp(22px,6.4vw,28px)] leading-[1.36] font-bold tracking-tight sm:mt-3.5 sm:text-4xl sm:leading-[1.34] lg:text-[42px]">
             <span className="block">海外のヴィーガンのお客様にも、</span>
             <span className="block">
               <span className="bg-[linear-gradient(transparent_68%,#e6efe8_68%)]">
-                日本の甘味を喜んでもらえる
+                喜ばれる「日本のアイス」
               </span>
-              一品を。
+              を。
             </span>
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.75] sm:text-[15px]">
-            「せっかく日本に来たのに、乳製品が入っていて抹茶やパフェを食べられない」という海外旅行者は少なくありません。今の看板メニューや自家製アイスはそのままに、海外のお客様から絶賛されている植物性クラフトアイスを一品足していただけます。
+            今の看板メニューや自家製アイスはそのまま。乳製品を控える海外旅行者にも、抹茶や和甘味を楽しんでもらえる一品を足せます。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -55,8 +55,7 @@ export default function InboundHeroSection() {
               <span aria-hidden="true">→</span>
             </a>
             <p className="text-ink-muted mt-2 text-center font-sans text-[11.5px] sm:text-xs md:text-left">
-              商品代0円・冷凍便着払い（関西 ¥1,335／中部 ¥1,465／関東 ¥1,735／九州 ¥1,215
-              ほか）・原則翌日発送
+              商品代0円・冷凍便着払い（関西 ¥1,335／中部 ¥1,465／関東 ¥1,735 ほか）・翌日発送
             </p>
           </div>
         </div>
@@ -73,17 +72,13 @@ export default function InboundHeroSection() {
                 className="object-cover object-[center_72%]"
               />
             </div>
-            <div className="mt-2.5 px-2 py-1 text-center">
+            <div className="mt-2 px-2 py-1 text-center">
               <p className="text-brand font-sans text-xs font-bold">
-                世界のヴィーガン検索サイト HappyCow {WHOLESALE_FACTS.happyCowRating}満点 ・ Google{" "}
-                {WHOLESALE_FACTS.googleRating}
+                HappyCow {WHOLESALE_FACTS.happyCowRating}満点 ・ Google{" "}
+                {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）
               </p>
-              <p className="text-ink mt-1 font-serif text-xs font-bold">
-                「アメリカに帰ったら、この抹茶アイスを夢に見ると思う！」
-              </p>
-              <p className="text-ink-muted mt-0.5 font-sans text-[11px]">
-                福岡の直営店に来店された海外旅行者のGoogle口コミ（
-                {WHOLESALE_FACTS.googleReviewCount}）より
+              <p className="text-ink mt-0.5 font-sans text-[11.5px] font-bold">
+                「帰国したら夢に見る味！」と海外旅行者から好評（福岡直営店）
               </p>
             </div>
           </div>

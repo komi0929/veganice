@@ -89,9 +89,9 @@ const INBOUND_REVIEWS = [
 ];
 
 const navItems: WholesaleNavItem[] = [
-  { label: "店頭での喜ばれ方", href: "#serving" },
+  { label: "出し方", href: "#serving" },
   { label: "海外客の声", href: "#reviews" },
-  { label: "11種の味・英語表記", href: "#flavors" },
+  { label: "11種・英語表記", href: "#flavors" },
   { label: "無料サンプル", href: "#contact-form" },
   { label: "よくある質問", href: "#faq" },
 ];
@@ -114,9 +114,9 @@ export default function InboundPage() {
         <InboundHeroSection />
         <InboundServingSection />
         <WholesaleReviewsSlider
-          eyebrow="HappyCow 5.0満点 ・ Google ★4.7（福岡の直営店）"
-          heading="「日本で抹茶アイスを食べられるなんて！」海外旅行者から届く声"
-          lead={`福岡の直営店（Google ${WHOLESALE_FACTS.googleRating}・${WHOLESALE_FACTS.googleReviewCount}）には欧米・アジア・豪州から多くの旅行者が訪れ、ヴィーガンの方にも一緒のテーブルのご友人・ご家族にも「旅一番の思い出になった」と喜ばれています。`}
+          eyebrow="HappyCow 5.0満点 ・ Google ★4.7"
+          heading="福岡の直営店に届く、海外旅行者の声"
+          lead={`欧米・アジア・豪州から多くの旅行者が訪れ、ヴィーガンの方にもご一緒のご友人・ご家族にも喜ばれています（Google口コミ ${WHOLESALE_FACTS.googleReviewCount}）。`}
           variant="dark"
           items={INBOUND_REVIEWS}
         />
