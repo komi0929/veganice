@@ -28,7 +28,7 @@ export default function InboundSampleSection() {
               無料試食サンプル（6個）
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              まずは6個、お店の器や甘味と合わせて味を
+              海外のお客様に喜ばれる味かどうか、まずは6個
               <span className="whitespace-nowrap">お確かめください。</span>
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">

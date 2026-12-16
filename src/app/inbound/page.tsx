@@ -14,9 +14,9 @@ import InboundSampleSection from "./components/InboundSampleSection";
 import InboundFAQSection from "./components/InboundFAQSection";
 import OemCrossLinkBanner from "@/app/components/OemCrossLinkBanner";
 
-const PAGE_TITLE = "甘味処・抹茶カフェ・喫茶店のインバウンド対応に｜業務用 クラフトアイス";
+const PAGE_TITLE = "海外のお客様に喜ばれる日本の植物性アイス｜甘味処・抹茶カフェ・喫茶店向け業務用";
 const DESCRIPTION =
-  "いつもの甘味やドリンクに、植物性アイスという選択肢を。自家製アイスや看板メニューはそのままに、海外のお客様や乳製品を控える方にも選ばれる一品を足せます。乳・卵・小麦・白砂糖不使用、最小4L〜（1皿 約100円〜）。無料試食サンプル6個・原則翌日発送。";
+  "海外からのヴィーガン・乳製品を控えるお客様にも、日本の甘味を一緒に楽しんでもらえる一品を。今の看板メニューや自家製アイスはそのままに、海外旅行者からHappyCow 5.0・Google ★4.7と絶賛される乳・卵・小麦・白砂糖不使用のクラフトアイスを一品足せます。無料試食サンプル6個・翌日発送。";
 const canonical = "https://www.soystories.cafe/inbound";
 const images = [
   {
@@ -47,22 +47,53 @@ export const metadata: Metadata = {
   },
 };
 
-const featuredNames = [
+const OVERSEAS_FIRST_NAMES = [
+  "Audrey Price さん",
   "amanda weidman さん",
   "Shannon Barkley-Nakajima さん",
+  "Lauren Baker さん",
   "Cristina Paulo さん",
 ];
+
 const INBOUND_REVIEWS = [
-  ...featuredNames.flatMap((name) => WHOLESALE_REVIEWS.filter(({ who }) => who === name)),
-  ...WHOLESALE_REVIEWS.filter(({ who }) => !featuredNames.includes(who)),
+  ...OVERSEAS_FIRST_NAMES.flatMap((name) =>
+    WHOLESALE_REVIEWS.filter(({ who }) => who === name).map((item) => {
+      if (item.who === "Audrey Price さん") {
+        return {
+          ...item,
+          quote: [
+            "13年間ヴィーガンだけど、抹茶アイスが一番好き！",
+            "アメリカに帰ったらきっと夢に見ると思う。",
+          ],
+          tag: "アメリカから日本旅行で来店（ヴィーガン歴13年）",
+        };
+      }
+      if (item.who === "amanda weidman さん") {
+        return {
+          ...item,
+          quote: ["今まで食べた抹茶の中で最高の味！", "英語メニューもあり最高の体験でした。"],
+          tag: "海外から日本旅行中に来店",
+        };
+      }
+      if (item.who === "Lauren Baker さん") {
+        return {
+          ...item,
+          quote: ["今まで食べた中で一番美味しいアイス", "（しかもヴィーガン）！NYより愛を込めて"],
+          tag: "ニューヨークから日本旅行で来店",
+        };
+      }
+      return item;
+    })
+  ),
+  ...WHOLESALE_REVIEWS.filter(({ who }) => !OVERSEAS_FIRST_NAMES.includes(who)),
 ];
 
 const navItems: WholesaleNavItem[] = [
-  { label: "お店での出し方", href: "#serving" },
-  { label: "3つの理由", href: "#reasons" },
-  { label: "11種の味・条件", href: "#flavors" },
-  { label: "お客様の声", href: "#reviews" },
+  { label: "店頭での喜ばれ方", href: "#serving" },
+  { label: "海外客の声", href: "#reviews" },
+  { label: "11種の味・英語表記", href: "#flavors" },
   { label: "無料サンプル", href: "#contact-form" },
+  { label: "よくある質問", href: "#faq" },
 ];
 
 export default function InboundPage() {
@@ -71,29 +102,36 @@ export default function InboundPage() {
       <WholesaleHeader pageHref="/inbound" navItems={navItems} />
       <StructuredData
         graph={[
-          service("/inbound", "甘味処・カフェ向け業務用クラフトアイス卸売", DESCRIPTION),
-          breadcrumbs("/inbound", "甘味処・カフェ向け業務用アイス"),
+          service(
+            "/inbound",
+            "甘味処・カフェ向けインバウンド対応業務用クラフトアイス",
+            DESCRIPTION
+          ),
+          breadcrumbs("/inbound", "インバウンド対応 業務用アイス"),
         ]}
       />
       <main className="flex-1">
         <InboundHeroSection />
         <InboundServingSection />
-        <InboundReasonsSection />
-        <InboundFlavorsSection />
         <WholesaleReviewsSlider
-          eyebrow="HappyCow 5.0・Google ★4.7"
-          heading="直営店に寄せられた海外・来店客の声"
-          lead={`福岡の直営店（Google ${WHOLESALE_FACTS.googleRating}・${WHOLESALE_FACTS.googleReviewCount}）には海外の旅行者や食事制限のないお客様も多く来店され、「今まで食べた抹茶で一番おいしい」「普通のアイスより好き」と選ばれています。`}
+          eyebrow="HappyCow 5.0満点 ・ Google ★4.7（福岡の直営店）"
+          heading="「日本で抹茶アイスを食べられるなんて！」海外旅行者から届く声"
+          lead={`福岡の直営店（Google ${WHOLESALE_FACTS.googleRating}・${WHOLESALE_FACTS.googleReviewCount}）には欧米・アジア・豪州から多くの旅行者が訪れ、ヴィーガンの方にも一緒のテーブルのご友人・ご家族にも「旅一番の思い出になった」と喜ばれています。`}
           variant="dark"
           items={INBOUND_REVIEWS}
         />
-        <WholesaleOriginStorySection variant="inbound" />
+        <InboundReasonsSection />
+        <InboundFlavorsSection />
         <InboundSampleSection />
+        <WholesaleOriginStorySection variant="inbound" />
         <InboundFAQSection />
         <OemCrossLinkBanner context="cafe" />
       </main>
       <WholesaleFooter
-        taglineLines={["いつもの甘味やドリンクに、", "乳・卵・小麦・白砂糖不使用のアイスを。"]}
+        taglineLines={[
+          "海外のお客様にも、同じテーブルのご友人・ご家族にも、",
+          "日本の甘味を楽しんでもらえる一品を。",
+        ]}
         navItems={navItems}
         oemSrc="inbound_footer"
       />

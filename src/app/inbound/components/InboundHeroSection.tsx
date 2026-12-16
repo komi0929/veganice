@@ -2,9 +2,9 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
-  "乳・卵・小麦・白砂糖不使用（専用工房製）",
-  "最小4Lから味自由・都度注文（1L ¥2,000／1皿 約100円〜）",
-  "100ml個食カップ（¥300・60個〜）・ロゴ入りOEMも対応",
+  "抹茶・ほうじ茶・甘酒バニラなど全11種（乳・卵・小麦・白砂糖不使用）",
+  "英語メニュー表記のコピー＆英語11種案内ページをそのまま利用OK",
+  "最小4Lから味自由・都度注文（1皿 約100円〜／100mlカップも対応）",
 ] as const;
 
 export default function InboundHeroSection() {
@@ -13,33 +13,33 @@ export default function InboundHeroSection() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 md:grid-cols-12 md:gap-12 md:px-8">
         <div className="md:col-span-7">
           <p className="text-brand font-sans text-xs font-bold tracking-wide">
-            甘味処・抹茶カフェ・喫茶店向け｜業務用クラフトアイス
+            海外のお客様が訪れる甘味処・抹茶カフェ・喫茶店へ
           </p>
 
-          <h1 className="text-ink mt-2.5 font-serif text-[clamp(20px,6.5vw,24px)] leading-[1.38] font-bold tracking-tight sm:mt-3.5 sm:text-4xl sm:leading-[1.36] md:text-[3.6vw] xl:text-[42px]">
-            <span className="block">いつもの甘味やドリンクに、</span>
+          <h1 className="text-ink mt-2.5 font-serif text-[clamp(21px,6.3vw,26px)] leading-[1.38] font-bold tracking-tight sm:mt-3.5 sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
+            <span className="block">海外のヴィーガンのお客様にも、</span>
             <span className="block">
               <span className="bg-[linear-gradient(transparent_68%,#e6efe8_68%)]">
-                植物性アイス
+                日本の甘味を喜んでもらえる
               </span>
-              という選択肢を。
+              一品を。
             </span>
           </h1>
 
-          <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.7] sm:text-[15px]">
-            自家製アイスや看板メニューはそのままに、海外のお客様や乳製品を控える方にも選ばれる一品を足せます。福岡の専用工房でつくる、乳・卵・小麦・白砂糖不使用のクラフトアイスです。
+          <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.75] sm:text-[15px]">
+            「せっかく日本に来たのに、乳製品が入っていて抹茶やパフェを食べられない」という海外旅行者は少なくありません。今の看板メニューや自家製アイスはそのままに、海外のお客様から絶賛されている植物性クラフトアイスを一品足していただけます。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
             {summaryPoints.map((point) => (
-              <li key={point} className="flex items-center gap-2">
+              <li key={point} className="flex items-start gap-2 sm:items-center">
                 <span
-                  className="bg-brand inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full font-sans text-[10px] font-bold text-white"
+                  className="bg-brand mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full font-sans text-[10px] font-bold text-white sm:mt-0"
                   aria-hidden="true"
                 >
                   ✓
                 </span>
-                <span className="text-ink font-sans text-[clamp(11px,3.15vw,13px)] font-bold sm:text-[14.5px]">
+                <span className="text-ink font-sans text-[12.5px] leading-snug font-bold sm:text-[14.5px]">
                   {point}
                 </span>
               </li>
@@ -73,13 +73,19 @@ export default function InboundHeroSection() {
                 className="object-cover object-[center_72%]"
               />
             </div>
-            <p className="text-ink-muted mt-2 px-2 py-1 text-center font-sans text-xs">
-              福岡の直営店：
-              <strong className="text-ink ml-1">
-                HappyCow {WHOLESALE_FACTS.happyCowRating} ・ Google {WHOLESALE_FACTS.googleRating}（
-                {WHOLESALE_FACTS.googleReviewCount}）
-              </strong>
-            </p>
+            <div className="mt-2.5 px-2 py-1 text-center">
+              <p className="text-brand font-sans text-xs font-bold">
+                世界のヴィーガン検索サイト HappyCow {WHOLESALE_FACTS.happyCowRating}満点 ・ Google{" "}
+                {WHOLESALE_FACTS.googleRating}
+              </p>
+              <p className="text-ink mt-1 font-serif text-xs font-bold">
+                「アメリカに帰ったら、この抹茶アイスを夢に見ると思う！」
+              </p>
+              <p className="text-ink-muted mt-0.5 font-sans text-[11px]">
+                福岡の直営店に来店された海外旅行者のGoogle口コミ（
+                {WHOLESALE_FACTS.googleReviewCount}）より
+              </p>
+            </div>
           </div>
         </div>
       </div>

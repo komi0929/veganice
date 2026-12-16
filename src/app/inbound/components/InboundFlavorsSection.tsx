@@ -120,10 +120,10 @@ export default function InboundFlavorsSection() {
           <div>
             <p className="text-brand mb-2 inline-flex items-center gap-2 font-sans text-xs font-bold tracking-wider">
               <span className="bg-brand inline-block h-px w-5" aria-hidden="true" />
-              全11種の味・仕入れ条件
+              全11種の味・英語メニュー対応
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              和甘味にもカフェメニューにも合う全11種（同価格・4L〜）。
+              海外のお客様に「日本の味」として喜ばれる和茶・国産果実など全11種。
             </h2>
           </div>
           <p className="text-ink-muted font-sans text-xs">
@@ -135,53 +135,50 @@ export default function InboundFlavorsSection() {
           <WholesaleFlavorGrid groups={inboundFlavorGroups} />
         </div>
 
-        <details
+        {/* 英語メニュー表記＆英語11種案内ページ（閉じずにすぐ使える状態で表示） */}
+        <div
           id="menu-card"
-          className="group mt-8 scroll-mt-16 rounded-2xl bg-white px-5 sm:px-6"
+          className="mt-8 scroll-mt-16 rounded-3xl border border-stone-200/80 bg-white p-5 sm:p-6"
         >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-5 [&::-webkit-details-marker]:hidden">
-            <span>
-              <span className="text-ink block font-serif text-base font-bold">
-                メニュー用の日英表記見本・英語フレーバー一覧を見る
-              </span>
-              <span className="text-ink-muted mt-1 block text-xs">
-                ワンタップでコピーしてメニュー表や卓上案内にお使いいただけます
-              </span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="text-brand transition-transform group-open:rotate-45"
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-brand font-sans text-xs font-bold">
+                海外のお客様への英語案内もそのまま使えます
+              </p>
+              <h3 className="text-ink mt-0.5 font-serif text-lg font-bold">
+                英語メニュー表記のワンタップコピー ＆ 英語11種フレーバーページ
+              </h3>
+            </div>
+            <a
+              href="/flavors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand mt-1 inline-flex items-center font-sans text-xs font-bold underline underline-offset-4 sm:mt-0"
             >
-              ＋
-            </span>
-          </summary>
-          <div className="grid gap-4 sm:grid-cols-2">
+              英語の11種・原材料ページ（/flavors）を見る ↗
+            </a>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {menuExamples.map(({ label, ja, en }) => (
               <div
                 key={label}
-                className="flex flex-col items-start gap-2 rounded-xl bg-[#fafaf8] p-4 text-sm"
+                className="flex flex-col items-start gap-2 rounded-2xl bg-[#fafaf8] p-4 text-sm"
               >
-                <h3 className="text-brand text-xs font-bold">{label}</h3>
-                <p>{ja}</p>
-                <p lang="en" className="text-ink-light mb-auto">
+                <p className="text-brand font-sans text-xs font-bold">{label}</p>
+                <p className="text-ink font-serif text-xs font-bold sm:text-sm">{ja}</p>
+                <p lang="en" className="text-ink-light mb-auto font-sans text-xs leading-relaxed">
                   {en}
                 </p>
                 <HotelMenuCardCopyButton copyText={[ja, en].join("\n")} />
               </div>
             ))}
           </div>
-          <p className="text-ink-muted mt-4 text-xs leading-relaxed">
+
+          <p className="text-ink-muted mt-3 font-sans text-[11.5px] leading-relaxed">
             ※一皿全体を「Vegan」と表記できるのは、あんこ・白玉・焼き菓子等の他具材も動物性不使用の時のみです。
           </p>
-          <a
-            href="/flavors"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-brand mt-3 inline-block pb-5 text-sm font-bold underline underline-offset-4"
-          >
-            英語の11種フレーバー・原材料案内ページ（/flavors）を見る ↗
-          </a>
-        </details>
+        </div>
 
         <div id="terms" className="mt-8 scroll-mt-16 rounded-3xl bg-[#f7f3ec] p-5 sm:p-6">
           <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">

@@ -26,11 +26,11 @@ export default function InboundReasonsSection() {
     <section id="reasons" className="bg-bg-white scroll-mt-14 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-6">
         <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">
-          選ばれる3つの理由
+          海外のお客様にも同行の方にも好評な理由
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          食事制限のないお客様にも、普段の甘味として
-          <span className="whitespace-nowrap">選ばれている味です。</span>
+          ヴィーガンの方はもちろん、一緒に来店されたご友人やご家族にも
+          <span className="whitespace-nowrap">喜ばれる味です。</span>
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

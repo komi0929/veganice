@@ -3,28 +3,28 @@ import Link from "next/link";
 
 const usageCards = [
   {
-    title: "パフェ・あんみつ・フロートに",
+    title: "グループ全員で頼める「パフェ・フロートの変更用」に",
     price: "添え・小鉢 約50ml＝約100円（税別・1Lで約20皿分）",
     caption:
-      "抹茶パフェやあんみつ、ラテ・クリームソーダに。ご希望で植物性アイスへ変更できる選択肢も作れます。",
+      "1人だけドリンクで我慢していた海外のお客様も、アイスを植物性に替えるだけで看板パフェやラテフロートを一緒に楽しめます。",
     image: "/images/serving/serving_float.jpg",
     linkLabel: null,
     linkHref: null,
   },
   {
-    title: "最中・お団子・焼き菓子の添えに",
+    title: "「日本の味」と喜ばれる、最中・お団子・焼き菓子添え",
     price: "1スクープ 約80ml＝約167円（税別・1Lで約12皿分）",
     caption:
-      "最中やお団子、フィナンシェなどの焼き菓子への添えアイスや、喫茶の単品アイスとしてお出しいただけます。",
+      "抹茶・ほうじ茶や甘酒白みそのUMAMIバニラ、国産ももなど。あんこや焼き菓子に添えるひと玉や単品として海外客に好評です。",
     image: "/images/serving/serving_waffle_cup.jpg",
     linkLabel: null,
     linkHref: null,
   },
   {
-    title: "食べ歩き・持ち帰りの100mlカップ",
+    title: "指差しで選んで持ち帰れる、食べ歩き100mlカップ",
     price: "100mlカップ 300円（税別・60個〜／参考売価 600円）",
     caption:
-      "盛り付け不要の個食カップ。フタの丸シール支給でお店のロゴ入りカップ（開発費0円・税別286円〜）も選べます。",
+      "盛り付け不要で観光地の混雑時もすぐお渡し可能。フタの丸シール支給でお店のロゴ入りカップ（開発費0円・税別286円〜）も作れます。",
     image: "/images/cup_seal_houjicha_real.jpg",
     linkLabel: "ロゴ入りカップ・OEM詳細 →",
     linkHref: "/oem/plan?src=inbound_serving",
@@ -36,11 +36,14 @@ export default function InboundServingSection() {
     <section id="serving" className="scroll-mt-14 bg-[#f7f3ec] py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-6">
         <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">
-          お店での出し方
+          店頭での喜ばれ方・3つの出し方
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          今のメニュー構成を変えずに、お店に合った形で一品足せます。
+          「Vegan / Dairy-free はありますか？」と聞かれた日も、笑顔でお出しできます。
         </h2>
+        <p className="text-ink-light mt-2.5 font-sans text-xs leading-relaxed sm:text-sm">
+          海外のご家族やグループに1人ヴィーガンや乳製品を控える方がいても、今のメニューを変えず同じテーブルでおもてなしできます。
+        </p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {usageCards.map((card) => (
