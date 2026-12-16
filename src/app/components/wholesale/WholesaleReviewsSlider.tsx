@@ -3,12 +3,17 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { WHOLESALE_FACTS, WHOLESALE_REVIEWS } from "@/app/data/wholesaleFacts";
+import {
+  WHOLESALE_FACTS,
+  WHOLESALE_REVIEWS,
+  type WholesaleReviewItem,
+} from "@/app/data/wholesaleFacts";
 
 export interface WholesaleReviewsSliderProps {
   eyebrow: string;
   heading: string;
   lead: string;
+  items?: readonly WholesaleReviewItem[];
   variant?: "dark" | "light";
 }
 
@@ -16,6 +21,7 @@ export default function WholesaleReviewsSlider({
   eyebrow,
   heading,
   lead,
+  items,
   variant = "dark",
 }: WholesaleReviewsSliderProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -147,7 +153,7 @@ export default function WholesaleReviewsSlider({
         ref={sliderRef}
         className="mx-auto mt-4 flex max-w-5xl snap-x snap-mandatory items-start gap-5 overflow-x-auto scroll-smooth px-6 pb-4"
       >
-        {WHOLESALE_REVIEWS.map((review) => (
+        {(items ?? WHOLESALE_REVIEWS).map((review) => (
           <figure
             key={review.who}
             className="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-md sm:w-[46%] md:w-[calc(33.333%-14px)]"

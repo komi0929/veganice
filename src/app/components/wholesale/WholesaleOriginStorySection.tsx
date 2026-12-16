@@ -2,7 +2,7 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 interface WholesaleOriginStorySectionProps {
-  variant?: "dessert" | "cafe" | "hotel" | "oem";
+  variant?: "dessert" | "cafe" | "hotel" | "oem" | "inbound";
   fontTone?: "serif" | "sans";
 }
 
@@ -24,6 +24,17 @@ const VARIANT_COPY = {
       "お菓子やドリンクに心を込めるお店へ。アイスのひとさじは、専門店の私たちが担います。",
     closingLine:
       "ドーナツや焼き菓子、パフェを楽しみに来店されるすべてのお客様が、同じテーブルで気兼ねなく「おいしいね」と笑い合える一皿をお届けできれば幸いです。",
+  },
+  inbound: {
+    eyebrow: "私たちの原点（福岡の実店舗 SoyStories）",
+    headingLines: [
+      "「同じテーブルで、みんなと同じスイーツを」",
+      "福岡の小さなお店から始まりました。",
+    ],
+    subHeading:
+      "甘味やお茶、お菓子を大切にするお店で、海外のお客様にも選んでいただける一品として。",
+    closingLine:
+      "日本旅行中に来店された海外のお客様も、一緒にテーブルを囲むご友人やご家族も、同じお店でスイーツを楽しめる一品としてお役立てください。",
   },
   hotel: {
     eyebrow: "私たちの原点（福岡の実店舗 SoyStories）",
