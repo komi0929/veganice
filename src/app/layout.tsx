@@ -96,6 +96,8 @@ const jsonLd = {
         "https://en.soystories.cafe/",
         "https://vegan.jp/",
         "https://www.happycow.net/reviews/soy-stories-fukuoka-298687",
+        "https://www.findmeglutenfree.com/biz/soy-stories-yakuin/6215477602418688",
+        "https://www.gluten-free-japan.com/restaurants/163",
         "https://www.instagram.com/soystories_yakuin/",
         "https://www.instagram.com/hitokoto.sogu/",
       ],
