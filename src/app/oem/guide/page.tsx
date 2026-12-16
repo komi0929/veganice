@@ -9,7 +9,7 @@ import { PRICING_CONSTANTS } from "../data/oemSpecs";
 
 const site = "https://www.soystories.cafe";
 const canonical = site + "/oem/guide";
-const updated = "2026-12-01";
+const updated = "2026-12-16";
 const title =
   "ヴィーガン・プラントベースアイス小ロットOEM完全ガイド（6L・60個〜の費用・比較・アレルゲン管理）";
 const description =

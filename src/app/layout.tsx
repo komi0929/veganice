@@ -91,8 +91,10 @@ const jsonLd = {
         "https://www.soystories.jp/",
         "https://www.soystories.jp/b2b.html",
         "https://www.soystories.jp/oem.html",
+        "https://www.soystories.jp/gift.html",
         "https://soystories.com/",
         "https://en.soystories.cafe/",
+        "https://vegan.jp/",
         "https://www.happycow.net/reviews/soy-stories-fukuoka-298687",
         "https://www.instagram.com/soystories_yakuin/",
         "https://www.instagram.com/hitokoto.sogu/",
@@ -131,17 +133,31 @@ const jsonLd = {
       parentOrganization: {
         "@id": "https://www.soystories.cafe/#organization",
       },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.7",
+        bestRating: "5",
+        ratingCount: "270",
+      },
+      award: [
+        "福岡市公式ガイド Restaurant Guide – Vegan, Vegetarian and Everyone (2026) 掲載",
+        "HappyCow ★5.0（Vegan Restaurant）",
+        "Atly 福岡グルテンフリー 1位",
+        "Find Me Gluten Free Top Pick（専用グルテンフリー）",
+      ],
     },
     {
       "@type": "Product",
       "@id": "https://www.soystories.cafe/#product",
-      name: "SoyStories プラントベース クラフトアイスクリーム（業務用卸売）",
+      name: "SoyStories プラントベース クラフトアイスクリーム（業務用卸売・小ロットOEM）",
       description:
-        "乳・卵・小麦・白砂糖不使用の植物性クラフトアイス。乳脂肪ゼロで後味が軽く、卵・乳・小麦を持ち込まない専用工房で製造。全11フレーバー、冷凍1L・2Lバルク容器（最小4L〜）および100ml個食カップ（最小60個〜）で卸売対応。",
+        "乳・卵・小麦・白砂糖不使用の植物性クラフトアイス。乳脂肪ゼロで後味が軽く、卵・乳・小麦を持ち込まない専用工房で製造。全11フレーバー、冷凍1L・2Lバルク容器（最小4L〜・2L税別4,000円）および100ml個食カップ（最小60個〜・OEM税別286円〜）で全国卸売・OEM対応。",
       brand: { "@id": "https://www.soystories.cafe/#organization" },
       category: "業務用植物性クラフトアイス",
       offers: {
         "@type": "Offer",
+        url: "https://www.soystories.cafe/",
+        price: "4000",
         availability: "https://schema.org/InStock",
         priceCurrency: "JPY",
         eligibleQuantity: {
