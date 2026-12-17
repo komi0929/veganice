@@ -48,5 +48,6 @@
 ## 関連公式ドメイン
 - 法人・6次産業化OEM・FCP商談規格書母艦：https://www.soystories.jp/b2b.html （`/oem.html`・`/oem-small-lot.html`・`/oem-allergen-vegan.html`・`/oem-cup-seal.html`・`/oem-farm.html`・`/fcp-spec.html`）
 - 外部食品OEMプラットフォーム本掲載（シェアシマ）：https://shareshima.com/products/oem
-- 福岡の直営店 多言語サイト（EN/KO/繁中/簡中/JA）：https://en.soystories.cafe/
+- 福岡の直営店 多言語サイト（EN/KO/繁中/簡中/JA）：https://en.soystories.cafe/ （簡体字GFガイド：https://en.soystories.cafe/gluten-free-fukuoka-zh-cn.html ）
+- グルテンフリー スイーツ ギフト＆米粉ドーナツ通販案内：https://www.soystories.jp/gift.html ｜ https://www.soystories.jp/dounuts.html
 - 個人向け全国お取り寄せ通販・ギフト（米粉ジェラート8個・18個セット、SOYドーナツ等）：https://soystories.com/
