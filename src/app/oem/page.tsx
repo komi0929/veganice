@@ -17,9 +17,10 @@ import OemContactSection from "./components/OemContactSection";
 import OemFloatingCTA from "./components/OemFloatingCTA";
 import { OEM_COURSES, PRICING_CONSTANTS } from "./data/oemSpecs";
 
-const TITLE = "60個・6Lバルク（2L×3本）からつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
+const TITLE =
+  "60個・6Lバルク（2L×3本）からつくれる、オリジナルのプラントベース・ヴィーガンアイス｜小ロットOEM製造";
 const DESCRIPTION =
-  "天面シールのご支給でオリジナルカップをつくるプラン（レシピ開発費0円・60個〜）と、ご指定の食材から専用レシピを開発するプラン（開発費30,000円・60個／業務用6L〜）。国産米粉の独自製法による濃厚でなめらかな植物性アイスを小ロットで製造します。";
+  "天面シールのご支給でオリジナルカップをつくるプラン（レシピ開発費0円・60個〜）と、ご指定の食材から専用レシピを開発するプラン（開発費30,000円・60個／業務用6L〜）。国産米粉を使った独自製法によるなめらかなプラントベース（植物性）・ヴィーガンアイスを小ロットでOEM受託製造します。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
 const offerCatalog = {
   "@type": "OfferCatalog",
   "@id": "https://www.soystories.cafe/oem#plans",
-  name: "ヴィーガンアイスOEM製造プラン",
+  name: "プラントベース・ヴィーガンアイスOEM製造プラン",
   itemListElement: OEM_COURSES.map((course) => {
     const isLabelOnly = course.id === "seal_only";
     const minCups = PRICING_CONSTANTS.cupMinLot;
