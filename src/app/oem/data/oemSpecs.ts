@@ -130,7 +130,8 @@ export const LID_STICKER_SPEC = {
   /** 塗り足し・安全圏込みの詳細サイズ表記 */
   fullSize: "正円 直径72mm（φ72mm）／塗り足し周囲3mm込み78mm／文字・ロゴ安全圏φ66mm以内",
   /** 推奨用紙・糊仕様 */
-  material: "耐水フィルム系（ユポ等）＋ラミネート加工＋冷凍用強粘着（冷食糊）",
+  material:
+    "耐水フィルム系（ユポ紙80・白PP等）＋冷凍用糊（−20℃対応 ※冷蔵用の冷食のりは不可）・保護加工は基本なし推奨",
   /** 作成ガイドPDF */
   guidePdfHref: "/downloads/soystories-oem-lid-sticker-guide-72mm.pdf",
   guidePdfLabel: "天面丸シール作成ガイドPDF（φ72mm）",

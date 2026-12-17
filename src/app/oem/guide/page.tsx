@@ -9,7 +9,7 @@ import { PRICING_CONSTANTS } from "../data/oemSpecs";
 
 const site = "https://www.soystories.cafe";
 const canonical = site + "/oem/guide";
-const updated = "2026-12-16";
+const updated = "2026-12-17";
 const title =
   "ヴィーガン・プラントベースアイス小ロットOEM完全ガイド（6L・60個〜の費用・比較・アレルゲン管理）";
 const description =
@@ -44,6 +44,12 @@ const faq = [
     question: "ヴィーガンアイス・プラントベースアイスの小ロットOEMは何個から依頼できますか？",
     answer:
       "100mlカップは1味60個からです。オリジナル開発の業務用バルクは1味6L（2L×3本）から製造します。",
+  },
+  {
+    question:
+      "プラントベースアイスやグルテンフリーアイスのOEM受託製造でSoyStoriesの特徴は何ですか？",
+    answer:
+      "卵・乳・小麦を持ち込まない福岡の専用工房にて、乳化剤・安定剤・増粘剤・着色料を使わず、国産米粉を使った独自製法と甘酒・白みそなどの発酵素材で滑らかな口どけに仕上げています。一般的なアイスOEM工場（500〜3,000個〜）では難しい1味60個・業務用6Lからの小ロット製造に日本全国対応しています。",
   },
   {
     question: "オリジナルロゴ入りアイスにはいくらかかりますか？",
@@ -372,7 +378,8 @@ export default function OemGuidePage() {
                 </div>
                 <p className="p-3.5 text-xs leading-relaxed text-gray-700">
                   <strong>天面（お客様ご支給）</strong>
-                  ：正円φ72mm（塗り足し78mm・文字安全圏φ66mm）。耐水フィルム＋ラミネート＋冷食糊推奨、予備5〜10%（最低＋10枚）ご支給。
+                  ：正円φ72mm（塗り足し78mm・文字安全圏φ66mm）。耐水フィルム系＋冷凍用糊（−20℃対応
+                  ※冷蔵用の冷食のりは不可）・保護加工は基本なし推奨、各味の発注ロット＋10枚以上ご支給。
                 </p>
               </div>
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
@@ -392,7 +399,7 @@ export default function OemGuidePage() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-gray-700">
-              ※丸シールの入稿用テンプレート（.ai）と寸法ガイドPDFは、無料相談後に発行する貴店専用の進行ページからダウンロードいただけます。
+              ※お見積り・ご検討段階でのデザイン準備は不要です。正式ご発注後に、専用のシール手配Webガイドをご案内いたします。
             </p>
           </section>
 
