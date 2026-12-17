@@ -85,12 +85,20 @@ export default function Footer({ isOemGuide = false }: { isOemGuide?: boolean })
                 無料サンプル・ご相談
               </Link>
               {!isOem && (
-                <Link
-                  href={`/oem?src=${oemFooterSrc}`}
-                  className="hover:text-cta text-base text-white transition-colors"
-                >
-                  OEM・ロゴカップ製造（60個〜）
-                </Link>
+                <>
+                  <Link
+                    href={`/oem?src=${oemFooterSrc}`}
+                    className="hover:text-cta text-base text-white transition-colors"
+                  >
+                    OEM・ロゴカップ製造（60個〜）
+                  </Link>
+                  <Link
+                    href="/oem/cost"
+                    className="hover:text-cta text-base text-white transition-colors"
+                  >
+                    アイスOEMの費用・小ロット相場
+                  </Link>
+                </>
               )}
             </div>
           </div>

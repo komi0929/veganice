@@ -154,6 +154,12 @@ export default function OemFullPage() {
 
         <section className="border-t border-stone-200/70 bg-[#f7f3ec] py-8">
           <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 text-xs">
+            <Link href="/oem/cost" className="text-brand font-bold underline underline-offset-4">
+              アイスOEMの費用・小ロット相場（60個〜）
+            </Link>
+            <Link href="/oem/compare" className="text-brand font-bold underline underline-offset-4">
+              小ロットOEMの比較と選び方
+            </Link>
             <Link href="/oem/guide" className="text-brand font-bold underline underline-offset-4">
               小ロットOEMの詳細ガイド・業種別ページ一覧
             </Link>
