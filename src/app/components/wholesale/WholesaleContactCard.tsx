@@ -136,15 +136,25 @@ export default function WholesaleContactCard({
 
   const queryParams = new URLSearchParams(searchString);
   const customerToken = queryParams.get("c") ?? "";
+  const prospectQuery = queryParams.get("p") ?? "";
   const prefillStore = queryParams.get("store") ?? "";
   const prefillName = queryParams.get("name") ?? "";
   const prefillEmail = queryParams.get("email") ?? "";
   const prefillPhone = queryParams.get("phone") ?? "";
   const channelTag = queryParams.get("s") ?? "";
   const initTabQuery = queryParams.get("tab");
-  const resolvedSource = channelTag
-    ? `${source}:${channelTag}:${activeTab}`.slice(0, 80)
-    : `${source}:${activeTab}`;
+
+  const [resolvedProspectCode, setResolvedProspectCode] = useState("");
+  const [resolvedIgHandle, setResolvedIgHandle] = useState("");
+  const activeProspectTag =
+    resolvedProspectCode ||
+    (/^P-\d{4,7}$/i.test(prospectQuery.trim()) ? prospectQuery.trim().toUpperCase() : "");
+  const effectiveCustomerToken =
+    customerToken || (resolvedIgHandle ? `IG:${resolvedIgHandle}` : "");
+  const resolvedSource = [source, channelTag, activeProspectTag, activeTab]
+    .filter(Boolean)
+    .join(":")
+    .slice(0, 80);
 
   const [companyName, setCompanyName] = useState("");
   const [contactName, setContactName] = useState("");
@@ -235,6 +245,58 @@ export default function WholesaleContactCard({
       cancelled = true;
     };
   }, [customerToken]);
+
+  useEffect(() => {
+    const pKey =
+      prospectQuery.trim() ||
+      (/^P-\d{4,7}$|^IG:[A-Za-z0-9._]{2,30}$/i.test(customerToken.trim())
+        ? customerToken.trim()
+        : "");
+    if (!pKey) return;
+    let cancelled = false;
+    const rpcBase = process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/rest/v1/rpc`
+      : "https://bnvudcxlvldrpilhcirr.supabase.co/rest/v1/rpc";
+    const pubKey =
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      "sb_publishable_6OSjYRgADIH8kYj4Jsi66A_WzFxvIRD";
+
+    void fetch(`${rpcBase}/get_prospect_prefill_by_code`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: pubKey },
+      body: JSON.stringify({ p_code: pKey }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            prospect_code?: string | null;
+            store_name?: string | null;
+            phone?: string | null;
+            address_hint?: string | null;
+            ig_handle?: string | null;
+          } | null
+        ) => {
+          if (cancelled || !data) return;
+          if (data.prospect_code) setResolvedProspectCode(String(data.prospect_code));
+          if (data.ig_handle) setResolvedIgHandle(String(data.ig_handle));
+          if (data.store_name) setCompanyName((prev) => prev || String(data.store_name));
+          if (data.phone) {
+            const p = normalizeDomesticPhone(String(data.phone)) || String(data.phone);
+            setPhone((prev) => prev || p);
+          }
+          if (data.address_hint) {
+            const hint = String(data.address_hint).trim();
+            if (hint) setAddress((prev) => prev || hint);
+          }
+        }
+      )
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [prospectQuery, customerToken]);
 
   const noteChips =
     source === "cafe"
@@ -433,9 +495,9 @@ export default function WholesaleContactCard({
       id="sample-form-card"
       className="scroll-mt-20 rounded-3xl border border-stone-200/80 bg-white p-5 shadow-xs sm:p-8"
     >
-      {(prefillStore || customerToken) && (
+      {(prefillStore || customerToken || activeProspectTag) && (
         <div className="bg-brand/10 text-brand mb-4 rounded-2xl px-4 py-3 font-sans text-xs leading-relaxed font-bold">
-          {prefillStore ? `${prefillStore} 様、` : ""}
+          {companyName || prefillStore ? `${companyName || prefillStore} 様、` : ""}
           ご連絡ありがとうございます。お届け先をご入力の上お申し込みください（商品代0円・冷凍便送料のみ着払い）。
         </div>
       )}
@@ -471,7 +533,13 @@ export default function WholesaleContactCard({
         <input type="hidden" name="formType" value={activeTab} />
         <input type="hidden" name="source" value={resolvedSource} />
         <input type="hidden" name="requestId" value={activeRequestId} />
-        {customerToken ? <input type="hidden" name="customerToken" value={customerToken} /> : null}
+        {effectiveCustomerToken ? (
+          <input type="hidden" name="customerToken" value={effectiveCustomerToken} />
+        ) : null}
+        {activeProspectTag ? (
+          <input type="hidden" name="prospectCode" value={activeProspectTag} />
+        ) : null}
+        {resolvedIgHandle ? <input type="hidden" name="igHandle" value={resolvedIgHandle} /> : null}
 
         <div
           aria-hidden="true"

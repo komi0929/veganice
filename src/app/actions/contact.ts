@@ -43,6 +43,8 @@ const baseSchema = z.object({
   email: z.string().email("有効なメールアドレスを入力してください"),
   source: z.string().max(100).optional(),
   requestId: z.string().max(100).optional(),
+  prospectCode: z.string().max(40).optional(),
+  igHandle: z.string().max(60).optional(),
 });
 
 const sampleSchema = baseSchema
@@ -248,6 +250,9 @@ export async function submitContact(
   const rawSource = ((formData.get("source") as string) || "").trim().slice(0, 100) || undefined;
   const rawRequestId =
     ((formData.get("requestId") as string) || "").trim().slice(0, 100) || undefined;
+  const rawProspectCode =
+    ((formData.get("prospectCode") as string) || "").trim().slice(0, 40) || undefined;
+  const rawIgHandle = ((formData.get("igHandle") as string) || "").trim().slice(0, 60) || undefined;
   const normalizedPhone = normalizeDomesticPhone(String(formData.get("phone") ?? ""));
   const normalizedZip = normalizePostalCode(String(formData.get("postalCode") ?? ""));
   let resolvedAddress = String(formData.get("address") ?? "").trim();
@@ -291,6 +296,8 @@ export async function submitContact(
           email: formData.get("email"),
           source: rawSource,
           requestId: rawRequestId,
+          prospectCode: rawProspectCode,
+          igHandle: rawIgHandle,
           phone: normalizedPhone,
           postalCode: normalizedZip.formatted,
           address: resolvedAddress,
@@ -310,6 +317,8 @@ export async function submitContact(
             email: formData.get("email"),
             source: rawSource,
             requestId: rawRequestId,
+            prospectCode: rawProspectCode,
+            igHandle: rawIgHandle,
             phone: normalizedPhone || undefined,
             customerToken: (formData.get("customerToken") as string) || undefined,
             oemCourse: rawOemCourse,
@@ -327,6 +336,8 @@ export async function submitContact(
             email: formData.get("email"),
             source: rawSource,
             requestId: rawRequestId,
+            prospectCode: rawProspectCode,
+            igHandle: rawIgHandle,
             phone: normalizedPhone || undefined,
             customerToken: (formData.get("customerToken") as string) || undefined,
             message: formData.get("message"),
