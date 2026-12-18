@@ -4,19 +4,18 @@ import WholesaleHeader, { type WholesaleNavItem } from "@/app/components/wholesa
 import WholesaleFooter from "@/app/components/wholesale/WholesaleFooter";
 import WholesaleFloatingCTA from "@/app/components/wholesale/WholesaleFloatingCTA";
 import WholesaleReviewsSlider from "@/app/components/wholesale/WholesaleReviewsSlider";
-import WholesaleOriginStorySection from "@/app/components/wholesale/WholesaleOriginStorySection";
 import { WHOLESALE_FACTS, WHOLESALE_REVIEWS } from "@/app/data/wholesaleFacts";
 import InboundHeroSection from "./components/InboundHeroSection";
-import InboundReasonsSection from "./components/InboundReasonsSection";
 import InboundServingSection from "./components/InboundServingSection";
+import InboundStoreProofSection from "./components/InboundStoreProofSection";
 import InboundFlavorsSection from "./components/InboundFlavorsSection";
 import InboundSampleSection from "./components/InboundSampleSection";
 import InboundFAQSection from "./components/InboundFAQSection";
-import OemCrossLinkBanner from "@/app/components/OemCrossLinkBanner";
 
-const PAGE_TITLE = "海外のお客様に喜ばれる日本の植物性アイス｜甘味処・抹茶カフェ・喫茶店向け業務用";
+const PAGE_TITLE =
+  "海外のお客様にもう一品、喜ばれるヴィーガンアイス｜甘味処・抹茶カフェ・喫茶店向け業務用";
 const DESCRIPTION =
-  "海外からのヴィーガン・乳製品を控えるお客様にも、日本の甘味を一緒に楽しんでもらえる一品を。今の看板メニューや自家製アイスはそのままに、海外旅行者からHappyCow 5.0・Google ★4.7と絶賛される乳・卵・小麦・白砂糖不使用のクラフトアイスを一品足せます。無料試食サンプル6個・翌日発送。";
+  "海外旅行者の取りこぼしを防ぎ、客数と単価アップにつながる業務用ヴィーガンアイス。今の看板メニューや自家製アイスはそのままに一品足せます。福岡の直営店で海外客からHappyCow 5.0・Google ★4.7の高評価。無料試食サンプル6個・翌日発送。";
 const canonical = "https://www.soystories.cafe/inbound";
 const images = [
   {
@@ -91,7 +90,8 @@ const INBOUND_REVIEWS = [
 const navItems: WholesaleNavItem[] = [
   { label: "出し方", href: "#serving" },
   { label: "海外客の声", href: "#reviews" },
-  { label: "11種・英語表記", href: "#flavors" },
+  { label: "福岡の直営店", href: "#store" },
+  { label: "全11種・料金", href: "#flavors" },
   { label: "無料サンプル", href: "#contact-form" },
   { label: "よくある質問", href: "#faq" },
 ];
@@ -116,21 +116,19 @@ export default function InboundPage() {
         <WholesaleReviewsSlider
           eyebrow="HappyCow 5.0満点 ・ Google ★4.7"
           heading="福岡の直営店に届く、海外旅行者の声"
-          lead={`欧米・アジア・豪州から多くの旅行者が訪れ、ヴィーガンの方にもご一緒のご友人・ご家族にも喜ばれています（Google口コミ ${WHOLESALE_FACTS.googleReviewCount}）。`}
+          lead={`欧米・アジア・豪州から毎日多くの旅行者が訪れ、ヴィーガンの方もご一緒のご友人・ご家族も喜ばれています（Google口コミ ${WHOLESALE_FACTS.googleReviewCount}）。`}
           variant="dark"
           items={INBOUND_REVIEWS}
         />
-        <InboundReasonsSection />
+        <InboundStoreProofSection />
         <InboundFlavorsSection />
         <InboundSampleSection />
-        <WholesaleOriginStorySection variant="inbound" />
         <InboundFAQSection />
-        <OemCrossLinkBanner context="cafe" />
       </main>
       <WholesaleFooter
         taglineLines={[
-          "海外のお客様にも、同じテーブルのご友人・ご家族にも、",
-          "日本の甘味を楽しんでもらえる一品を。",
+          "海外のお客様にもう一品、喜ばれるヴィーガンアイスを。",
+          "福岡の直営店から全国のお店へお届けします。",
         ]}
         navItems={navItems}
         oemSrc="inbound_footer"

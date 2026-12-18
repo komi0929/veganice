@@ -3,30 +3,32 @@ import Link from "next/link";
 
 const usageCards = [
   {
-    title: "パフェ・フロートの変更用に",
-    price: "約50ml＝約100円（税別・1Lで約20皿分）",
+    title: "食後やドリンクにもう1品（単価アップ）",
+    price: "約50ml＝原価 約100円（税別・1Lで約20皿）",
+    caption: "お茶や珈琲だけで帰っていた海外客にも、抹茶やバニラの一皿を追加注文してもらえます。",
+    image: "/images/serving/serving_affogato.jpg",
+    imagePosition: "object-center",
+    linkLabel: null,
+    linkHref: null,
+  },
+  {
+    title: "フロート・パフェ変更で来店を逃さない",
+    price: "約80ml＝原価 約167円（税別・1Lで約12皿）",
     caption:
-      "アイスを替えるだけで、1人だけ我慢していた海外のお客様もみんなと同じパフェやフロートを楽しめます。",
+      "「ヴィーガンアイスに変更できます」の一言で、1人だけ我慢していたグループ客の来店を逃しません。",
     image: "/images/serving/serving_float.jpg",
+    imagePosition: "object-[center_32%]",
     linkLabel: null,
     linkHref: null,
   },
   {
-    title: "最中・お団子・焼き菓子添えに",
-    price: "約80ml＝約167円（税別・1Lで約12皿分）",
-    caption:
-      "抹茶・ほうじ茶・甘酒バニラ・国産ももなど、「日本ならではの味」として海外のお客様に好評です。",
-    image: "/images/serving/serving_waffle_cup.jpg",
-    linkLabel: null,
-    linkHref: null,
-  },
-  {
-    title: "食べ歩き・持ち帰りの100mlカップ",
+    title: "レジ横・食べ歩きは100mlカップで即提供",
     price: "1個 300円（税別・60個〜／参考売価 600円）",
     caption:
-      "盛り付け不要ですぐお渡し可能。シール支給でお店のロゴ入りカップ（開発費0円・税別286円〜）も作れます。",
+      "盛り付けの手間なくすぐお渡し可能。お店ロゴ入りカップ（開発費0円・税別286円〜）も作れます。",
     image: "/images/cup_seal_houjicha_real.jpg",
-    linkLabel: "ロゴ入りカップ・OEM詳細 →",
+    imagePosition: "object-center",
+    linkLabel: "ロゴ入りカップ詳細 →",
     linkHref: "/oem/plan?src=inbound_serving",
   },
 ] as const;
@@ -36,10 +38,10 @@ export default function InboundServingSection() {
     <section id="serving" className="scroll-mt-14 bg-[#f7f3ec] py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-6">
         <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">
-          お店での出し方
+          導入メリットと出し方
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          「Vegan はありますか？」に、その場で応えられる3つの形。
+          いつものメニューに足すだけで、客数と単価が伸びます。
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
@@ -54,7 +56,7 @@ export default function InboundServingSection() {
                   alt={card.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+                  className={`object-cover ${card.imagePosition}`}
                 />
               </div>
               <div className="flex flex-1 flex-col p-4 sm:p-5">

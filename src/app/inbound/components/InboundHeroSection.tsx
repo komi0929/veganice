@@ -2,9 +2,9 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
-  "乳・卵・小麦・白砂糖不使用（和茶・国産果実など全11種）",
-  "英語メニュー文のコピー＆英語の11種案内ページ付き",
-  "4Lから味自由・都度注文（1皿 約100円〜／100mlカップ可）",
+  "1人でもヴィーガンがいるグループ客を逃さない",
+  "ドリンクだけだった海外客にも、もう1品出て客単価アップ",
+  "英語メニュー文・英語11種ページ付きですぐ出せる（4L〜）",
 ] as const;
 
 export default function InboundHeroSection() {
@@ -17,17 +17,17 @@ export default function InboundHeroSection() {
           </p>
 
           <h1 className="text-ink mt-2.5 font-serif text-[clamp(22px,6.4vw,28px)] leading-[1.36] font-bold tracking-tight sm:mt-3.5 sm:text-4xl sm:leading-[1.34] lg:text-[42px]">
-            <span className="block">海外のヴィーガンのお客様にも、</span>
+            <span className="block">海外のお客様にもう一品、</span>
             <span className="block">
               <span className="bg-[linear-gradient(transparent_68%,#e6efe8_68%)]">
-                喜ばれる「日本のアイス」
+                喜ばれるヴィーガンアイス
               </span>
               を。
             </span>
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.75] sm:text-[15px]">
-            今の看板メニューや自家製アイスはそのまま。乳製品を控える海外旅行者にも、抹茶や和甘味を楽しんでもらえる一品を足せます。
+            今の看板メニューや自家製アイスはそのままでOK。海外旅行者の取りこぼしを防ぎ、そのまま客数と単価アップにつながります。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
