@@ -294,7 +294,7 @@ export default function OemContactSection() {
 
   const summaryBanner =
     activeTab === "sample"
-      ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ通常料金：税込1,215〜2,615円）・原則翌日発送"
+      ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ通常料金：税込1,215〜2,615円）・原則翌営業日発送（※12/26〜1/4休止）"
       : "通常2〜3営業日以内に、お見積り条件と今後の進め方をメールでご案内します。";
 
   return (
@@ -669,7 +669,7 @@ export default function OemContactSection() {
                     <ShieldCheck className="text-brand h-3.5 w-3.5" aria-hidden="true" />
                     {activeTab === "oem"
                       ? "ご相談・お見積り無料（通常2〜3営業日以内にご返信）"
-                      : "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円・原則翌日発送）"}
+                      : "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円・原則翌営業日発送 ※12/26〜1/4休止）"}
                   </span>
                 </div>
               </form>

@@ -55,7 +55,8 @@ export default function InboundHeroSection() {
               <span aria-hidden="true">→</span>
             </a>
             <p className="text-ink-muted mt-2 text-center font-sans text-[11.5px] sm:text-xs md:text-left">
-              商品代0円・冷凍便着払い（関西 ¥1,335／中部 ¥1,465／関東 ¥1,735 ほか）・翌日発送
+              商品代0円・冷凍便着払い（関西 ¥1,335／中部 ¥1,465／関東 ¥1,735
+              ほか）・原則翌営業日発送（※12/26〜1/4休止）
             </p>
           </div>
         </div>

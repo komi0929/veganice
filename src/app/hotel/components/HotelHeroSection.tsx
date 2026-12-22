@@ -55,7 +55,7 @@ export default function HotelHeroSection() {
               <span aria-hidden="true">→</span>
             </a>
             <p className="text-ink-muted mt-2 text-center font-sans text-[11.5px] sm:text-xs md:text-left">
-              商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円）・原則翌日発送
+              {WHOLESALE_FACTS.ctaCaption}
             </p>
           </div>
         </div>

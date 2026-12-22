@@ -193,6 +193,14 @@ function buildSampleSummary(
   return parts;
 }
 
+const WD = ["日", "月", "火", "水", "木", "金", "土"] as const;
+function fmtMonthDayJa(ymd: string | null | undefined): string {
+  const m = String(ymd ?? "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(ymd ?? "");
+  const d = new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`);
+  return `${Number(m[2])}月${Number(m[3])}日（${WD[d.getUTCDay()]}）`;
+}
+
 const COURSE_LABELS: Record<z.infer<typeof oemSchema>["oemCourse"], string> = {
   seal_only: "プラン①：フタだけオリジナルロゴ（既存11種・開発費0円）",
   custom_recipe: "プラン②：こだわりの素材でオリジナル開発（試作開発費 税別30,000円＋試作実費）",
@@ -234,6 +242,7 @@ export async function submitContact(
   prevState: ContactState,
   formData: FormData
 ): Promise<ContactState> {
+  void prevState;
   const rawType = formData.get("formType");
   const formType: ContactFormType = rawType === "sample" || rawType === "oem" ? rawType : "inquiry";
 
@@ -376,58 +385,9 @@ export async function submitContact(
   }
 
   const data = validatedFields.data;
-
-  // 統合管理システム側の直接受信URLが設定されている場合は先に直接連携し、同時に既存受付経路とも互換性を保つ
-  const directEndpoint = process.env.ORDER_SYSTEM_INGEST_URL;
   const timestamp = new Date().toISOString();
-
   const sourcePrefix = data.source ? `[申込LP: ${data.source}]` : "";
-  const oemReadableWithSource =
-    data.formType === "oem"
-      ? sourcePrefix
-        ? `${sourcePrefix}\n${buildOemReadableMessage(data)}`
-        : buildOemReadableMessage(data)
-      : "";
 
-  // OEM・一般問い合わせでは GAS・シートに customerToken（ポータル合鍵）を平文で渡さない
-  let outboundPayload: Record<string, unknown>;
-  if (data.formType === "sample") {
-    outboundPayload = {
-      ...data,
-      notes: sourcePrefix
-        ? data.notes
-          ? `${sourcePrefix} ${data.notes}`
-          : sourcePrefix
-        : data.notes,
-      sampleFlavors: data.sampleMode === "omakase" ? [] : data.sampleFlavors,
-      sampleSummary: buildSampleSummary(data.sampleMode, data.sampleFlavors),
-      timestamp,
-    };
-  } else if (data.formType === "oem") {
-    const { customerToken: _omitToken, ...oemSafeData } = data;
-    void _omitToken;
-    outboundPayload = {
-      ...oemSafeData,
-      hasCustomerToken: Boolean(data.customerToken),
-      // 既存の受信テーブルでも全文が読めるよう formType互換の message も同梱
-      formType: "inquiry",
-      inquiryKind: "oem_hearing",
-      oemDetail: oemSafeData,
-      message: oemReadableWithSource,
-      timestamp,
-    };
-  } else {
-    const { customerToken: _omitToken, ...inquirySafeData } = data;
-    void _omitToken;
-    outboundPayload = {
-      ...inquirySafeData,
-      hasCustomerToken: Boolean(data.customerToken),
-      message: sourcePrefix ? `${sourcePrefix}\n${data.message}` : data.message,
-      timestamp,
-    };
-  }
-
-  // 統合管理システム（Supabase DB）への直接登録：OEM相談・一般問い合わせも管理画面・顧客カルテへ即時連動
   const SUPABASE_RPC_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL
     ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/rest/v1/rpc`
     : "https://bnvudcxlvldrpilhcirr.supabase.co/rest/v1/rpc";
@@ -438,13 +398,76 @@ export async function submitContact(
   let supaAccepted = false;
   let caseNumber: string | undefined;
 
-  if (data.formType === "oem" || data.formType === "inquiry") {
+  // 全フォーム種別（sample / oem / inquiry）を Supabase 本番DB RPC 1本へ直接登録（旧GAS二重送信・嘘の通信エラーを完全廃止）
+  if (data.formType === "sample") {
+    const sampleNotes = sourcePrefix
+      ? data.notes
+        ? `${sourcePrefix} ${data.notes}`
+        : sourcePrefix
+      : (data.notes ?? "");
+    const sampleSummary = buildSampleSummary(data.sampleMode, data.sampleFlavors);
+    try {
+      const supaRes = await fetch(`${SUPABASE_RPC_BASE}/submit_sample_from_lp`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_PUB_KEY,
+        },
+        body: JSON.stringify({
+          p: {
+            formType: "sample",
+            requestId: data.requestId ?? "",
+            source: data.source ?? "",
+            prospectCode: data.prospectCode ?? "",
+            igHandle: data.igHandle ?? "",
+            customerToken: data.customerToken ?? "",
+            companyName: data.companyName,
+            contactName: data.contactName,
+            email: data.email,
+            phone: data.phone,
+            postalCode: data.postalCode,
+            address: data.address,
+            receiveDays: data.receiveDays ?? "",
+            receiveSlots: data.receiveSlots ?? "",
+            receiveNote: data.receiveNote ?? "",
+            notes: sampleNotes,
+            sampleMode: data.sampleMode,
+            sampleFlavors: data.sampleMode === "omakase" ? [] : data.sampleFlavors,
+            sampleSummary,
+            timestamp,
+          },
+        }),
+      });
+      const supaJson = (await supaRes.json().catch(() => null)) as {
+        status?: string;
+        reason?: string;
+      } | null;
+
+      if (
+        supaRes.ok &&
+        (supaJson?.status === "requested" || supaJson?.status === "already_requested")
+      ) {
+        supaAccepted = true;
+      } else {
+        console.error("submit_sample_from_lp rejected:", supaRes.status, supaJson);
+      }
+    } catch (supaErr) {
+      console.error("Supabase sample直接登録エラー:", supaErr);
+    }
+  } else {
+    const oemReadableWithSource =
+      data.formType === "oem"
+        ? sourcePrefix
+          ? `${sourcePrefix}\n${buildOemReadableMessage(data)}`
+          : buildOemReadableMessage(data)
+        : "";
     const readableMessage =
       data.formType === "oem"
         ? oemReadableWithSource
         : sourcePrefix
           ? `${sourcePrefix}\n${data.message}`
           : data.message;
+
     try {
       const supaRes = await fetch(`${SUPABASE_RPC_BASE}/submit_oem_from_lp`, {
         method: "POST",
@@ -478,7 +501,6 @@ export async function submitContact(
         status?: string;
         reason?: string;
         case_number?: string;
-        due_date?: string;
       } | null;
 
       const returnedCaseNumber =
@@ -486,118 +508,60 @@ export async function submitContact(
           ? supaJson.case_number.trim()
           : undefined;
 
-      if (supaRes.ok && supaJson?.status === "ok") {
+      if (supaRes.ok && (supaJson?.status === "ok" || supaJson?.status === "already_received")) {
         supaAccepted = true;
         caseNumber = returnedCaseNumber;
-        if (caseNumber) {
-          const caseTag = `[受付番号: ${caseNumber}]`;
-          outboundPayload = {
-            ...outboundPayload,
-            caseNumber,
-            subjectPrefix: caseTag,
-            subject: `${caseTag} ${data.companyName}様 ${
-              data.formType === "oem" ? "OEM事前相談" : "お問い合わせ"
-            }`,
-            message: `${caseTag}\n${readableMessage}`,
-          };
-        }
-      } else if (supaRes.ok && supaJson?.status === "already_received") {
-        if (supaJson.reason === "duplicate_recent") {
-          outboundPayload = {
-            ...outboundPayload,
-            message: `【要確認：短時間複数送信のため管理画面DB自動起票スキップ・メールより確認】\n${readableMessage}`,
-          };
-        } else {
-          supaAccepted = true;
-          caseNumber = returnedCaseNumber;
-          if (caseNumber) {
-            const caseTag = `[受付番号: ${caseNumber}]`;
-            outboundPayload = {
-              ...outboundPayload,
-              caseNumber,
-              subjectPrefix: caseTag,
-              subject: `${caseTag} ${data.companyName}様 ${
-                data.formType === "oem" ? "OEM事前相談" : "お問い合わせ"
-              }`,
-              message: `${caseTag}\n${readableMessage}`,
-            };
-          }
-        }
       } else {
-        const reason = supaJson?.reason ?? `http_${supaRes.status}`;
-        console.warn("submit_oem_from_lp not accepted:", reason);
-        outboundPayload = {
-          ...outboundPayload,
-          message: `【要確認：管理画面DB自動登録保留（${reason}）】\n${readableMessage}`,
-        };
+        console.error("submit_oem_from_lp rejected:", supaRes.status, supaJson);
       }
     } catch (supaErr) {
-      console.error("Supabase OEM直接登録エラー（GASフォールバック継続）:", supaErr);
-      outboundPayload = {
-        ...outboundPayload,
-        message: `【要確認：管理画面DB通信エラー・メール本文より登録してください】\n${readableMessage}`,
-      };
+      console.error("Supabase OEM/お問い合わせ直接登録エラー:", supaErr);
     }
   }
 
-  if (directEndpoint) {
-    try {
-      await fetch(directEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(outboundPayload),
-      });
-    } catch (directErr) {
-      console.error("統合システム直接連携エラー（フォールバック継続）:", directErr);
-    }
+  if (!supaAccepted) {
+    return {
+      success: false,
+      message:
+        "通信エラーにより送信できませんでした（入力内容は保持されています）。再度お試しいただくか、フォーム下部のLINEよりご連絡ください。",
+      formType,
+      fields: submittedFields,
+    };
   }
 
-  const DEFAULT_GAS_URL =
-    "https://script.google.com/macros/s/AKfycby1Wj8ORyoo8MNj8ze3n_KxhaBEhDnjRiejhAjrwBVyHa1ahfSnItuH3apUxmGVbun0/exec";
-  const gasUrl = process.env.GAS_WEB_APP_URL || DEFAULT_GAS_URL;
-
-  if (gasUrl) {
+  // 休業日カレンダー連動の発送予定案内を取得
+  let sampleScheduleSentence =
+    "原則お申し込みの翌営業日に発送いたします（※12月26日〜1月4日の年末年始休業期間を除く）。";
+  if (data.formType === "sample") {
     try {
-      const response = await fetch(gasUrl, {
+      const schedRes = await fetch(`${SUPABASE_RPC_BASE}/get_public_shipping_schedule`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(outboundPayload),
-        redirect: "follow",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_PUB_KEY,
+        },
+        body: JSON.stringify({}),
       });
-
-      if (!response.ok) {
-        throw new Error(`受付サーバーへの送信に失敗しました (HTTP ${response.status})`);
+      if (schedRes.ok) {
+        const sched = (await schedRes.json().catch(() => null)) as {
+          is_holiday_window?: boolean;
+          holiday_start?: string | null;
+          holiday_end?: string | null;
+          next_ship_date?: string | null;
+        } | null;
+        if (
+          sched?.is_holiday_window &&
+          sched.holiday_start &&
+          sched.holiday_end &&
+          sched.next_ship_date
+        ) {
+          sampleScheduleSentence = `現在、${fmtMonthDayJa(sched.holiday_start)}〜${fmtMonthDayJa(sched.holiday_end)}は発送休止期間のため、${fmtMonthDayJa(sched.next_ship_date)}より順次発送いたします。`;
+        } else if (sched?.next_ship_date) {
+          sampleScheduleSentence = `原則お申し込みの翌営業日（発送予定目安：${fmtMonthDayJa(sched.next_ship_date)}）に発送いたします（※12月26日〜1月4日の年末年始休業期間を除く）。`;
+        }
       }
-
-      const result: unknown = await response.json();
-      if (
-        typeof result === "object" &&
-        result !== null &&
-        "status" in result &&
-        (result as { status?: string }).status === "error"
-      ) {
-        const msg =
-          "message" in result && typeof (result as { message?: string }).message === "string"
-            ? (result as { message: string }).message
-            : "受付処理でエラーが発生しました";
-        throw new Error(msg);
-      }
-    } catch (error) {
-      if (supaAccepted) {
-        console.error(
-          "GAS送信エラー（Supabase DB登録・通知済みのため二重起票防止として完了扱い）:",
-          error
-        );
-      } else {
-        console.error("お問い合わせ送信エラー:", error);
-        return {
-          success: false,
-          message:
-            "通信エラーにより送信できませんでした（入力内容は保持されています）。再度お試しいただくか、フォーム下部のLINEよりご連絡ください。",
-          formType,
-          fields: submittedFields,
-        };
-      }
+    } catch {
+      // カレンダー取得失敗時は安全な標準文言を使用
     }
   }
 
@@ -609,7 +573,7 @@ export async function submitContact(
     : "福岡発60サイズ：税込1,215〜2,615円（着払い通常料金）";
   const successMessage =
     data.formType === "sample"
-      ? `サンプルのお申し込みを受け付けました。原則お申し込みの翌日に発送いたします。\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}\n\n【着払い送料のご案内】\nヤマト運輸クール冷凍便の送料（目安：${sampleShippingText}）はお客様ご負担（着払い）となります。お受け取り時に配送ドライバーへお支払いください。\n万一、発送前の変更・キャンセルをご希望の場合は、確認メールへのご返信にてお早めにご連絡ください。`
+      ? `サンプルのお申し込みを受け付けました。${sampleScheduleSentence}\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}\n\n【着払い送料のご案内】\nヤマト運輸クール冷凍便の送料（目安：${sampleShippingText}）はお客様ご負担（着払い）となります。お受け取り時に配送ドライバーへお支払いください。\n万一、発送前の変更・キャンセルをご希望の場合は、確認メールへのご返信にてお早めにご連絡ください。`
       : data.formType === "oem"
         ? data.oemCourse === "seal_only"
           ? `OEM（プラン①：天面シールご支給カップ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、ご希望に合わせたお見積り条件と納期目安をメールでご案内いたします（ご検討段階でのシールデザイン準備は不要です）。`
