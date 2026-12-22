@@ -9,6 +9,7 @@ import {
   normalizePostalCode,
 } from "@/app/lib/addressPhoneHelper";
 import { resolveSampleShippingRegion } from "@/app/lib/sampleShippingHelper";
+import { reportRuntimeError } from "@/app/lib/reportRuntimeError";
 
 const ALLOWED_FLAVORS = [
   "もも",
@@ -450,9 +451,22 @@ export async function submitContact(
         supaAccepted = true;
       } else {
         console.error("submit_sample_from_lp rejected:", supaRes.status, supaJson);
+        void reportRuntimeError({
+          surface: "db_rpc",
+          routePath: `/contact/${data.source || "sample"}`,
+          errorMessage: `submit_sample_from_lp rejected (${supaRes.status}): ${JSON.stringify(supaJson || {}).slice(0, 300)}`,
+          meta: { formType: "sample", httpStatus: supaRes.status },
+        });
       }
     } catch (supaErr) {
       console.error("Supabase sample直接登録エラー:", supaErr);
+      void reportRuntimeError({
+        surface: "db_rpc",
+        routePath: `/contact/${data.source || "sample"}`,
+        errorMessage: `submit_sample_from_lp exception: ${supaErr instanceof Error ? supaErr.message : String(supaErr)}`,
+        errorStack: supaErr instanceof Error ? (supaErr.stack ?? null) : null,
+        meta: { formType: "sample" },
+      });
     }
   } else {
     const oemReadableWithSource =
@@ -513,9 +527,22 @@ export async function submitContact(
         caseNumber = returnedCaseNumber;
       } else {
         console.error("submit_oem_from_lp rejected:", supaRes.status, supaJson);
+        void reportRuntimeError({
+          surface: "db_rpc",
+          routePath: `/contact/${data.source || data.formType}`,
+          errorMessage: `submit_oem_from_lp rejected (${supaRes.status}): ${JSON.stringify(supaJson || {}).slice(0, 300)}`,
+          meta: { formType: data.formType, httpStatus: supaRes.status },
+        });
       }
     } catch (supaErr) {
       console.error("Supabase OEM/お問い合わせ直接登録エラー:", supaErr);
+      void reportRuntimeError({
+        surface: "db_rpc",
+        routePath: `/contact/${data.source || data.formType}`,
+        errorMessage: `submit_oem_from_lp exception: ${supaErr instanceof Error ? supaErr.message : String(supaErr)}`,
+        errorStack: supaErr instanceof Error ? (supaErr.stack ?? null) : null,
+        meta: { formType: data.formType },
+      });
     }
   }
 
