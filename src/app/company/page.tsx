@@ -56,8 +56,8 @@ export default function CompanyPage() {
                 <td className="text-ink-light px-6 py-4">
                   各ご案内ページに記載の卸価格・OEM料金に基づきます（例：業務用バルク 1L
                   税別2,000円／2L 税別4,000円、定番100mlカップ 税別300円、OEMプラン① 100mlカップ
-                  税別286円、OEMプラン② 初期試作開発費
-                  税別30,000円＋試作実費）。無料試食サンプルは商品代無料です。
+                  税別286円、OEMプラン② 開発費
+                  税別30,000円〔試作2回までの原材料費を含み、試作品の送料と梱包費は別途〕）。無料試食サンプルは商品代無料です。
                 </td>
               </tr>
               <tr className="border-b border-gray-100">

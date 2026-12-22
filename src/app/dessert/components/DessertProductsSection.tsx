@@ -226,7 +226,7 @@ export default function DessertProductsSection() {
                   href="/oem/plan?src=dessert_products"
                   className="text-brand font-bold underline underline-offset-4"
                 >
-                  フタロゴOEM（¥0）→
+                  オリジナル天面シールのカップ →
                 </Link>
               </div>
             </div>

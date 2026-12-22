@@ -18,7 +18,6 @@ export const WHOLESALE_FACTS = {
     "卵・乳・小麦を持ち込まない専用工房製（工房への持ち込みはナッツ類のみ。味により大豆・アーモンド［ナッツ使用］・もも・りんごを含みます）",
   allergenAssurance: "乳・卵・小麦アレルギーの方にも安心してお出しいただけます",
   freeFromAdditivesAndWhiteSugar: "乳・卵・小麦・白砂糖 不使用（全11種共通）",
-  storage: "冷凍で長期保管でき、廃棄ロスが出にくい仕様",
   googleRating: "★4.7",
   googleReviewCount: "270件以上",
   happyCowRating: "5.0",

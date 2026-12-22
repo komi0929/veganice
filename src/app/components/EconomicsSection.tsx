@@ -47,9 +47,7 @@ export default function EconomicsSection() {
               焼き菓子の添えから、食後のデザートまで。
             </h2>
           </div>
-          <p className="text-ink-muted font-sans text-xs font-medium">
-            1皿 50ml 約100円〜 ／ 冷凍で長期保管でき、廃棄ロスが出にくい
-          </p>
+          <p className="text-ink-muted font-sans text-xs font-medium">1皿 50ml 約100円〜</p>
         </div>
 
         <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

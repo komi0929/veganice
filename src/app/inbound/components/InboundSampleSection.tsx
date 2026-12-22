@@ -67,7 +67,7 @@ export default function InboundSampleSection() {
           deliveryNotePlaceholder="例：14〜17時受取希望／水曜定休など"
           notesLabel="お店の業態・試したい出し方・確認したい点"
           notesPlaceholder="例：抹茶パフェや焼き菓子の添えアイスとして、海外のお客様向けに試したいです。"
-          inquiryPlaceholder="お取引条件や納期、食べ歩き用100mlカップ・お店ロゴOEMなどお気軽にご記入ください。"
+          inquiryPlaceholder="お取引条件や納期、食べ歩き用100mlカップ・オリジナル天面シールなどお気軽にご記入ください。"
           presetTitle="おすすめ6種"
           presetDescription="海外のお客様に人気の和茶・国産ももと定番6種（UMAMIバニラ・抹茶・ほうじ茶・バニラココナッツ・ショコラ・もも）"
           presetFlavors={INBOUND_PRESET_FLAVORS}

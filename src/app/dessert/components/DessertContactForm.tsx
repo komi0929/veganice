@@ -44,8 +44,8 @@ const NOTE_CHIPS = [
     text: "ドーナツや焼き菓子に添える（挟む）アイスとして検討しています。",
   },
   {
-    label: "＋ カップ物販・ロゴOEMも知りたい",
-    text: "100ml個食カップでの販売や、お店ロゴシールOEMの条件も知りたいです。",
+    label: "＋ 持ち帰りカップ・オリジナル商品も知りたい",
+    text: "持ち帰り用の100mlカップや、オリジナル天面シールのカップ（OEM）も知りたいです。",
   },
   {
     label: "＋ 原材料・基準の確認",
@@ -324,7 +324,7 @@ export default function DessertContactForm() {
             href="/oem/plan?src=dessert_thanks"
             className="text-brand hover:bg-brand/10 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-2 transition-colors"
           >
-            お店ロゴシール・オリジナルOEM案内を見る →
+            オリジナル商品（OEM）の案内を見る →
           </Link>
         </div>
       </div>
@@ -561,7 +561,7 @@ export default function DessertContactForm() {
               onChange={(e) => setMessageValue(e.target.value)}
               disabled={isPending || activeTab !== "inquiry"}
               className={`${inputClasses} resize-none ${state.errors?.message ? errorClasses : ""}`}
-              placeholder="卸価格や最小ロット、100mlカップ販売・ロゴシールOEM、原材料のご質問などお気軽にご記入ください。"
+              placeholder="卸価格や最小ロット、100mlカップ・オリジナル天面シール、原材料のご質問などお気軽にご記入ください。"
             />
           </Field>
         </div>

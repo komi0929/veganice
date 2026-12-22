@@ -90,7 +90,7 @@ export default function Footer({ isOemGuide = false }: { isOemGuide?: boolean })
                     href={`/oem?src=${oemFooterSrc}`}
                     className="hover:text-cta text-base text-white transition-colors"
                   >
-                    OEM・ロゴカップ製造（60個〜）
+                    オリジナルアイスのOEM（60個から）
                   </Link>
                   <Link
                     href="/oem/cost"

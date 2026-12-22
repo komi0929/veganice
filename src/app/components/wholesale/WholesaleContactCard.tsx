@@ -310,8 +310,8 @@ export default function WholesaleContactCard({
             text: "ドリンクフロートやパフェ用のアイスとして検討しています。",
           },
           {
-            label: "＋ 100mlカップ物販・ロゴOEMも知りたい",
-            text: "持ち帰り用の100ml個食カップや、お店ロゴシールOEMも知りたいです。",
+            label: "＋ 持ち帰りカップ・オリジナル商品も知りたい",
+            text: "持ち帰り用の100mlカップや、オリジナル天面シールのカップ（OEM）も知りたいです。",
           },
           {
             label: "＋ 原材料・基準の確認",
@@ -333,8 +333,8 @@ export default function WholesaleContactCard({
               text: "海外のお客様（ヴィーガン・乳製品不使用など）にも選んでいただける一品として検討しています。",
             },
             {
-              label: "＋ 100mlカップ・ロゴ入りOEMも知りたい",
-              text: "食べ歩き・持ち帰り用の100mlカップや、お店ロゴシール支給のオリジナルカップも知りたいです。",
+              label: "＋ 持ち帰りカップ・オリジナル商品も知りたい",
+              text: "食べ歩き・持ち帰り用の100mlカップや、オリジナル天面シールのカップ（OEM）も知りたいです。",
             },
           ]
         : source === "hotel"
@@ -352,8 +352,8 @@ export default function WholesaleContactCard({
                 text: "アルコール由来の原料などについて、味ごとに個別確認したいです。",
               },
               {
-                label: "＋ 部屋出し・売店用屋号カップ・地元味OEMも知りたい",
-                text: "お部屋出し・売店用の100mlカップ（屋号ロゴ入り）や地元素材OEMも知りたいです。",
+                label: "＋ 客室・売店用カップ・オリジナル商品も知りたい",
+                text: "客室・売店用の100mlカップや、オリジナル天面シールのカップ（OEM）・地元の素材でつくる味も知りたいです。",
               },
             ]
           : [
@@ -366,8 +366,8 @@ export default function WholesaleContactCard({
                 text: "テイクアウト・物販用の100ml個食カップを検討しています。",
               },
               {
-                label: "＋ ロゴシールOEMも知りたい",
-                text: "開発費0円のお店ロゴ丸シールOEMについても知りたいです。",
+                label: "＋ オリジナル商品も知りたい",
+                text: "オリジナル天面シールのカップ（OEM）についても知りたいです。",
               },
             ];
 
@@ -478,7 +478,7 @@ export default function WholesaleContactCard({
             href={`/oem/plan?src=${source}_thanks`}
             className="text-brand hover:bg-brand/10 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-2 transition-colors"
           >
-            お店ロゴシール・オリジナルOEM案内を見る →
+            オリジナル商品（OEM）の案内を見る →
           </Link>
         </div>
       </div>

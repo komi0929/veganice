@@ -25,10 +25,10 @@ const usageCards = [
     title: "レジ横・食べ歩きは100mlカップで即提供",
     price: "1個 300円（税別・60個〜／参考売価 600円）",
     caption:
-      "盛り付けの手間なくすぐお渡し可能。お店ロゴ入りカップ（開発費0円・税別286円〜）も作れます。",
+      "盛り付けの手間なくすぐお渡し可能。貴店オリジナルの天面シールを貼るカップ（開発費0円・税別286円）も作れます。",
     image: "/images/cup_seal_houjicha_real.jpg",
     imagePosition: "object-center",
-    linkLabel: "ロゴ入りカップ詳細 →",
+    linkLabel: "オリジナル天面シールのカップを見る →",
     linkHref: "/oem/plan?src=inbound_serving",
   },
 ] as const;

@@ -25,10 +25,10 @@ const usageCards = [
   {
     title: "売店の屋号カップ・地元の味づくりに",
     price: "屋号シール変更 開発費0円（税別286円／個・60個〜）",
-    caption: "お宿のロゴ入りカップや、地元の果物・お茶を使った専用開発も60個・6Lから承ります。",
+    caption: "お宿オリジナルの天面シールを貼るカップや、地元の果物・お茶でつくる味も承ります。",
     image: "/images/gelato_cup_tower.jpg",
     objectPosition: "object-cover",
-    linkLabel: "屋号ロゴ・地元素材OEMの詳細 →",
+    linkLabel: "お宿オリジナルのアイスを見る →",
     linkHref: "/oem/plan?src=hotel_portion",
   },
 ] as const;

@@ -22,7 +22,8 @@ const servingScenes = [
   },
   {
     title: "テイクアウト・店頭販売に",
-    caption: "盛り付け不要の100mlカップ（税別300円・60個〜）や店名ロゴOEMにも対応。",
+    caption:
+      "盛り付け不要の100mlカップ（税別300円・60個〜）や、オリジナル天面シールのカップにも対応。",
     image: "/images/gelato_cup_tower.jpg",
     objectPosition: "object-cover",
   },
@@ -79,7 +80,7 @@ export default function CafeServingSection() {
             href="/oem/plan?src=cafe_serving"
             className="text-brand underline underline-offset-4"
           >
-            ロゴシール・お店素材OEM →
+            オリジナル商品（OEM）を見る →
           </Link>
         </div>
       </div>

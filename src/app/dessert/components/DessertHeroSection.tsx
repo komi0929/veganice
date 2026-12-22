@@ -5,7 +5,7 @@ import { CtaButton } from "./ui";
 const summaryPoints = [
   "乳・卵・小麦・白砂糖不使用（専用工房製）",
   "業務用バルク 1L ¥2,000・2L ¥4,000（税別・最小4L〜／1皿約100円〜）",
-  "100ml個食カップ ¥300（税別・60個〜）・店名ロゴOEMも対応",
+  "100ml個食カップ ¥300（税別・60個〜）・オリジナル天面シールも対応",
 ] as const;
 
 export default function DessertHeroSection() {

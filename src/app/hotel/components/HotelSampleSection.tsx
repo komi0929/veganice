@@ -68,7 +68,7 @@ export default function HotelSampleSection() {
           deliveryNotePlaceholder="例：厨房勝手口へ納品希望／11〜14時は仕込み中など"
           notesLabel="ご施設・お店の業態・試したい場面・確認したい点"
           notesPlaceholder="例：海外宿泊客のヴィーガン・グルテンフリー対応／会席やコースの食後デザートとして試したいです。"
-          inquiryPlaceholder="お取引条件や納期、売店用100mlカップ・屋号ロゴOEMなどお気軽にご記入ください。"
+          inquiryPlaceholder="お取引条件や納期、売店用100mlカップ・オリジナル天面シールなどお気軽にご記入ください。"
           presetTitle="おすすめ6種"
           presetDescription="海外ゲストにも人気の和素材と定番6種（UMAMIバニラ・抹茶・ほうじ茶・バニラココナッツ・りんご・もも）"
           presetFlavors={HOTEL_PRESET_FLAVORS}

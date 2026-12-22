@@ -4,7 +4,7 @@ import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 const summaryPoints = [
   "乳・卵・小麦・白砂糖不使用（専用工房製）",
   "業務用バルク 1L ¥2,000・2L ¥4,000（税別・4L〜味自由）",
-  "100mlカップ ¥300（税別・60個〜）・店名ロゴOEMも対応",
+  "100mlカップ ¥300（税別・60個〜）・オリジナル天面シールも対応",
 ] as const;
 
 export default function CafeHeroSection() {

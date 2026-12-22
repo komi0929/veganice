@@ -108,10 +108,6 @@ const termsRows = [
     value: "会席の小鉢 約50ml＝約100円（1Lで約20人分）／ コース皿 約80ml＝約167円（税別）",
   },
   {
-    label: "保存・廃棄ロス",
-    value: "冷凍で長期保管でき、期限切れによる廃棄ロスが出にくい仕様です",
-  },
-  {
     label: "送料・お支払い",
     value:
       "福岡発冷凍便（税込：試食着払い60サイズ ¥1,215〜2,615 ／ 本注文80サイズ ¥1,771〜3,168・100サイズ ¥2,189〜3,586）・翌月末請求書払い",
@@ -266,7 +262,7 @@ export default function HotelFlavorsSection() {
         >
           <p className="text-brand mb-1 font-sans text-xs font-bold tracking-wider">お取引条件</p>
           <h2 className="text-ink font-serif text-xl leading-snug font-bold sm:text-2xl">
-            最小4Lから必要な分だけ都度注文・冷凍で長期保管可能
+            最小4Lから、必要な時に必要な分だけ
           </h2>
 
           <div className="mt-5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">

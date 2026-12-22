@@ -31,11 +31,7 @@ const servingExamples = [
   },
 ] as const;
 
-const meritPills = [
-  "1皿（50ml）約100円（税別）",
-  "小型冷凍庫に入る1L角型×4本〜",
-  "冷凍で長期保管でき、廃棄ロスが出にくい",
-] as const;
+const meritPills = ["1皿（50ml）約100円（税別）", "小型冷凍庫に入る1L角型×4本〜"] as const;
 
 export default function DessertAboutSection() {
   return (

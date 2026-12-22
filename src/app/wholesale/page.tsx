@@ -140,10 +140,6 @@ const termsRows = [
   { label: "クール冷凍便送料", value: WHOLESALE_FACTS.shippingGuide },
   { label: "お支払い条件", value: WHOLESALE_FACTS.payment },
   { label: "お届け目安", value: WHOLESALE_FACTS.leadTime },
-  {
-    label: "保存・廃棄ロス",
-    value: "冷凍で長期保管でき、期限切れによる廃棄ロスが出にくい仕様です",
-  },
   { label: "不使用素材", value: WHOLESALE_FACTS.freeFromAdditivesAndWhiteSugar },
   { label: "アレルゲン管理", value: WHOLESALE_FACTS.allergen },
 ] as const;
@@ -305,7 +301,7 @@ export default async function WholesaleBriefPage({ searchParams }: WholesaleBrie
                 href={oemPlanHref}
                 className="text-brand font-bold underline underline-offset-4"
               >
-                お店ロゴシールやオリジナル味開発（OEM）はこちら →
+                オリジナル商品（OEM）はこちら →
               </Link>
             </div>
           </div>

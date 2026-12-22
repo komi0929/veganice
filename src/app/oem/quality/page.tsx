@@ -5,7 +5,7 @@ const info = {
   label: "アイスOEMの品質管理・食品表示・冷凍配送",
   title: "専用工房の原料管理・側面法定表示・冷凍配送ガイド｜アイスOEM | SoyStories",
   description:
-    "SoyStoriesのアイスOEMにおける専用工房の原料管理、100mlカップの側面食品表示と天面シール仕様、冷凍保管、ヤマト冷凍便の地域別送料、小ロット製造の納期と支払い条件をご案内します。",
+    "SoyStoriesのアイスOEMにおける専用工房の原料管理、100mlカップの側面食品表示と天面シール仕様、ヤマト冷凍便の地域別送料、小ロット製造の納期と支払い条件をご案内します。",
 };
 
 export const metadata = pillarMetadata(info);
@@ -13,7 +13,6 @@ export const metadata = pillarMetadata(info);
 const sections = [
   ["ingredients", "専用工房と原料管理"],
   ["label", "側面ラベルと天面シール"],
-  ["storage", "冷凍保管と在庫管理"],
   ["shipping", "ヤマト冷凍便の送料"],
   ["lead-time", "納期と請求条件"],
 ] as const;
@@ -37,12 +36,7 @@ const faq = [
   {
     question: "100mlカップの食品表示はどこに貼り、誰が用意しますか？",
     answer:
-      "カップ側面の法定一括表示ラベルはSoyStoriesが作成・貼付します。OEMプラン1では、お客様が天面用のφ72mm丸シールをご支給ください。",
-  },
-  {
-    question: "冷凍保管時の日持ちと廃棄ロスはどうなりますか？",
-    answer:
-      "冷凍保管で品質が長期間安定して保たれるため、期限切れによる廃棄ロスが出にくい仕様です。",
+      "カップ側面の法定一括表示ラベルはSoyStoriesが作成・貼付します。天面シール（直径72mmの円形）は、お客様でご用意ください。",
   },
   {
     question: "冷凍便の送料はいくらですか？",
@@ -81,17 +75,12 @@ export default function QualityPage() {
             <dd className="mt-1 leading-relaxed">SoyStoriesが作成し、カップ側面に貼付します。</dd>
           </div>
           <div>
-            <dt className="font-bold">天面のφ72mm丸シール</dt>
+            <dt className="font-bold">天面シール（直径72mmの円形）</dt>
             <dd className="mt-1 leading-relaxed">
-              OEMプラン1ではお客様が印刷してご支給ください。仕上がりは正円φ72mm、塗り足し込みの直径は78mm、文字・ロゴの安全圏はφ66mm以内です。耐水フィルム系の素材にラミネート加工を施し、冷凍用強粘着の糊を使う仕様を推奨します。
+              OEMプラン①では、お客様で印刷してご用意ください。仕上がりは正円φ72mm、塗り足し込みの直径は78mm、文字・ロゴの安全圏はφ66mm以内です。耐水フィルム系の素材と冷凍用の糊（−20℃対応）をおすすめします。表面の保護加工は基本不要です。
             </dd>
           </div>
         </dl>
-      </section>
-
-      <section id="storage" className={pillarCard}>
-        <h2 className={pillarHeading}>冷凍での長期保管と在庫管理</h2>
-        <p className="mt-4 leading-relaxed">{faq[2].answer}</p>
       </section>
 
       <section id="shipping" className={pillarCard}>

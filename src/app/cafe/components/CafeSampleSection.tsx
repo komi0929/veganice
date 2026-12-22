@@ -67,7 +67,7 @@ export default function CafeSampleSection() {
           deliveryNotePlaceholder="例：火曜定休・15時以降は不在など"
           notesLabel="業態・試したい使い方・ご質問"
           notesPlaceholder="例：焼き菓子の添えアイスや100mlカップ販売を検討中です。"
-          inquiryPlaceholder="取引条件や100mlカップ・ロゴOEMなどお気軽にご記入ください。"
+          inquiryPlaceholder="取引条件や100mlカップ・オリジナル天面シールなどお気軽にご記入ください。"
           presetTitle="おすすめ6種"
           presetDescription="焼き菓子添え・フロートで人気の6種（UMAMIバニラ・抹茶・バニラココナッツ・アールグレイ・マンゴー・ミックスベリー）"
           presetFlavors={CAFE_PRESET_FLAVORS}

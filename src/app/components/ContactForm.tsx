@@ -39,8 +39,8 @@ const NOTE_CHIPS = [
     text: "ドーナツや焼き菓子に添える（挟む）アイスとして検討しています。",
   },
   {
-    label: "＋ カップ物販・ロゴOEMも知りたい",
-    text: "100ml個食カップでの販売や、お店ロゴシールOEMの条件も知りたいです。",
+    label: "＋ 持ち帰りカップ・オリジナル商品も知りたい",
+    text: "持ち帰り用の100mlカップや、オリジナル天面シールのカップ（OEM）も知りたいです。",
   },
   {
     label: "＋ 原材料・基準の確認",
@@ -665,7 +665,7 @@ export default function ContactForm() {
                 disabled={isPending || activeTab !== "inquiry"}
                 rows={5}
                 className={`${inputClasses} resize-none ${state.errors?.message ? errorClass : ""}`}
-                placeholder="卸価格や100mlカップ販売・ロゴシールOEM、原材料のご質問など、お気軽にご記入ください。"
+                placeholder="卸価格や100mlカップ・オリジナル天面シール、原材料のご質問など、お気軽にご記入ください。"
               />
               {state.errors?.message && (
                 <p className="mt-1 text-xs text-red-500">{state.errors.message[0]}</p>

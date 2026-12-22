@@ -41,7 +41,8 @@ const PILLAR_VISUALS: Record<string, PillarVisual> = {
   "/oem/hotel-ryokan": {
     src: "/images/serving/serving_monaka.jpg",
     alt: "和の器に盛り付けた抹茶・ほうじ茶クラフトアイス提供例",
-    caption: "乳脂肪ゼロで食後もすっきり軽く、会席の水菓子・部屋出し・売店の宿ロゴカップまで対応。",
+    caption:
+      "乳脂肪ゼロで食後もすっきり軽く、会席の水菓子・部屋出し・売店用のオリジナルカップまで対応。",
   },
   "/oem/cafe-bakery": {
     src: "/images/serving/serving_affogato.jpg",
@@ -49,16 +50,14 @@ const PILLAR_VISUALS: Record<string, PillarVisual> = {
     caption: "自家製ワッフル・ドーナツ・深煎り珈琲の香りを邪魔せず、主役を引き立てる味わい。",
   },
   "/oem/gift-ec": {
-    src: "/images/cup_seal_choco_real.jpg",
-    alt: "天面にφ72mm丸シールを貼付した100mlオリジナルカップ実物",
-    caption:
-      "側面の法定一括表示ラベルは当社作成・貼付。天面はブランドロゴの丸シールだけで完成します。",
+    src: "/images/oem_lid_your_design.jpg",
+    alt: "フタにオリジナルの天面シールを貼った100mlカップの見本",
+    caption: "天面シールをご用意ください。側面の食品表示ラベルは、当社で作って貼ります。",
   },
   "/oem/quality": {
     src: "/images/cup_seal_houjicha_real.jpg",
     alt: "東罐興業100ml紙製オーバーキャップ天面用のφ72mm丸シール実物",
-    caption:
-      "正円φ72mm天面シール＋当社作成の側面一括表示ラベル。長期冷凍保管で廃棄ロスが出にくい設計。",
+    caption: "天面シールは直径72mmの円形です。側面の食品表示ラベルは、当社で作って貼ります。",
   },
   "/oem/compare": {
     src: "/images/gelato_spoon_moment.jpg",
@@ -296,17 +295,17 @@ export default function OemPillar({
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
                 <div className="relative aspect-[16/10] w-full">
                   <Image
-                    src="/images/cup_seal_houjicha_real.jpg"
-                    alt="天面丸シールを貼った100ml個食カップ実物"
+                    src="/images/oem_lid_your_design.jpg"
+                    alt="フタにオリジナルの天面シールを貼った100mlカップの見本"
                     fill
                     sizes="(max-width: 640px) 100vw, 280px"
                     className="object-cover"
                   />
                 </div>
                 <div className="p-3.5">
-                  <h3 className="text-sm font-bold">天面シールご支給でカップ60個〜</h3>
+                  <h3 className="text-sm font-bold">オリジナル天面シールのカップ</h3>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                    既存11フレーバーを使い、ご支給いただいた天面丸シールを貼って仕上げます（開発費0円）。
+                    定番11種類から味を選び、貴店オリジナルのシールをフタに貼ります（開発費0円・60個から）。
                   </p>
                 </div>
               </div>
