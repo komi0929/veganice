@@ -41,9 +41,9 @@ const COURSE_CHOICES: {
   title: string;
   badge: string;
 }[] = [
-  { id: "seal_only", title: "① 天面シールご支給（カップ）", badge: "開発費 0円・60個〜" },
-  { id: "custom_recipe", title: "② ご指定食材でレシピ開発", badge: "3万円・カップ/バルク対応" },
-  { id: "undecided", title: "まだ迷っている・相談したい", badge: "お見積り・ご提案希望" },
+  { id: "seal_only", title: "① オリジナル天面シールのカップ", badge: "開発費0円・60個から" },
+  { id: "custom_recipe", title: "② 貴店の素材でつくる味", badge: "開発費 税別3万円・60個から" },
+  { id: "undecided", title: "まだ決めていない", badge: "ご相談だけでも大丈夫です" },
 ];
 
 const inputClasses =
@@ -294,18 +294,18 @@ export default function OemContactSection() {
 
   const summaryBanner =
     activeTab === "sample"
-      ? "商品代 0円・冷凍便送料のみ着払い（福岡発60サイズ通常料金：税込1,215〜2,615円）・原則翌営業日発送（※12/26〜1/4休止）"
-      : "通常2〜3営業日以内に、お見積り条件と今後の進め方をメールでご案内します。";
+      ? "商品代0円、送料のみ着払い（税込1,215〜2,615円）。12/26〜1/4は発送をお休みします。"
+      : "通常2〜3営業日以内に、メールでお返事します。";
 
   return (
     <section id="contact-form" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
           <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-            無料相談・お見積り ／ <span className="whitespace-nowrap">6個試食サンプル申込</span>
+            ご相談・<span className="whitespace-nowrap">サンプルのお申し込み</span>
           </h2>
           <p className="text-ink-light mt-2 text-sm leading-relaxed sm:text-[15px]">
-            数量や食材が未定の段階でもお気軽にご入力ください。代表の小南が確認し、貴店専用の進行・お見積りページをご案内します。
+            数量や味が決まっていなくても大丈夫です。代表の小南がお返事します。
           </p>
         </div>
 
@@ -332,14 +332,9 @@ export default function OemContactSection() {
                 <div className="mt-5 rounded-2xl border border-gray-200 bg-[#faf8f4] p-4 text-xs leading-relaxed">
                   <p className="text-ink font-bold">今後の流れ</p>
                   <ol className="text-ink-light mt-2 list-decimal space-y-1 pl-4">
-                    <li>
-                      通常2〜3営業日以内に、<strong>お見積り条件・仕様と今後の進め方</strong>
-                      をメールでご案内します（お見積り・ご検討段階でのシールデザイン準備は不要です）。
-                    </li>
-                    <li>
-                      条件にご納得いただき<strong>正式にご発注いただいた後</strong>
-                      、必要事項のご提出と丸シール台紙データ（.ai）のダウンロードができる専用お手続きページをご案内します。
-                    </li>
+                    <li>通常2〜3営業日以内に、メールでお返事します。</li>
+                    <li>お電話で打ち合わせをして、お見積りをご案内します。</li>
+                    <li>ご発注後に、天面シールの台紙データなどがある専用ページをご案内します。</li>
                   </ol>
                 </div>
               )}
@@ -360,7 +355,7 @@ export default function OemContactSection() {
                     activeTab === "oem" ? "bg-white text-gray-900 shadow-xs" : "text-gray-600"
                   }`}
                 >
-                  OEM相談・お見積り依頼
+                  OEMの相談
                 </button>
                 <button
                   type="button"
@@ -371,7 +366,7 @@ export default function OemContactSection() {
                     activeTab === "sample" ? "bg-white text-gray-900 shadow-xs" : "text-gray-600"
                   }`}
                 >
-                  まずは今の味を試食する（6個）
+                  サンプル6個を試す
                 </button>
               </div>
 
@@ -451,14 +446,6 @@ export default function OemContactSection() {
                         );
                       })}
                     </div>
-                    {selectedCourse === "seal_only" && (
-                      <p className="mt-2.5 border-l-4 border-amber-500 bg-amber-50/80 px-3.5 py-2 text-xs leading-relaxed text-amber-950">
-                        <strong>
-                          ※天面シールはお客様ご手配（デザイン・印刷は弊社では行いません）：
-                        </strong>
-                        そのぶん通常の定番カップ（税別300円）よりシール代分（税込15円／個）をお値引きした税別286円（税込目安309円）でご提供しています。ご検討段階でのデザイン準備は不要です。
-                      </p>
-                    )}
                   </div>
                 )}
 
@@ -571,7 +558,7 @@ export default function OemContactSection() {
                   <Field
                     id="tasteImage"
                     label="ご相談内容・気になること"
-                    hint="予定数量や気になる味など、1行だけでも大丈夫です（未定でもそのまま送信いただけます）。"
+                    hint="お電話での打ち合わせをご希望の方は、電話番号と、ご都合のよい日や時間帯もご記入ください。"
                     error={state.errors?.tasteImage}
                   >
                     <textarea
@@ -581,7 +568,7 @@ export default function OemContactSection() {
                       value={tasteMemo}
                       onChange={(e) => setTasteMemo(e.target.value)}
                       disabled={isPending || activeTab !== "oem"}
-                      placeholder="例：売店用のオリジナルカップを検討しています。数量やスケジュールはまだ未定です。"
+                      placeholder="例：売店用にオリジナルのカップを考えています。電話は000-0000-0000、平日の14時以降が希望です。"
                       className={inputClasses}
                     />
                   </Field>
@@ -659,8 +646,8 @@ export default function OemContactSection() {
                     ? "送信しています..."
                     : activeTab === "oem"
                       ? selectedCourse === "seal_only"
-                        ? "プラン①でお見積り・事前相談を申し込む"
-                        : "無料で事前相談・お見積りを申し込む"
+                        ? "プラン①で相談する"
+                        : "無料で相談する"
                       : "試食サンプル6個を申し込む"}
                 </button>
 
@@ -668,8 +655,8 @@ export default function OemContactSection() {
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="text-brand h-3.5 w-3.5" aria-hidden="true" />
                     {activeTab === "oem"
-                      ? "ご相談・お見積り無料（通常2〜3営業日以内にご返信）"
-                      : "商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円・原則翌営業日発送 ※12/26〜1/4休止）"}
+                      ? "ご相談・お見積りは無料です"
+                      : "原則、翌営業日に発送します"}
                   </span>
                 </div>
               </form>

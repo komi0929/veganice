@@ -12,10 +12,9 @@ import OemFAQSection from "../components/OemFAQSection";
 import OemContactSection from "../components/OemContactSection";
 import OemFloatingCTA from "../components/OemFloatingCTA";
 
-const PLAN_TITLE =
-  "60個・6Lバルク（2L×3本）からつくれる、オリジナルのヴィーガンアイス｜小ロットOEM製造";
+const PLAN_TITLE = "オリジナルのヴィーガンアイスを60個から｜小ロットOEM製造";
 const PLAN_DESC =
-  "天面シールのご支給でオリジナルカップをつくるプラン（レシピ開発費0円・60個〜）と、ご指定の食材から専用レシピを開発するプラン（開発費30,000円・60個／業務用6L〜）。国産米粉の独自製法による濃厚でなめらかな植物性アイスを小ロットで製造します。";
+  "定番の味に貴店オリジナルの天面シールを貼るカップ（開発費0円・60個から）と、貴店の素材でつくる味（開発費 税別30,000円・カップ60個または業務用2L×3本から）。乳・卵・小麦・白砂糖不使用のヴィーガンアイスを小ロットでお作りします。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -98,31 +97,21 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
           <div className="mx-auto max-w-5xl px-6">
             {storeName && (
               <p className="bg-brand/10 text-brand mb-3 inline-block rounded-full px-4 py-1 text-xs font-bold">
-                {storeName} 様 向け オリジナルアイス製造のご案内
+                {storeName} 様 向け オリジナルアイスのご案内
               </p>
             )}
             <p className="text-brand text-xs font-bold tracking-wide">
-              乳・卵・小麦・白砂糖不使用｜国産米粉製法のヴィーガンアイスOEM
+              乳・卵・小麦・白砂糖不使用のアイスOEM
             </p>
-            <h1 className="text-ink mt-2 font-serif text-[23px] leading-[1.38] font-bold tracking-[-0.02em] sm:text-4xl">
-              <span className="whitespace-nowrap">60個・6Lバルク（2L×3本）</span>
-              <span className="whitespace-nowrap">からつくれる、</span>
-              <span className="mt-0.5 block">
-                <span className="whitespace-nowrap">オリジナルの</span>
-                <span className="whitespace-nowrap">ヴィーガンアイス。</span>
-              </span>
+            <h1 className="text-ink mt-2 font-serif text-[27px] leading-[1.4] font-bold tracking-[-0.02em] sm:text-4xl">
+              <span className="block">貴店オリジナルの</span>
+              <span className="block">ヴィーガンアイスを、</span>
+              <span className="block">60個から。</span>
             </h1>
-            <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.8] sm:text-[15px]">
-              定番フレーバーを使って天面シールをご支給いただく
-              <strong className="text-ink font-bold">
-                「外側だけオリジナル（開発費0円・カップ税別286円／個）」
-              </strong>
-              と、ご指定の食材をご提供いただき味から開発する
-              <strong className="text-ink font-bold">
-                「中身も外もオリジナル（レシピ開発費
-                30,000円・カップ税別286円／2Lバルク税別4,000円）」
-              </strong>
-              の2プランからお選びいただけます。
+            <p className="text-ink-light mt-3 max-w-3xl text-[15px] leading-[1.85] sm:text-base">
+              <span className="block">定番の味に、貴店のシールを貼る。</span>
+              <span className="block">貴店の素材で、新しい味をつくる。</span>
+              <span className="block">どちらも小ロットで承ります。</span>
             </p>
             <p className="text-ink mt-3 text-xs font-bold sm:text-sm">
               福岡の直営店実績：Google ★4.7（口コミ270件以上）・海外評価 HappyCow ★5.0
@@ -132,7 +121,7 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
                 href="#contact-form"
                 className="bg-cta hover:bg-cta-hover rounded-full px-6 py-2.5 text-sm text-white transition-colors"
               >
-                無料で相談・見積りする
+                無料で相談する
               </a>
               <a
                 href="?tab=sample#contact-form"

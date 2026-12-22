@@ -73,14 +73,14 @@ export default function OemFloatingCTA() {
           tabIndex={shouldShow ? 0 : -1}
           className="text-brand border-brand/35 flex min-h-11 items-center justify-center rounded-full border bg-white text-xs font-bold"
         >
-          販売シミュレーション
+          費用の目安
         </a>
         <a
           href="#contact-form"
           tabIndex={shouldShow ? 0 : -1}
           className="bg-cta flex min-h-11 items-center justify-center rounded-full text-xs font-bold text-white shadow-2xs"
         >
-          無料相談・サンプル申込
+          相談・サンプル
         </a>
       </div>
     </div>

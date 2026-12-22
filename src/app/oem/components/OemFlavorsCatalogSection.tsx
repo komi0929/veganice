@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import { FLAVOR_SPECS } from "@/app/data/flavorSpecs";
 import { dispatchOemIntent } from "../lib/oemInteraction";
-
-type FlavorCategory = "all" | "top3" | "fruit_soy_free" | "soy_base" | "nut_base";
 
 interface OemFlavorItem {
   name: string;
   image: string;
-  baseLabel: string;
   category: "soy_base" | "fruit_soy_free" | "nut_base";
   popularBadge?: string;
 }
@@ -19,216 +16,135 @@ const OEM_FLAVOR_LIST: readonly OemFlavorItem[] = [
   {
     name: "UMAMIバニラ",
     image: "/images/flavors/umami_vanilla.png",
-    baseLabel: "豆乳・甘酒・白みそ",
     category: "soy_base",
-    popularBadge: "人気 1位",
+    popularBadge: "人気1位",
   },
   {
     name: "抹茶",
     image: "/images/flavors/matcha.png",
-    baseLabel: "豆乳・甘酒・白みそ",
     category: "soy_base",
-    popularBadge: "人気 2位",
+    popularBadge: "人気2位",
   },
   {
     name: "ショコラ",
     image: "/images/flavors/chocolate.png",
-    baseLabel: "アーモンドミルク・ココナッツ・白みそ",
     category: "nut_base",
-    popularBadge: "人気 3位",
+    popularBadge: "人気3位",
   },
   {
     name: "バニラココナッツ",
     image: "/images/flavors/vanilla_coconut.png",
-    baseLabel: "豆乳・ココナッツ・白みそ",
     category: "soy_base",
   },
   {
     name: "ほうじ茶",
     image: "/images/flavors/houjicha.png",
-    baseLabel: "豆乳・甘酒・白みそ",
     category: "soy_base",
   },
   {
     name: "アールグレイ",
     image: "/images/flavors/earl_gray.png",
-    baseLabel: "豆乳・白みそ",
     category: "soy_base",
   },
   {
     name: "マンゴー",
     image: "/images/flavors/mango.png",
-    baseLabel: "果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "ミックスベリー",
     image: "/images/flavors/berry_mix.png",
-    baseLabel: "果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "りんご",
     image: "/images/flavors/apple.png",
-    baseLabel: "国産果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "もも",
     image: "/images/flavors/peach.png",
-    baseLabel: "国産果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
   {
     name: "ドラゴンフルーツ",
     image: "/images/flavors/dragon_fruit.png",
-    baseLabel: "果実・ココナッツ（豆乳・ナッツ不使用）",
     category: "fruit_soy_free",
   },
 ] as const;
 
-const FILTER_TABS: { id: FlavorCategory; label: string }[] = [
-  { id: "all", label: "すべて（11種）" },
-  { id: "top3", label: "人気 TOP3" },
-  { id: "fruit_soy_free", label: "豆乳・ナッツ不使用（果実5種）" },
-  { id: "soy_base", label: "豆乳・発酵ベース（5種）" },
-  { id: "nut_base", label: "アーモンドミルク（1種）" },
-];
-
 export default function OemFlavorsCatalogSection() {
-  const [filter, setFilter] = useState<FlavorCategory>("all");
-
-  const filtered = OEM_FLAVOR_LIST.filter((item) => {
-    if (filter === "all") return true;
-    if (filter === "top3") return item.popularBadge !== undefined;
-    return item.category === filter;
-  });
-
   return (
-    <section
-      id="flavors"
-      className="scroll-mt-16 border-t border-gray-200/80 bg-[#faf8f4] py-12 sm:py-16"
-    >
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="flavors" className="scroll-mt-16 bg-[#f7f3ec] py-14 sm:py-20">
+      <div className="mx-auto max-w-5xl px-6">
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-          定番11フレーバー
+          定番の11種類
         </h2>
+        <p className="text-ink-light mt-2 text-sm">プラン①は、この中から味をお選びいただけます。</p>
 
-        {/* 絞り込みチップ */}
-        <div
-          className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto pb-1"
-          role="tablist"
-          aria-label="フレーバー絞り込み"
-        >
-          {FILTER_TABS.map((tab) => {
-            const active = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(tab.id)}
-                className={`shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
-                  active
-                    ? "border-brand bg-brand text-white"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-6">
+          {OEM_FLAVOR_LIST.map((item) => (
+            <li key={item.name} className="text-center">
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white">
+                <Image
+                  src={item.image}
+                  alt={`${item.name}のアイス`}
+                  fill
+                  sizes="(max-width: 640px) 30vw, 150px"
+                  className="object-contain p-2"
+                />
+              </div>
+              <p className="text-ink mt-2 text-xs leading-snug font-bold sm:text-sm">{item.name}</p>
+              {item.popularBadge && (
+                <p className="text-brand text-xs font-bold">{item.popularBadge}</p>
+              )}
+            </li>
+          ))}
+        </ul>
 
-        {/* フレーバー一覧グリッド */}
-        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => {
-            const spec = FLAVOR_SPECS[item.name];
-            const allergenText = !spec || spec.allergens === "—" ? "表示対象なし" : spec.allergens;
+        <details className="group mt-6 rounded-2xl border border-stone-200/90 bg-white px-5 py-3.5">
+          <summary className="text-ink flex cursor-pointer list-none items-center justify-between text-sm font-bold [&::-webkit-details-marker]:hidden">
+            原材料とアレルゲンを見る
+            <ChevronDown
+              className="text-brand h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <ul className="mt-3 divide-y divide-stone-100 border-t border-stone-100">
+            {OEM_FLAVOR_LIST.map((item) => {
+              const spec = FLAVOR_SPECS[item.name];
+              if (!spec) return null;
+              return (
+                <li key={item.name} className="text-ink-light py-3 text-xs leading-relaxed">
+                  <p className="text-ink text-sm font-bold">
+                    {item.name}
+                    {item.category === "fruit_soy_free" && (
+                      <span className="text-brand ml-2 text-xs">豆乳・ナッツ不使用</span>
+                    )}
+                  </p>
+                  <p className="mt-1">原材料名：{spec.ingredients}</p>
+                  <p>アレルゲン：{spec.allergens === "—" ? "表示対象なし" : spec.allergens}</p>
+                  <p>
+                    100mlあたり：{spec.nutrition.calories}、たんぱく質 {spec.nutrition.protein}
+                    、脂質 {spec.nutrition.fat}、炭水化物 {spec.nutrition.carbs}、食塩相当量{" "}
+                    {spec.nutrition.salt}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
 
-            return (
-              <details
-                key={item.name}
-                className="group rounded-2xl border border-stone-200/90 bg-white px-3.5 py-2.5"
-              >
-                <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-[#f7f3ec]">
-                    <Image
-                      src={item.image}
-                      alt={`${item.name}（植物性クラフトアイス）`}
-                      fill
-                      sizes="48px"
-                      className="object-contain p-1"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <h3 className="text-ink text-xs font-bold sm:text-sm">{item.name}</h3>
-                      {item.popularBadge && (
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
-                          {item.popularBadge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-brand text-[11px] leading-snug font-bold">
-                      {item.baseLabel.includes("（豆乳・ナッツ不使用）") ? (
-                        <>
-                          {item.baseLabel.replace("（豆乳・ナッツ不使用）", "")}
-                          <span className="whitespace-nowrap">（豆乳・ナッツ不使用）</span>
-                        </>
-                      ) : (
-                        item.baseLabel
-                      )}
-                    </p>
-                    <p className="text-ink-muted text-[10.5px]">アレルゲン：{allergenText}</p>
-                  </div>
-                  <span className="text-brand shrink-0 text-[11px] font-bold">
-                    原材料{" "}
-                    <span className="inline-block transition-transform group-open:rotate-180">
-                      ▾
-                    </span>
-                  </span>
-                </summary>
-
-                {spec && (
-                  <div className="mt-2.5 space-y-1 border-t border-gray-100 pt-2 text-[11px] leading-relaxed text-gray-700">
-                    <p>
-                      <strong className="text-ink">原材料名：</strong>
-                      {spec.ingredients}
-                    </p>
-                    <p>
-                      <strong className="text-ink">100mlあたり：</strong>
-                      {spec.nutrition.calories} ／ たんぱく質 {spec.nutrition.protein} ／ 脂質{" "}
-                      {spec.nutrition.fat} ／ 炭水化物 {spec.nutrition.carbs} ／ 食塩相当量{" "}
-                      {spec.nutrition.salt}
-                    </p>
-                  </div>
-                )}
-              </details>
-            );
-          })}
-        </div>
-
-        {/* 無料試食サンプル大きく明快な導線 */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-stone-200/90 bg-white p-5 sm:flex-row sm:items-center sm:px-7 sm:py-5">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="text-ink text-sm font-bold sm:text-base">
-              お好きな6個おためしサンプル
-            </span>
-            <span className="text-brand text-2xl font-bold tabular-nums sm:text-3xl">
-              商品代 0<span className="text-base sm:text-lg">円</span>
-            </span>
-            <span className="text-ink text-sm font-bold sm:text-base">
-              冷凍便送料のみ着払い（税込1,215〜2,615円・原則翌営業日発送 ※12/26〜1/4休止）
-            </span>
-          </div>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-ink text-sm leading-relaxed font-bold">
+            お好きな6個を、商品代0円でお試しいただけます（送料のみ着払い）。
+          </p>
           <button
             type="button"
             onClick={() => dispatchOemIntent({ target: "contact", tab: "sample" })}
-            className="bg-cta hover:bg-cta-hover min-h-11 w-full shrink-0 cursor-pointer rounded-full px-6 py-2.5 text-sm font-bold text-white transition-colors sm:w-auto"
+            className="border-brand text-brand hover:bg-brand/5 min-h-12 w-full shrink-0 cursor-pointer rounded-full border bg-white px-7 py-3 text-sm font-bold transition-colors sm:w-auto"
           >
-            サンプル6個を申し込む
+            サンプル6個を試す
           </button>
         </div>
       </div>

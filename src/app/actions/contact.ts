@@ -160,7 +160,7 @@ const oemSchema = baseSchema
         code: z.ZodIssueCode.custom,
         path: ["packageFormat"],
         message:
-          "プラン①（フタだけオリジナルロゴ）は100ml個食カップ専用プランです。2Lバルクをご希望の場合はプラン②または定番卸をお選びください",
+          "プラン①（オリジナル天面シールのカップ）は100mlカップ専用です。業務用2Lをご希望の場合は、プラン②または定番アイスの卸をお選びください",
       });
     }
   });
@@ -203,8 +203,8 @@ function fmtMonthDayJa(ymd: string | null | undefined): string {
 }
 
 const COURSE_LABELS: Record<z.infer<typeof oemSchema>["oemCourse"], string> = {
-  seal_only: "プラン①：フタだけオリジナルロゴ（既存11種・開発費0円）",
-  custom_recipe: "プラン②：こだわりの素材でオリジナル開発（試作開発費 税別30,000円＋試作実費）",
+  seal_only: "プラン①：オリジナル天面シールのカップ（定番11種類・開発費0円）",
+  custom_recipe: "プラン②：貴店の素材でつくる味（開発費 税別30,000円）",
   base_arrange: "プラン②（旧アレンジ枠）",
   undecided: "まだ迷っている・相談しながら決めたい",
 };
@@ -602,9 +602,7 @@ export async function submitContact(
     data.formType === "sample"
       ? `サンプルのお申し込みを受け付けました。${sampleScheduleSentence}\nサンプルの味：${buildSampleSummary(data.sampleMode, data.sampleFlavors)}\n\n【着払い送料のご案内】\nヤマト運輸クール冷凍便の送料（目安：${sampleShippingText}）はお客様ご負担（着払い）となります。お受け取り時に配送ドライバーへお支払いください。\n万一、発送前の変更・キャンセルをご希望の場合は、確認メールへのご返信にてお早めにご連絡ください。`
       : data.formType === "oem"
-        ? data.oemCourse === "seal_only"
-          ? `OEM（プラン①：天面シールご支給カップ）のご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、ご希望に合わせたお見積り条件と納期目安をメールでご案内いたします（ご検討段階でのシールデザイン準備は不要です）。`
-          : `オリジナルアイス開発のご相談を受け付けました${caseLabel}。いただいた内容をもとに、試作（2回まで開発費内）の進め方と概算お見積り条件を整理して、通常2〜3営業日以内にメールでご案内いたします。`
+        ? `ご相談を受け付けました${caseLabel}。通常2〜3営業日以内に、メールでお返事します。`
         : `お問い合わせありがとうございます${caseLabel}。通常2〜3営業日以内に担当者よりご連絡いたします。`;
 
   return {

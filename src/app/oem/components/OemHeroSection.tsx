@@ -12,7 +12,7 @@ function StoreGreetingBadge() {
   if (!store) return null;
   return (
     <p className="bg-brand/10 text-brand mb-3 inline-block rounded-full px-3.5 py-1 text-xs font-bold">
-      {store} 様 向け オリジナルアイス製造のご案内
+      {store} 様 向け オリジナルアイスのご案内
     </p>
   );
 }
@@ -34,16 +34,13 @@ export default function OemHeroSection() {
               <StoreGreetingBadge />
             </Suspense>
             <p className="text-brand text-xs font-bold tracking-wide">
-              乳・卵・小麦・白砂糖不使用｜国産米粉製法のヴィーガンアイスOEM
+              乳・卵・小麦・白砂糖不使用のアイスOEM
             </p>
 
-            <h1 className="text-ink mt-2.5 font-serif text-[23px] leading-[1.38] font-bold tracking-[-0.02em] sm:text-3xl sm:leading-[1.36] lg:text-[34px]">
-              <span className="whitespace-nowrap">60個・6Lバルク（2L×3本）</span>
-              <span className="whitespace-nowrap">からつくれる、</span>
-              <span className="mt-1 block">
-                <span className="whitespace-nowrap">オリジナルの</span>
-                <span className="whitespace-nowrap">ヴィーガンアイス。</span>
-              </span>
+            <h1 className="text-ink mt-2.5 font-serif text-[27px] leading-[1.4] font-bold tracking-[-0.02em] sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
+              <span className="block">貴店オリジナルの</span>
+              <span className="block">ヴィーガンアイスを、</span>
+              <span className="block">60個から。</span>
             </h1>
           </div>
 
@@ -62,18 +59,12 @@ export default function OemHeroSection() {
             </div>
           </div>
 
-          {/* 3. 2プランの仕組み説明・実績・ボタン（PC左下 ／ スマホは実写直下） */}
+          {/* 3. 説明・実績・ボタン（PC左下 ／ スマホは実写直下） */}
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2">
-            <p className="text-ink-light max-w-[65ch] text-sm leading-[1.85] sm:text-[15px]">
-              定番フレーバーを使い、天面シールをご支給いただいてカップアイスをつくる
-              <strong className="text-ink font-bold">
-                「外側だけオリジナル（開発費0円・カップ税別286円／個）」
-              </strong>
-              と、ご指定の食材をご提供いただき味から開発する
-              <strong className="text-ink font-bold">
-                「中身も外もオリジナル（レシピ開発費 30,000円・カップ税別286円／2L税別4,000円）」
-              </strong>
-              の2プランをご用意しています。
+            <p className="text-ink-light max-w-[65ch] text-[15px] leading-[1.85] sm:text-base">
+              <span className="block">定番の味に、貴店のシールを貼る。</span>
+              <span className="block">貴店の素材で、新しい味をつくる。</span>
+              <span className="block">どちらも小ロットで承ります。</span>
             </p>
 
             <ul className="mt-4 space-y-2">
@@ -96,7 +87,7 @@ export default function OemHeroSection() {
                 onClick={() => dispatchOemIntent({ target: "contact", tab: "oem" })}
                 className="bg-cta hover:bg-cta-hover inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-8 py-3.5 text-sm font-bold whitespace-nowrap text-white transition-colors sm:text-base"
               >
-                無料で相談・見積りする
+                無料で相談する
               </button>
               <button
                 type="button"
@@ -107,7 +98,7 @@ export default function OemHeroSection() {
               </button>
             </div>
             <p className="text-ink-muted mt-2 text-xs">
-              ※試食サンプル6個は商品代0円・冷凍便送料のみ着払い（福岡発60サイズ通常料金：税込1,215〜2,615円）・原則翌営業日発送（※12/26〜1/4休止）
+              サンプルの送料は着払いです（税込1,215〜2,615円）。12/26〜1/4は発送をお休みします。
             </p>
           </div>
         </div>

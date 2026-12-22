@@ -11,13 +11,13 @@ const QUALITY_POINTS: ReadonlyArray<{
 }> = [
   {
     title: "氷っぽさのない、なめらかな舌触り",
-    body: "国産米粉を使った独自製法で植物性アイス特有のシャリシャリ感をなくし、冷凍庫で出し入れしてもなめらかな口どけが続きます。",
+    body: "国産米粉を使った独自の製法で、植物性アイスに多いシャリシャリ感をなくしました。",
     image: "/images/gelato_spoon_moment.jpg",
     alt: "国産米粉製法によるなめらかなヴィーガンアイス",
   },
   {
-    title: "甘酒・白みそのコクと、軽い後味",
-    body: "UMAMIバニラや抹茶・ほうじ茶には甘酒・白みそで深いコクを引き出しつつ、乳脂肪はゼロ。品数の多いコース料理やお食事の後でも重くならずさっぱり召し上がれます。",
+    title: "コクがあって、後味は軽い",
+    body: "バニラや抹茶には甘酒と白みそを使い、コクを出しています。乳脂肪はゼロなので、お食事の後にもさっぱり召し上がれます。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "国産米と米麹甘酒の発酵素材",
   },
@@ -28,7 +28,7 @@ const QUALITY_POINTS: ReadonlyArray<{
         乳・卵・小麦を持ち込まない<span className="whitespace-nowrap">専用工房</span>
       </>
     ),
-    body: "福岡の専用工房で製造し、白砂糖も不使用です。乳・卵・小麦アレルギーの方にも安心してお召し上がりいただけ、海外のヴィーガンのお客様にもそのままお出しできます。",
+    body: "原材料に使わないだけでなく、工房にも持ち込みません。ヴィーガンのお客様にも、そのままお出しいただけます。",
     image: "/images/serving/serving_monaka.jpg",
     imagePosition: "object-[center_72%]",
     alt: "食後デザートや海外のお客様対応にも選ばれるヴィーガンアイス提供例",
@@ -37,12 +37,11 @@ const QUALITY_POINTS: ReadonlyArray<{
 
 export default function OemPremiseSection() {
   return (
-    <section id="about-oem" className="bg-bg-white scroll-mt-16 py-16 sm:py-22">
+    <section id="about-oem" className="bg-bg-white scroll-mt-16 py-14 sm:py-20">
       <span id="premise" className="-mt-16 block pt-16" aria-hidden="true" />
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <h2 className="text-ink max-w-3xl font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
-          国産米粉を使った独自製法で、濃厚なコクとなめらかな
-          <span className="whitespace-nowrap">口どけを実現。</span>
+          なめらかで、後味の軽い<span className="whitespace-nowrap">ヴィーガンアイス</span>
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">

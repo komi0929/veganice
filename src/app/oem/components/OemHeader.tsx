@@ -12,10 +12,10 @@ interface OemHeaderProps {
 
 const NAV_ITEMS = [
   { id: "courses", label: "2つのプラン" },
-  { id: "for-whom", label: "おすすめの方" },
-  { id: "about-oem", label: "独自製法" },
-  { id: "flavors", label: "定番11種" },
-  { id: "simulator", label: "販売シミュレーション" },
+  { id: "timeline", label: "お届けまでの流れ" },
+  { id: "flavors", label: "定番の11種類" },
+  { id: "about-oem", label: "特長" },
+  { id: "simulator", label: "費用の目安" },
   { id: "faq", label: "よくある質問" },
 ] as const;
 
@@ -69,7 +69,7 @@ function OemHeaderInner({
           href={contactHref}
           className="bg-cta hover:bg-cta-hover rounded-full px-5 py-2 text-xs font-bold whitespace-nowrap text-white shadow-2xs transition-colors xl:text-sm"
         >
-          無料相談・サンプル申込
+          相談・サンプル
         </a>
       </div>
 
