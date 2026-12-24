@@ -9,8 +9,8 @@ import HotelMenuCardCopyButton from "./HotelMenuCardCopyButton";
 
 const hotelFlavorGroups: WholesaleFlavorGroup[] = [
   {
-    title: "和の5種（会席・お部屋出しで人気）",
-    subtitle: "海外のお客様にも「日本の味」として喜ばれる和素材・国産果実",
+    title: "和の5種（会席・お部屋出しに）",
+    subtitle: "お茶や和素材、国産果実を使った味",
     items: [
       {
         displayName: "UMAMIバニラ",
@@ -37,7 +37,7 @@ const hotelFlavorGroups: WholesaleFlavorGroup[] = [
       {
         displayName: "もも",
         image: "/images/flavors/peach.png",
-        note: "国産白桃のやさしい香りと果汁感",
+        note: "国産もものやさしい香りと果汁感",
       },
     ],
   },
@@ -95,7 +95,8 @@ const ORDERED_SPEC_KEYS = [
 ] as const;
 
 const JP_MENU_SAMPLE = "植物性クラフトアイス（乳・卵・小麦・白砂糖不使用）";
-const EN_MENU_SAMPLE = "Plant-Based Craft Ice Cream (Vegan / Gluten-Free / Dairy & Egg Free)";
+const EN_MENU_SAMPLE =
+  "Vegan Craft Ice Cream (Made without dairy, eggs, wheat, or refined white sugar)";
 
 const termsRows = [
   {
@@ -114,7 +115,7 @@ const termsRows = [
   },
   {
     label: "工房・アレルゲン",
-    value: `${WHOLESALE_FACTS.freeFromAdditivesAndWhiteSugar}。${WHOLESALE_FACTS.allergen}`,
+    value: `${WHOLESALE_FACTS.freeFromAdditivesAndWhiteSugar}。乳・卵・小麦は工房に持ち込んでいません。ナッツ類は工房で使用しています。味により大豆・アーモンド・もも・りんごを含みます`,
   },
 ] as const;
 
@@ -131,7 +132,7 @@ export default function HotelFlavorsSection() {
               全11種のラインナップ
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              和食にも洋食にも合う全11種（同価格・4L〜）。
+              会席にも洋食コースにも、全11種
             </h2>
           </div>
           <p className="text-ink-muted font-sans text-xs">
@@ -155,7 +156,7 @@ export default function HotelFlavorsSection() {
                   全11種の原材料・アレルゲン一覧を見る
                 </span>
                 <span className="text-ink-muted mt-0.5 block font-sans text-xs">
-                  アルコール由来の原料などは、味ごとに個別にお答えします
+                  全11種の原材料と表示アレルゲンをまとめています
                 </span>
               </div>
               <span
@@ -168,7 +169,7 @@ export default function HotelFlavorsSection() {
 
             <div className="border-t border-stone-200/70 px-4 pt-4 pb-5 sm:px-6">
               <p className="text-ink-light mb-3 font-sans text-xs leading-relaxed">
-                ねぎ・にんにく等の五葷は全11種とも使用しておりません。アルコール由来の原料など、ご宿泊客の基準に合わせた詳細確認は下部のフォーム備考欄より味名とあわせてお知らせください。
+                ねぎ・にんにく等の五葷は全11種とも使用しておりません。洋酒は使っていませんが、全11種ともバニラ香料にアルコールを含むため、ハラール対応ではありません。
               </p>
 
               <div className="overflow-hidden rounded-xl border border-stone-200/80 bg-white">
@@ -189,7 +190,8 @@ export default function HotelFlavorsSection() {
                   <tbody className="divide-y divide-stone-200/80 text-xs">
                     {ORDERED_SPEC_KEYS.map((key) => {
                       const spec = FLAVOR_SPECS[key];
-                      const allergenText = spec.allergens === "—" ? "（記載なし）" : spec.allergens;
+                      const allergenText =
+                        spec.allergens === "—" ? "表示対象の記載なし" : spec.allergens;
                       return (
                         <tr key={key} className="block p-3.5 sm:table-row sm:p-0">
                           <th
@@ -215,7 +217,7 @@ export default function HotelFlavorsSection() {
               </div>
 
               <p className="text-ink-muted mt-2.5 font-sans text-[11px] leading-relaxed">
-                ※特定原材料等のうち工房で扱う品目はナッツ類のみです。
+                ※乳・卵・小麦は工房に持ち込んでいません。ナッツ類は工房で使用しています。
               </p>
             </div>
           </details>
@@ -262,7 +264,7 @@ export default function HotelFlavorsSection() {
         >
           <p className="text-brand mb-1 font-sans text-xs font-bold tracking-wider">お取引条件</p>
           <h2 className="text-ink font-serif text-xl leading-snug font-bold sm:text-2xl">
-            最小4Lから、必要な時に必要な分だけ
+            合計4Lから、必要な時だけご注文いただけます
           </h2>
 
           <div className="mt-5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">

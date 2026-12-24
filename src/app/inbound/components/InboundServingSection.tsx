@@ -3,32 +3,33 @@ import Link from "next/link";
 
 const usageCards = [
   {
-    title: "食後やドリンクにもう1品（単価アップ）",
+    title: "お茶や珈琲に、もう一品",
     price: "約50ml＝原価 約100円（税別・1Lで約20皿）",
-    caption: "お茶や珈琲だけで帰っていた海外客にも、抹茶やバニラの一皿を追加注文してもらえます。",
+    caption:
+      "飲み物だけのご注文にも、抹茶やバニラの一皿をおすすめできます（写真はアフォガート風の盛り付け例）。",
     image: "/images/serving/serving_affogato.jpg",
     imagePosition: "object-center",
     linkLabel: null,
     linkHref: null,
   },
   {
-    title: "フロート・パフェ変更で来店を逃さない",
+    title: "パフェやフロートのアイスを変更",
     price: "約80ml＝原価 約167円（税別・1Lで約12皿）",
     caption:
-      "「ヴィーガンアイスに変更できます」の一言で、1人だけ我慢していたグループ客の来店を逃しません。",
+      "メニューに「ヴィーガンアイスに変更できます」と添えるだけ。グループに1人ヴィーガンの方がいても、ご案内しやすくなります。",
     image: "/images/serving/serving_float.jpg",
     imagePosition: "object-[center_32%]",
     linkLabel: null,
     linkHref: null,
   },
   {
-    title: "レジ横・食べ歩きは100mlカップで即提供",
+    title: "持ち帰りや食べ歩きに、100mlカップ",
     price: "1個 300円（税別・60個〜／参考売価 600円）",
     caption:
-      "盛り付けの手間なくすぐお渡し可能。貴店オリジナルの天面シールを貼るカップ（開発費0円・税別286円）も作れます。",
+      "盛り付けなしで、そのままお渡しできます。お店でご用意いただいたシールを貼り、オリジナル商品として販売することも可能です（1味60個から）。シールをご用意いただく分、1個 税別286円と割安です。",
     image: "/images/cup_seal_houjicha_real.jpg",
     imagePosition: "object-center",
-    linkLabel: "オリジナル天面シールのカップを見る →",
+    linkLabel: "オリジナル天面シールのカップを見る",
     linkHref: "/oem/plan?src=inbound_serving",
   },
 ] as const;
@@ -38,10 +39,11 @@ export default function InboundServingSection() {
     <section id="serving" className="scroll-mt-14 bg-[#f7f3ec] py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-6">
         <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">
-          導入メリットと出し方
+          お店での出し方
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          いつものメニューに足すだけで、客数と単価が伸びます。
+          いつものメニューに、
+          <span className="inline-block">もう一品。</span>
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

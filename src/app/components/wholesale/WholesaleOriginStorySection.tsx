@@ -4,6 +4,8 @@ import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 interface WholesaleOriginStorySectionProps {
   variant?: "dessert" | "cafe" | "hotel" | "oem" | "inbound";
   fontTone?: "serif" | "sans";
+  /** お店の紹介を別の区画で済ませたページでは、エピソードと代表の言葉だけを出す */
+  episodeOnly?: boolean;
 }
 
 const VARIANT_COPY = {
@@ -57,6 +59,7 @@ const VARIANT_COPY = {
 export default function WholesaleOriginStorySection({
   variant = "cafe",
   fontTone = "serif",
+  episodeOnly = false,
 }: WholesaleOriginStorySectionProps) {
   const copy = VARIANT_COPY[variant];
   const headingFont = fontTone === "sans" ? "font-sans" : "font-serif";
@@ -68,86 +71,90 @@ export default function WholesaleOriginStorySection({
     >
       <div className="mx-auto max-w-5xl px-6">
         {/* ── 1. 福岡の実店舗と専用工房設立の背景 ── */}
-        <div>
-          <p className="text-brand mb-2.5 inline-flex items-center gap-2 font-sans text-xs font-bold tracking-wider">
-            <span className="bg-brand inline-block h-px w-5" aria-hidden="true" />
-            {copy.eyebrow}
-          </p>
-          <h2
-            className={`text-ink ${headingFont} text-2xl leading-snug font-bold sm:text-3xl md:text-4xl`}
-          >
-            {copy.headingLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h2>
-
-          <div className="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
-            <div className="space-y-3 md:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100 shadow-xs">
-                <Image
-                  src="/images/store_actual.png"
-                  alt="福岡の実店舗 SoyStories"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-cover"
-                />
-                <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-black/65 px-2.5 py-1 font-sans text-[11px] font-bold text-white backdrop-blur-xs">
-                  福岡の実店舗「SoyStories」
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100">
-                  <Image
-                    src="/images/craft_moment.jpg"
-                    alt="福岡の直営店 SoyStories の店内"
-                    fill
-                    sizes="(max-width: 768px) 48vw, 200px"
-                    className="object-cover object-[center_35%]"
-                  />
-                </div>
-                <div className="flex flex-col justify-center rounded-xl border border-stone-200/80 bg-white px-3.5 py-2.5">
-                  <p className={`text-brand ${headingFont} text-lg leading-tight font-bold`}>
-                    Google {WHOLESALE_FACTS.googleRating}
-                  </p>
-                  <p className="text-ink-muted mt-0.5 font-sans text-[11px] leading-snug">
-                    口コミ {WHOLESALE_FACTS.googleReviewCount} ／ HappyCow{" "}
-                    {WHOLESALE_FACTS.happyCowRating}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-4 md:col-span-7">
-              <h3
-                className={`text-ink ${headingFont} text-lg leading-relaxed font-bold sm:text-2xl`}
+        {episodeOnly ? null : (
+          <>
+            <div>
+              <p className="text-brand mb-2.5 inline-flex items-center gap-2 font-sans text-xs font-bold tracking-wider">
+                <span className="bg-brand inline-block h-px w-5" aria-hidden="true" />
+                {copy.eyebrow}
+              </p>
+              <h2
+                className={`text-ink ${headingFont} text-2xl leading-snug font-bold sm:text-3xl md:text-4xl`}
               >
-                {copy.subHeading}
-              </h3>
-              <div className="text-ink-light space-y-3.5 font-sans text-sm leading-[1.9] sm:text-[15px]">
-                <p>
-                  私たちSoyStories（ソイストーリーズ）は、アレルギーやヴィーガンなど食に制限がある方も気兼ねなく選べる場所をつくりたいという想いから、福岡の小さなお店でスタートしました。
-                </p>
-                <p>
-                  乳・卵・小麦・白砂糖を使わずに作るクラフトアイスは、制限のある方だけでなくヴィーガンではないお客様からも
-                  <strong className="text-ink">
-                    「こっちのほうが美味しい！」「普通のアイスより好き！」
-                  </strong>
-                  と選ばれるようになり、全国のお店へ届けるため専用工房を立ち上げました。
-                </p>
+                {copy.headingLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+
+              <div className="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
+                <div className="space-y-3 md:col-span-5">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-stone-100 shadow-xs">
+                    <Image
+                      src="/images/store_actual.png"
+                      alt="福岡の実店舗 SoyStories"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 420px"
+                      className="object-cover"
+                    />
+                    <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-black/65 px-2.5 py-1 font-sans text-[11px] font-bold text-white backdrop-blur-xs">
+                      福岡の実店舗「SoyStories」
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100">
+                      <Image
+                        src="/images/craft_moment.jpg"
+                        alt="福岡の直営店 SoyStories の店内"
+                        fill
+                        sizes="(max-width: 768px) 48vw, 200px"
+                        className="object-cover object-[center_35%]"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-center rounded-xl border border-stone-200/80 bg-white px-3.5 py-2.5">
+                      <p className={`text-brand ${headingFont} text-lg leading-tight font-bold`}>
+                        Google {WHOLESALE_FACTS.googleRating}
+                      </p>
+                      <p className="text-ink-muted mt-0.5 font-sans text-[11px] leading-snug">
+                        口コミ {WHOLESALE_FACTS.googleReviewCount} ／ HappyCow{" "}
+                        {WHOLESALE_FACTS.happyCowRating}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4 md:col-span-7">
+                  <h3
+                    className={`text-ink ${headingFont} text-lg leading-relaxed font-bold sm:text-2xl`}
+                  >
+                    {copy.subHeading}
+                  </h3>
+                  <div className="text-ink-light space-y-3.5 font-sans text-sm leading-[1.9] sm:text-[15px]">
+                    <p>
+                      私たちSoyStories（ソイストーリーズ）は、アレルギーやヴィーガンなど食に制限がある方も気兼ねなく選べる場所をつくりたいという想いから、福岡の小さなお店でスタートしました。
+                    </p>
+                    <p>
+                      乳・卵・小麦・白砂糖を使わずに作るクラフトアイスは、制限のある方だけでなくヴィーガンではないお客様からも
+                      <strong className="text-ink">
+                        「こっちのほうが美味しい！」「普通のアイスより好き！」
+                      </strong>
+                      と選ばれるようになり、全国のお店へ届けるため専用工房を立ち上げました。
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <hr className="my-14 border-stone-200/80 sm:my-18" />
+            <hr className="my-14 border-stone-200/80 sm:my-18" />
+          </>
+        )}
 
         {/* ── 2. 子どもの写真エピソード（「はじめて子どもにアイスを食べさせることができた」） ── */}
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
           <div className="space-y-4 md:order-1 md:col-span-7">
             <p className="text-brand font-sans text-xs font-bold tracking-widest uppercase">
-              Episode
+              {episodeOnly ? "お店で出会ったお客様" : "Episode"}
             </p>
             <h3 className={`text-ink ${headingFont} text-2xl leading-snug font-bold sm:text-3xl`}>
               「はじめて子どもにアイスを
@@ -173,6 +180,11 @@ export default function WholesaleOriginStorySection({
               sizes="(max-width: 768px) 100vw, 400px"
               className="object-cover object-[center_45%]"
             />
+            {episodeOnly ? (
+              <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-black/65 px-2.5 py-1 font-sans text-[11px] font-bold text-white">
+                アイスを食べるお子さんとご家族
+              </span>
+            ) : null}
           </div>
         </div>
 

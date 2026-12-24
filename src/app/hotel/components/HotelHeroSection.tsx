@@ -2,9 +2,9 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
-  "乳・卵・小麦・白砂糖不使用（専用工房製）",
-  "業務用バルク 1L ¥2,000・2L ¥4,000（税別・最小4L〜／1皿約100円〜）",
-  "個食100mlカップ ¥300（税別・60個〜）・オリジナル天面シールも対応",
+  "抹茶・ほうじ茶・もも・ショコラなど全11種",
+  "1L 税別2,000円、合計4Lから。小鉢（約50ml）1人分は約100円",
+  "お部屋出しや売店には、100mlカップ 税別300円（60個から）",
 ] as const;
 
 export default function HotelHeroSection() {
@@ -27,7 +27,7 @@ export default function HotelHeroSection() {
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.7] sm:text-[15px]">
-            夕食の最後が果物だけになりがちな日に。乳・卵・小麦・白砂糖を使わず、品数の多い会席やコースの後でもさっぱり召し上がれる植物性クラフトアイスです。
+            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が、自社工房で作る業務用アイスです。動物性の材料を使わず、国産米粉でなめらかに。乳脂肪を使わないため後味が軽く、会席やコースのお食事の後にも合います。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -73,10 +73,11 @@ export default function HotelHeroSection() {
               />
             </div>
             <p className="text-ink-muted mt-2 px-2 py-1 text-center font-sans text-xs">
-              福岡の直営店：
+              抹茶とほうじ茶のアイス最中（盛り付け例）
+              <br />
+              SoyStoriesの評価
               <strong className="text-ink ml-1">
-                HappyCow {WHOLESALE_FACTS.happyCowRating} ・ Google {WHOLESALE_FACTS.googleRating}（
-                {WHOLESALE_FACTS.googleReviewCount}）
+                Google {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）
               </strong>
             </p>
           </div>

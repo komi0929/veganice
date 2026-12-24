@@ -3,11 +3,11 @@ import StructuredData, { breadcrumbs, service } from "../components/StructuredDa
 import WholesaleHeader, { type WholesaleNavItem } from "@/app/components/wholesale/WholesaleHeader";
 import WholesaleFooter from "@/app/components/wholesale/WholesaleFooter";
 import WholesaleFloatingCTA from "@/app/components/wholesale/WholesaleFloatingCTA";
+import WholesaleMakerSection from "@/app/components/wholesale/WholesaleMakerSection";
 import WholesaleReviewsSlider from "@/app/components/wholesale/WholesaleReviewsSlider";
 import { WHOLESALE_FACTS, WHOLESALE_REVIEWS } from "@/app/data/wholesaleFacts";
 import InboundHeroSection from "./components/InboundHeroSection";
 import InboundServingSection from "./components/InboundServingSection";
-import InboundStoreProofSection from "./components/InboundStoreProofSection";
 import InboundFlavorsSection from "./components/InboundFlavorsSection";
 import InboundSampleSection from "./components/InboundSampleSection";
 import InboundFAQSection from "./components/InboundFAQSection";
@@ -15,7 +15,7 @@ import InboundFAQSection from "./components/InboundFAQSection";
 const PAGE_TITLE =
   "海外のお客様にもう一品、喜ばれるヴィーガンアイス｜甘味処・抹茶カフェ・喫茶店向け業務用";
 const DESCRIPTION =
-  "海外旅行者の取りこぼしを防ぎ、客数と単価アップにつながる業務用ヴィーガンアイス。今の看板メニューや自家製アイスはそのままに一品足せます。福岡の直営店で海外客からHappyCow 5.0・Google ★4.7の高評価。無料試食サンプル6個・翌日発送。";
+  "福岡市のスイーツ店SoyStoriesが自社工房で作る、業務用ヴィーガンアイス。今のメニューはそのままに、海外のお客様へもう一品。抹茶・ほうじ茶など全11種、1L税別2,000円・合計4Lから。無料試食サンプル6個。";
 const canonical = "https://www.soystories.cafe/inbound";
 const images = [
   {
@@ -50,7 +50,6 @@ const OVERSEAS_FIRST_NAMES = [
   "Audrey Price さん",
   "amanda weidman さん",
   "Shannon Barkley-Nakajima さん",
-  "Lauren Baker さん",
   "Cristina Paulo さん",
 ];
 
@@ -60,38 +59,32 @@ const INBOUND_REVIEWS = [
       if (item.who === "Audrey Price さん") {
         return {
           ...item,
-          quote: [
-            "13年間ヴィーガンだけど、抹茶アイスが一番好き！",
-            "アメリカに帰ったらきっと夢に見ると思う。",
-          ],
+          quote: ["抹茶アイスクリームは今まで食べた", "ビーガンアイスクリームの中で一番好きかも！"],
           tag: "アメリカから日本旅行で来店（ヴィーガン歴13年）",
         };
       }
       if (item.who === "amanda weidman さん") {
         return {
           ...item,
-          quote: ["今まで食べた抹茶の中で最高の味！", "英語メニューもあり最高の体験でした。"],
+          quote: ["今まで食べた抹茶の中で最高の味！"],
           tag: "海外から日本旅行中に来店",
-        };
-      }
-      if (item.who === "Lauren Baker さん") {
-        return {
-          ...item,
-          quote: ["今まで食べた中で一番美味しいアイス", "（しかもヴィーガン）！NYより愛を込めて"],
-          tag: "ニューヨークから日本旅行で来店",
         };
       }
       return item;
     })
   ),
-  ...WHOLESALE_REVIEWS.filter(({ who }) => !OVERSEAS_FIRST_NAMES.includes(who)),
-];
+  ...WHOLESALE_REVIEWS.filter(
+    ({ who }) =>
+      !OVERSEAS_FIRST_NAMES.includes(who) &&
+      !["Lauren Baker さん", "Poonam Parekh さん"].includes(who)
+  ),
+].map((item) => ({ ...item, quote: [item.quote.join("")] }));
 
 const navItems: WholesaleNavItem[] = [
-  { label: "出し方", href: "#serving" },
-  { label: "海外客の声", href: "#reviews" },
-  { label: "福岡の直営店", href: "#store" },
+  { label: "作っているお店", href: "#store" },
+  { label: "出し方と原価", href: "#serving" },
   { label: "全11種・料金", href: "#flavors" },
+  { label: "お客様の声", href: "#reviews" },
   { label: "無料サンプル", href: "#contact-form" },
   { label: "よくある質問", href: "#faq" },
 ];
@@ -112,23 +105,25 @@ export default function InboundPage() {
       />
       <main className="flex-1">
         <InboundHeroSection />
+        <WholesaleMakerSection />
         <InboundServingSection />
+        <InboundFlavorsSection />
         <WholesaleReviewsSlider
-          eyebrow="HappyCow 5.0満点 ・ Google ★4.7"
-          heading="福岡の直営店に届く、海外旅行者の声"
-          lead={`欧米・アジア・豪州から毎日多くの旅行者が訪れ、ヴィーガンの方もご一緒のご友人・ご家族も喜ばれています（Google口コミ ${WHOLESALE_FACTS.googleReviewCount}）。`}
+          eyebrow="SoyStoriesに届いた口コミ"
+          heading="福岡のお店で召し上がったお客様の声"
+          lead={`福岡市のお店で、アイスやスイーツを召し上がった方の感想です（Google口コミ ${WHOLESALE_FACTS.googleReviewCount}）。`}
           variant="dark"
           items={INBOUND_REVIEWS}
+          slideHint="← 横にスライドして口コミを見る →"
+          sourceNote="※福岡市のスイーツ店「SoyStories」に投稿されたGoogleマップの口コミです。点数はお店全体への評価です。"
         />
-        <InboundStoreProofSection />
-        <InboundFlavorsSection />
         <InboundSampleSection />
         <InboundFAQSection />
       </main>
       <WholesaleFooter
         taglineLines={[
           "海外のお客様にもう一品、喜ばれるヴィーガンアイスを。",
-          "福岡の直営店から全国のお店へお届けします。",
+          "福岡市の自社工房から全国のお店へお届けします。",
         ]}
         navItems={navItems}
         oemSrc="inbound_footer"

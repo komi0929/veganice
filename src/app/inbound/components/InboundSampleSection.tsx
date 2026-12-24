@@ -13,7 +13,7 @@ const INBOUND_PRESET_FLAVORS: readonly SampleFlavorName[] = [
 
 const badges = [
   "全11種から6個（商品代0円・送料のみ着払い）",
-  "原則お申し込みの翌日に発送",
+  "原則お申し込みの翌営業日に発送",
   "本注文は4L〜必要な時だけ",
 ] as const;
 
@@ -67,9 +67,9 @@ export default function InboundSampleSection() {
           deliveryNotePlaceholder="例：14〜17時受取希望／水曜定休など"
           notesLabel="お店の業態・試したい出し方・確認したい点"
           notesPlaceholder="例：抹茶パフェや焼き菓子の添えアイスとして、海外のお客様向けに試したいです。"
-          inquiryPlaceholder="お取引条件や納期、食べ歩き用100mlカップ・オリジナル天面シールなどお気軽にご記入ください。"
+          inquiryPlaceholder="お取引条件や納期、食べ歩き用100mlカップ・オリジナル天面シールのカップなどお気軽にご記入ください。"
           presetTitle="おすすめ6種"
-          presetDescription="海外のお客様に人気の和茶・国産ももと定番6種（UMAMIバニラ・抹茶・ほうじ茶・バニラココナッツ・ショコラ・もも）"
+          presetDescription="お茶の味を中心にした6種（UMAMIバニラ・抹茶・ほうじ茶・バニラココナッツ・ショコラ・もも）"
           presetFlavors={INBOUND_PRESET_FLAVORS}
         />
       </div>

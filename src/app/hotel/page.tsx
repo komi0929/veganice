@@ -5,7 +5,8 @@ import WholesaleFooter from "@/app/components/wholesale/WholesaleFooter";
 import WholesaleFloatingCTA from "@/app/components/wholesale/WholesaleFloatingCTA";
 import WholesaleReviewsSlider from "@/app/components/wholesale/WholesaleReviewsSlider";
 import WholesaleOriginStorySection from "@/app/components/wholesale/WholesaleOriginStorySection";
-import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
+import WholesaleMakerSection from "@/app/components/wholesale/WholesaleMakerSection";
+import { WHOLESALE_FACTS, WHOLESALE_REVIEWS } from "@/app/data/wholesaleFacts";
 import HotelHeroSection from "./components/HotelHeroSection";
 import HotelNoExtraPrepSection from "./components/HotelNoExtraPrepSection";
 import HotelPortionSection from "./components/HotelPortionSection";
@@ -17,7 +18,7 @@ import OemCrossLinkBanner from "@/app/components/OemCrossLinkBanner";
 const PAGE_TITLE = "ホテル・旅館の食後デザート・インバウンド対応に｜業務用 クラフトアイス";
 const OG_TITLE = `${PAGE_TITLE} | SoyStories`;
 const DESCRIPTION =
-  "海外のヴィーガンのお客様にも、みんなと同じデザートを。夕食の最後が果物だけになりがちな日に、コースや会席のデザートとしてそのままお出しいただけます。乳・卵・小麦・白砂糖不使用、定期発注なし・4Lから必要な時だけ（1皿 約100円〜）。無料試食サンプル（6個・原則翌日発送）受付中。";
+  "福岡市のスイーツ店SoyStoriesが自社工房で作る、業務用ヴィーガンアイス。会席やコースのデザートに、海外のヴィーガンのお客様にもみんなと同じ一皿を。乳・卵・小麦・白砂糖不使用、全11種、合計4Lから（1皿 約100円〜）。無料試食サンプル6個。";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -59,11 +60,16 @@ export const metadata: Metadata = {
   },
 };
 
+const HOTEL_REVIEWS = WHOLESALE_REVIEWS.filter(
+  ({ who }) => !["Lauren Baker さん", "Poonam Parekh さん"].includes(who)
+).map((item) => ({ ...item, quote: [item.quote.join("")] }));
+
 const navItems: WholesaleNavItem[] = [
-  { label: "3つの理由", href: "#no-extra-prep" },
-  { label: "宿での出し方", href: "#portion" },
-  { label: "11種の味・条件", href: "#flavors" },
-  { label: "直営店と想い", href: "#story" },
+  { label: "作っているお店", href: "#store" },
+  { label: "アイスの特長", href: "#no-extra-prep" },
+  { label: "お宿での出し方", href: "#portion" },
+  { label: "全11種・料金", href: "#flavors" },
+  { label: "お客様の声", href: "#reviews" },
   { label: "無料サンプル", href: "#contact-form" },
 ];
 
@@ -79,16 +85,20 @@ export default function HotelPage() {
       />
       <main className="flex-1">
         <HotelHeroSection />
+        <WholesaleMakerSection />
         <HotelNoExtraPrepSection />
         <HotelPortionSection />
         <HotelFlavorsSection />
-        <WholesaleOriginStorySection variant="hotel" />
         <WholesaleReviewsSlider
-          eyebrow="HappyCow 5.0・Google ★4.7"
-          heading="直営店に寄せられたお客様の声"
-          lead={`福岡の直営店（Google ${WHOLESALE_FACTS.googleRating}・${WHOLESALE_FACTS.googleReviewCount}）には海外の旅行者やヴィーガンではないお客様も多く来店され、「普通のアイスより美味しい」と選ばれています。`}
+          eyebrow="SoyStoriesに届いた口コミ"
+          heading="福岡のお店で召し上がったお客様の声"
+          lead={`海外からの旅行者にも、ヴィーガンではないお客様にもご来店いただいています（Google口コミ ${WHOLESALE_FACTS.googleReviewCount}）。`}
           variant="dark"
+          items={HOTEL_REVIEWS}
+          slideHint="← 横にスライドして口コミを見る →"
+          sourceNote="※福岡市のスイーツ店「SoyStories」に投稿されたGoogleマップの口コミです。点数はお店全体への評価です。"
         />
+        <WholesaleOriginStorySection variant="hotel" episodeOnly />
         <HotelSampleSection />
         <HotelFAQSection />
         <OemCrossLinkBanner context="hotel" />

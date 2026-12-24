@@ -8,7 +8,7 @@ import HotelMenuCardCopyButton from "@/app/hotel/components/HotelMenuCardCopyBut
 const inboundFlavorGroups: WholesaleFlavorGroup[] = [
   {
     title: "和甘味・お茶に合う5種",
-    subtitle: "海外のお客様にも「日本の味」として喜ばれる和素材・国産果実",
+    subtitle: "お茶や和素材、国産果実を使った味",
     items: [
       {
         displayName: "UMAMIバニラ",
@@ -98,7 +98,7 @@ const compactTerms = [
   },
   {
     label: "1皿の原価目安",
-    value: "添え 約50ml＝約100円 ／ 単品 約80ml＝約167円（どちらも税別）",
+    value: "添え 約50ml＝約100円 ／ パフェ・単品 約80ml＝約167円（どちらも税別）",
   },
   {
     label: "お支払い・発送",
@@ -114,10 +114,10 @@ export default function InboundFlavorsSection() {
           <div>
             <p className="text-brand mb-2 inline-flex items-center gap-2 font-sans text-xs font-bold tracking-wider">
               <span className="bg-brand inline-block h-px w-5" aria-hidden="true" />
-              全11種の味・英語メニュー対応
+              味と価格・英語メニュー
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              「日本の味」として喜ばれる全11種（同価格・4L〜）。
+              和のお茶から果物まで、全11種
             </h2>
           </div>
           <p className="text-ink-muted font-sans text-xs">※タップで原材料・栄養を表示</p>
@@ -134,7 +134,7 @@ export default function InboundFlavorsSection() {
         >
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="text-ink font-serif text-base font-bold sm:text-lg">
-              英語メニュー表記もワンタップでコピーできます
+              そのまま使える英語のメニュー文
             </h3>
             <a
               href="/flavors"
@@ -142,7 +142,7 @@ export default function InboundFlavorsSection() {
               rel="noopener noreferrer"
               className="text-brand inline-flex items-center font-sans text-xs font-bold underline underline-offset-4"
             >
-              英語の11種・成分ページ（/flavors）を見る ↗
+              お客様に見せられる英語の味・成分ページ ↗
             </a>
           </div>
 

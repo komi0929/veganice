@@ -15,6 +15,9 @@ export interface WholesaleReviewsSliderProps {
   lead: string;
   items?: readonly WholesaleReviewItem[];
   variant?: "dark" | "light";
+  /** 案内文と注記を、ページの呼び方に合わせて差し替える時だけ渡す */
+  slideHint?: string;
+  sourceNote?: string;
 }
 
 export default function WholesaleReviewsSlider({
@@ -23,6 +26,8 @@ export default function WholesaleReviewsSlider({
   lead,
   items,
   variant = "dark",
+  slideHint,
+  sourceNote,
 }: WholesaleReviewsSliderProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
 
@@ -117,7 +122,7 @@ export default function WholesaleReviewsSlider({
               isDark ? "text-white/80" : "text-ink-muted"
             }`}
           >
-            ← 横にスライドして実物の口コミを見る（厳選9件）→
+            {slideHint ?? "← 横にスライドして実物の口コミを見る（厳選9件）→"}
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -191,7 +196,8 @@ export default function WholesaleReviewsSlider({
 
       <div className="mx-auto mt-3 flex max-w-5xl flex-col justify-between gap-2 px-6 sm:flex-row sm:items-center">
         <p className={`font-sans text-xs ${isDark ? "text-white/65" : "text-ink-muted"}`}>
-          ※すべて福岡の直営スイーツ店「SoyStories」に投稿された実際のGoogleマップ口コミ画面です
+          {sourceNote ??
+            "※すべて福岡の直営スイーツ店「SoyStories」に投稿された実際のGoogleマップ口コミ画面です"}
         </p>
         <a
           href={WHOLESALE_FACTS.googleMapsReviewsUrl}

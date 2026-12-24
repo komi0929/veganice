@@ -6,7 +6,7 @@ const usageCards = [
     title: "会席・コースのデザートに",
     price: "小鉢 約50ml＝約100円（税別・1Lで約20人分）",
     caption:
-      "果物だけに差し替えず、皆様と同じ器でお出しいただけます。抹茶・ほうじ茶・白桃など和の味も選べます。",
+      "ヴィーガンのお客様だけ別の品に替えることなく、皆様に同じデザートをお出しいただけます。抹茶・ほうじ茶・ももなど、和の味もそろえています（写真はアフォガート風の盛り付け例）。",
     image: "/images/serving/serving_affogato.jpg",
     objectPosition: "object-center",
     linkLabel: null,
@@ -16,19 +16,20 @@ const usageCards = [
     title: "お部屋出し・湯上がりに",
     price: "100mlカップ 300円（税別・60個〜）",
     caption:
-      "盛り付けがいらない個食カップ。客室冷凍庫への常備やルームサービス、湯上がり処にもそのまま使えます。",
+      "盛り付けのいらない個食カップ。ルームサービスや湯上がり処でも、そのままお出しいただけます。",
     image: "/images/cup_seal_houjicha_real.jpg",
     objectPosition: "object-center",
-    linkLabel: "100mlカップの詳細 →",
+    linkLabel: "100mlカップの詳細を見る",
     linkHref: "/wholesale",
   },
   {
-    title: "売店の屋号カップ・地元の味づくりに",
-    price: "屋号シール変更 開発費0円（税別286円／個・60個〜）",
-    caption: "お宿オリジナルの天面シールを貼るカップや、地元の果物・お茶でつくる味も承ります。",
+    title: "売店に、お宿オリジナルのカップを",
+    price: "オリジナル天面シールのカップ 286円（税別・1味60個〜）",
+    caption:
+      "お宿でご用意いただいたシールを弊社で貼り、お届けします。シールをご用意いただく分、通常のカップより割安です。地元の果物やお茶を使った味の開発もご相談ください。",
     image: "/images/gelato_cup_tower.jpg",
     objectPosition: "object-cover",
-    linkLabel: "お宿オリジナルのアイスを見る →",
+    linkLabel: "オリジナルカップ・味の開発を見る",
     linkHref: "/oem/plan?src=hotel_portion",
   },
 ] as const;

@@ -2,9 +2,9 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
-  "1人でもヴィーガンがいるグループ客を逃さない",
-  "ドリンクだけだった海外客にも、もう1品出て客単価アップ",
-  "英語メニュー文・英語11種ページ付きですぐ出せる（4L〜）",
+  "抹茶・ほうじ茶・もも・バニラなど全11種",
+  "1L 税別2,000円、合計4Lから。1皿（約50ml）の原価は約100円",
+  "そのまま使える英語のメニュー文つき",
 ] as const;
 
 export default function InboundHeroSection() {
@@ -27,7 +27,7 @@ export default function InboundHeroSection() {
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.75] sm:text-[15px]">
-            今の看板メニューや自家製アイスはそのままでOK。海外旅行者の取りこぼしを防ぎ、そのまま客数と単価アップにつながります。
+            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が、自社工房で作る業務用アイスです。動物性の材料を使わず、国産米粉でなめらかに。今のメニューはそのままに、ヴィーガンのお客様にも出せる一品が増えます。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -75,11 +75,13 @@ export default function InboundHeroSection() {
             </div>
             <div className="mt-2 px-2 py-1 text-center">
               <p className="text-brand font-sans text-xs font-bold">
-                HappyCow {WHOLESALE_FACTS.happyCowRating}満点 ・ Google{" "}
-                {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）
+                抹茶とほうじ茶のアイス最中（盛り付け例）
+                <br />
+                SoyStoriesの評価　Google {WHOLESALE_FACTS.googleRating}（
+                {WHOLESALE_FACTS.googleReviewCount}）
               </p>
               <p className="text-ink mt-0.5 font-sans text-[11.5px] font-bold">
-                「帰国したら夢に見る味！」と海外旅行者から好評（福岡直営店）
+                「今まで食べた抹茶の中で最高の味！」海外から来店されたお客様の口コミ
               </p>
             </div>
           </div>
