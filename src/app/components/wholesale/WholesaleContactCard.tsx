@@ -93,7 +93,7 @@ function createRequestId(): string {
 }
 
 export interface WholesaleContactCardProps {
-  source: "hotel" | "cafe" | "wholesale" | "inbound";
+  source: "hotel" | "cafe" | "wholesale" | "inbound" | "retail";
   companyLabel: string;
   companyPlaceholder: string;
   contactNameLabel?: string;
@@ -356,20 +356,35 @@ export default function WholesaleContactCard({
                 text: "客室・売店用の100mlカップや、オリジナル天面シールのカップ（OEM）・地元の素材でつくる味も知りたいです。",
               },
             ]
-          : [
-              {
-                label: "＋ 業務用バルク（4L〜）検討",
-                text: "店内提供用の1L・2Lバルクを検討しています。",
-              },
-              {
-                label: "＋ 100mlカップ（60個〜）検討",
-                text: "テイクアウト・物販用の100ml個食カップを検討しています。",
-              },
-              {
-                label: "＋ オリジナル商品も知りたい",
-                text: "オリジナル天面シールのカップ（OEM）についても知りたいです。",
-              },
-            ];
+          : source === "retail"
+            ? [
+                {
+                  label: "＋ 冷凍ケースで販売したい",
+                  text: "店頭の冷凍ケースで、100mlカップの販売を検討しています。",
+                },
+                {
+                  label: "＋ 海外のお客様向けに",
+                  text: "海外のお客様にも選んでいただける商品として検討しています。",
+                },
+                {
+                  label: "＋ オリジナル天面シールも知りたい",
+                  text: "オリジナル天面シールのカップ（OEM）についても知りたいです。",
+                },
+              ]
+            : [
+                {
+                  label: "＋ 業務用バルク（4L〜）検討",
+                  text: "店内提供用の1L・2Lバルクを検討しています。",
+                },
+                {
+                  label: "＋ 100mlカップ（60個〜）検討",
+                  text: "テイクアウト・物販用の100ml個食カップを検討しています。",
+                },
+                {
+                  label: "＋ オリジナル商品も知りたい",
+                  text: "オリジナル天面シールのカップ（OEM）についても知りたいです。",
+                },
+              ];
 
   useEffect(() => {
     if (!state.success && state.message && errorBannerRef.current) {
@@ -466,7 +481,7 @@ export default function WholesaleContactCard({
           {state.message}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5 border-t border-gray-100 pt-5 font-sans text-xs font-bold">
-          {source !== "wholesale" && (
+          {source !== "wholesale" && source !== "retail" && (
             <Link
               href="/wholesale"
               className="text-ink hover:text-brand rounded-full border border-gray-200 bg-[#fafaf8] px-4 py-2 transition-colors"
@@ -474,12 +489,14 @@ export default function WholesaleContactCard({
               業務用バルク・100mlカップの条件一覧を見る →
             </Link>
           )}
-          <Link
-            href={`/oem/plan?src=${source}_thanks`}
-            className="text-brand hover:bg-brand/10 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-2 transition-colors"
-          >
-            オリジナル商品（OEM）の案内を見る →
-          </Link>
+          {source !== "retail" && (
+            <Link
+              href={`/oem/plan?src=${source}_thanks`}
+              className="text-brand hover:bg-brand/10 rounded-full border border-emerald-200 bg-emerald-50/50 px-4 py-2 transition-colors"
+            >
+              オリジナル商品（OEM）の案内を見る →
+            </Link>
+          )}
         </div>
       </div>
     );

@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.soystories.cafe/retail",
+      lastModified: "2026-12-24",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: "https://www.soystories.cafe/oem",
       lastModified: "2026-12-17",
       changeFrequency: "weekly",
