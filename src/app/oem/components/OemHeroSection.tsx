@@ -98,7 +98,7 @@ export default function OemHeroSection() {
               </button>
             </div>
             <p className="text-ink-muted mt-2 text-xs">
-              サンプルの送料は着払いです（税込1,215〜2,615円）。12/26〜1/4は発送をお休みします。
+              サンプルの送料は着払いです（税込1,215〜2,615円）。発送は、年内は12/31まで、年明けは1/3からです。
             </p>
           </div>
         </div>

@@ -92,7 +92,7 @@ export default function HeroSection() {
               試食サンプル6個を申し込む
             </motion.a>
             <p className="font-sans text-xs text-white/85">
-              商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円）・原則翌営業日発送（※12/26〜1/4休止）
+              商品代0円・冷凍便送料のみ着払い（税込1,215〜2,615円）・原則翌営業日発送（※年内は12/31まで、年明けは1/3より発送）
             </p>
           </motion.div>
 

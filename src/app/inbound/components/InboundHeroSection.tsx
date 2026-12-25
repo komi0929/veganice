@@ -56,7 +56,7 @@ export default function InboundHeroSection() {
             </a>
             <p className="text-ink-muted mt-2 text-center font-sans text-[11.5px] sm:text-xs md:text-left">
               商品代0円・冷凍便着払い（関西 ¥1,335／中部 ¥1,465／関東 ¥1,735
-              ほか）・原則翌営業日発送（※12/26〜1/4休止）
+              ほか）・原則翌営業日発送（※年内は12/31まで、年明けは1/3より発送）
             </p>
           </div>
         </div>

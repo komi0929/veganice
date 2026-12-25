@@ -294,7 +294,7 @@ export default function OemContactSection() {
 
   const summaryBanner =
     activeTab === "sample"
-      ? "商品代0円、送料のみ着払い（税込1,215〜2,615円）。12/26〜1/4は発送をお休みします。"
+      ? "商品代0円、送料のみ着払い（税込1,215〜2,615円）。発送は、年内は12/31まで、年明けは1/3からです。"
       : "通常2〜3営業日以内に、メールでお返事します。";
 
   return (

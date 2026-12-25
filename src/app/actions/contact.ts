@@ -558,8 +558,12 @@ export async function submitContact(
 
   // 休業日カレンダー連動の発送予定案内を取得
   let sampleScheduleSentence =
-    "原則お申し込みの翌営業日に発送いたします（※12月26日〜1月4日の年末年始休業期間を除く）。";
-  if (data.formType === "sample") {
+    "原則お申し込みの翌営業日に発送いたします（※年内は12月31日まで、年明けは1月3日より発送）。";
+  const todayJst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  // 2026〜27年の年末年始は、サンプルだけ別日程（通常注文の休業日カレンダーは使わない）
+  if (data.formType === "sample" && todayJst >= "2026-12-31" && todayJst <= "2027-01-02") {
+    sampleScheduleSentence = "年明け1月3日（日）より順次発送いたします。";
+  } else if (data.formType === "sample" && (todayJst < "2026-12-25" || todayJst > "2027-01-04")) {
     try {
       const schedRes = await fetch(`${SUPABASE_RPC_BASE}/get_public_shipping_schedule`, {
         method: "POST",
@@ -584,7 +588,7 @@ export async function submitContact(
         ) {
           sampleScheduleSentence = `現在、${fmtMonthDayJa(sched.holiday_start)}〜${fmtMonthDayJa(sched.holiday_end)}は発送休止期間のため、${fmtMonthDayJa(sched.next_ship_date)}より順次発送いたします。`;
         } else if (sched?.next_ship_date) {
-          sampleScheduleSentence = `原則お申し込みの翌営業日（発送予定目安：${fmtMonthDayJa(sched.next_ship_date)}）に発送いたします（※12月26日〜1月4日の年末年始休業期間を除く）。`;
+          sampleScheduleSentence = `原則お申し込みの翌営業日（発送予定目安：${fmtMonthDayJa(sched.next_ship_date)}）に発送いたします（※年内は12月31日まで、年明けは1月3日より発送）。`;
         }
       }
     } catch {

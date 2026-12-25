@@ -76,7 +76,7 @@ export function SampleShippingNotice({
           )}
 
           <p className="text-[11px] leading-relaxed font-bold text-amber-900/90">
-            ※年末年始の発送スケジュール：12月26日（土）〜1月4日（月）は発送休止期間となります（12月25日以降のお申し込み分は、1月5日（火）より順次発送いたします）。
+            ※年末年始の発送：年内は12月31日（木）まで、年明けは1月3日（日）より発送いたします。
           </p>
         </div>
       </div>
