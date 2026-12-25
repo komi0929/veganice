@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | SoyStories",
   },
   description:
-    "乳・卵・小麦・白砂糖不使用のプラントベース クラフトアイスクリーム。乳・卵・小麦を持ち込まない専用工房製造、仕込み不要、4Lの小ロットから仕入れ可能。飲食店のアレルギー・ヴィーガン対応に。福岡のSoyStoriesが製造・卸売。",
+    "福岡市のスイーツ店「SoyStories」が、市内の自社アイス工房でつくる業務用クラフトアイス。乳・卵・小麦・白砂糖不使用。国産米粉の独自製法でなめらかな口どけ、乳脂肪ゼロで後味は軽やか。仕込み不要、4Lから仕入れられます。",
   keywords: [
     "クラフトアイス",
     "業務用プラントベース クラフトアイスクリーム",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SoyStories | 業務用プラントベース クラフトアイスクリーム",
     description:
-      "乳・卵・小麦・白砂糖不使用。4Lの小ロットから。福岡の直営店HappyCow 5.0・Google ★4.7（270件以上）の実証済みクラフトアイスを、あなたのお店に。",
+      "福岡市のスイーツ店「SoyStories」が自社アイス工房でつくる、乳・卵・小麦・白砂糖不使用のアイス。4Lの小ロットから。お店全体の評価はGoogle ★4.7（270件以上）、ヴィーガン対応店の口コミサイトHappyCowで★5.0。",
     type: "website",
     locale: "ja_JP",
     url: "https://www.soystories.cafe",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SoyStories | 業務用プラントベース クラフトアイスクリーム",
     description:
-      "乳・卵・小麦・白砂糖不使用。4Lの小ロットから。レストラン・カフェ・菓子店・宿泊施設のデザート対応に。",
+      "福岡市のスイーツ店「SoyStories」の自社工房製。乳・卵・小麦・白砂糖不使用のアイスを4Lから。レストラン、カフェ、菓子店、宿のデザートに。",
     images: ["/images/soystories_icecream02358icecream.jpg"],
   },
   alternates: {

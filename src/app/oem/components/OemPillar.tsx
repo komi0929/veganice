@@ -25,52 +25,54 @@ const PILLAR_VISUALS: Record<string, PillarVisual> = {
     src: "/images/hero_white_cups_real.jpg",
     alt: "100mlホワイトカップの小ロットOEM実物（60個から製造可能）",
     caption:
-      "100mlカップ60〜120個は冷凍便100サイズ1箱に収まり、既存の冷凍庫でも保管しやすい量です。",
+      "100mlカップ60〜120個は、冷凍便の100サイズ1箱に収まる量。今お使いの冷凍庫にも置きやすい数です。",
   },
   "/oem/allergen-free": {
     src: "/images/soystories_icecream.1.jpg",
     alt: "卵・乳・小麦を持ち込まないSoyStories専用工房で製造する植物性クラフトアイス",
     caption:
-      "卵・乳・小麦を持ち込まない専用工房製。Find Me Gluten Free 福岡2位（Top Pick）・Atly 福岡グルテンフリー 1位。",
+      "卵・乳・小麦を持ち込まない専用工房製。お店は、グルテンフリー対応店の口コミサイトFind Me Gluten Freeで福岡2位（Top Pick）、Atlyの福岡グルテンフリーで1位です。",
   },
   "/oem/regional": {
     src: "/images/strawberry_harvest_ac.jpg",
     alt: "完熟いちごや茶葉など地域農産物を活かしたオリジナルクラフトアイス開発",
-    caption: "試作は約400〜800g、量産60個でも約1.8〜3.2kg（果実目安）の少量原料から製造できます。",
+    caption:
+      "果実なら、試作は約400〜800g、量産60個でも約1.8〜3.2kgが目安。少ない原料からつくれます。",
   },
   "/oem/hotel-ryokan": {
     src: "/images/serving/serving_monaka.jpg",
     alt: "和の器に盛り付けた抹茶・ほうじ茶クラフトアイス提供例",
     caption:
-      "乳脂肪ゼロで食後もすっきり軽く、会席の水菓子・部屋出し・売店用のオリジナルカップまで対応。",
+      "乳脂肪ゼロで、食後の後味は軽やか。会席の水菓子や部屋出し、売店用のオリジナルカップにもお使いください。",
   },
   "/oem/cafe-bakery": {
     src: "/images/serving/serving_affogato.jpg",
     alt: "エスプレッソや焼き菓子を引き立てる植物性クラフトアイス提供例",
-    caption: "自家製ワッフル・ドーナツ・深煎り珈琲の香りを邪魔せず、主役を引き立てる味わい。",
+    caption: "自家製のワッフルやドーナツ、深煎りコーヒーの香りを邪魔しない味です。",
   },
   "/oem/gift-ec": {
     src: "/images/oem_lid_your_design.jpg",
     alt: "フタにオリジナルの天面シールを貼った100mlカップの見本",
-    caption: "天面シールをご用意ください。側面の食品表示ラベルは、当社で作って貼ります。",
+    caption: "天面シールはお店でご用意ください。側面の食品表示ラベルは、当社で作って貼ります。",
   },
   "/oem/quality": {
     src: "/images/cup_seal_houjicha_real.jpg",
-    alt: "東罐興業100ml紙製オーバーキャップ天面用のφ72mm丸シール実物",
+    alt: "100mlカップのフタに貼る直径72mmの丸い天面シールの実物",
     caption: "天面シールは直径72mmの円形です。側面の食品表示ラベルは、当社で作って貼ります。",
   },
   "/oem/compare": {
     src: "/images/gelato_spoon_moment.jpg",
-    alt: "国産米粉の独自製法による氷結晶感のない滑らかな口どけ",
+    alt: "国産米粉を使った独自製法による、氷っぽさのないなめらかな口どけ",
     caption:
-      "国産米粉の独自製法と甘酒・白みそのコクで、業務用冷凍庫で出し入れしても滑らかさが続きます。",
+      "国産米粉を使った独自製法のなめらかさと、甘酒や白みそ（味による）のコク。業務用冷凍庫から出し入れしても、なめらかさが続きます。",
   },
 };
 
 const DEFAULT_VISUAL: PillarVisual = {
   src: "/images/gelato_circle_lineup.jpg",
-  alt: "福岡の専門店SoyStoriesがつくる植物性クラフトアイス一覧",
-  caption: "福岡の直営店実績：Google ★4.7（口コミ270件以上）・HappyCow ★5.0",
+  alt: "福岡市のスイーツ店SoyStoriesがつくる植物性クラフトアイス一覧",
+  caption:
+    "福岡市のお店全体（アイス以外のメニューも含む）の評価：Google ★4.7（270件以上）・HappyCow ★5.0",
 };
 
 interface PillarInfo {
@@ -191,7 +193,7 @@ export default function OemPillar({
             <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-7">
                 <p className="text-brand inline-block rounded-full bg-[#f4f7f1] px-3 py-1 text-xs font-bold">
-                  福岡のヴィーガン＆GFスイーツ専門店「SoyStories」専用工房製
+                  福岡市のスイーツ店「SoyStories」が市内の自社アイス工房で製造
                 </p>
                 <h1 className="mt-3 text-xl leading-snug font-bold tracking-tight sm:text-3xl">
                   {headline}
@@ -202,10 +204,10 @@ export default function OemPillar({
 
                 <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
                   <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">
-                    福岡の直営店 Google ★4.7（270件以上）
+                    お店全体のGoogle評価 ★4.7（270件以上）
                   </span>
                   <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">
-                    HappyCow ★5.0
+                    HappyCow（ヴィーガン対応店の世界的な口コミサイト）★5.0
                   </span>
                   <span className="rounded-lg border border-gray-200 bg-[#fcf9f4] px-2.5 py-1">
                     乳・卵・小麦・白砂糖不使用
@@ -272,7 +274,7 @@ export default function OemPillar({
           <section id="about-ice" className={pillarCard}>
             <p className="text-brand text-xs font-bold tracking-wide">ABOUT SOYSTORIES ICE CREAM</p>
             <h2 className="text-ink mt-1 text-lg font-bold sm:text-xl">
-              国内外のお客様から「普通のアイスより美味しい」と選ばれる専門店の味をベースに。
+              福岡のスイーツ店でお出ししている味がベース
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="overflow-hidden rounded-2xl border border-gray-200 bg-[#fcf9f4]">
@@ -288,7 +290,7 @@ export default function OemPillar({
                 <div className="p-3.5">
                   <h3 className="text-sm font-bold">国産米粉と発酵素材のコク</h3>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                    氷っぽさのない滑らかな舌触りと、甘酒・白みそのコク、乳脂肪ゼロの軽い後味を両立。
+                    氷っぽさのない、なめらかな口どけ。甘酒や白みそ（味による）のコクがありながら、乳脂肪ゼロで後味は軽やかです。
                   </p>
                 </div>
               </div>
@@ -305,7 +307,7 @@ export default function OemPillar({
                 <div className="p-3.5">
                   <h3 className="text-sm font-bold">オリジナル天面シールのカップ</h3>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                    定番11種類から味を選び、貴店オリジナルのシールをフタに貼ります（開発費0円・60個から）。
+                    味は定番11種類から。フタには貴店オリジナルのシールを貼ります。開発費0円、60個からです。
                   </p>
                 </div>
               </div>
@@ -320,9 +322,9 @@ export default function OemPillar({
                   />
                 </div>
                 <div className="p-3.5">
-                  <h3 className="text-sm font-bold">店内用2Lバルクも併用可能</h3>
+                  <h3 className="text-sm font-bold">店内用の2Lバルクも併用可能</h3>
                   <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                    定番バルク卸は4L〜、オリジナル開発レシピもカップ（60個〜）と2Lバルク（6L〜）両対応。
+                    定番の味のバルク卸は4Lから。オリジナル開発の味も、カップ（60個〜）と2Lバルク（6L〜）の両方に対応します。
                   </p>
                 </div>
               </div>
