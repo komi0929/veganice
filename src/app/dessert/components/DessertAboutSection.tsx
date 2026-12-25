@@ -6,32 +6,32 @@ const servingExamples = [
     objectPosition: "object-center",
     scene: "レストラン・定食に",
     name: "食後のデザート・アフォガート",
-    caption: "しっかりしたお食事の後でも重くならない一皿。",
+    caption: "お食事の後でも重くならない、軽めの一皿。",
   },
   {
     image: "/images/serving/serving_waffle_cup.jpg",
     objectPosition: "object-[center_45%]",
     scene: "ドーナツ・焼き菓子店に",
     name: "ワッフル・タルト・ドーナツ添え",
-    caption: "温かい焼き菓子やドーナツの添え・サンドに。",
+    caption: "いつもの焼き菓子に添えて、イートインの一品に。",
   },
   {
     image: "/images/serving/serving_float.jpg",
     objectPosition: "object-[center_35%]",
     scene: "カフェ・ドリンクに",
-    name: "ソーダ・珈琲フロート",
-    caption: "マンゴーやベリー、バニラで季節のドリンクに。",
+    name: "ソーダ・コーヒーフロート",
+    caption: "定番のドリンクに浮かべて、フロートに。",
   },
   {
     image: "/images/serving/serving_monaka.jpg",
     objectPosition: "object-[center_70%]",
     scene: "和食・宿泊施設に",
     name: "抹茶・ほうじ茶の和デザート",
-    caption: "最中皮や求肥、季節の果物と合わせた一皿に。",
+    caption: "最中の皮や求肥、季節の果物と合わせて。",
   },
 ] as const;
 
-const meritPills = ["1皿（50ml）約100円（税別）", "小型冷凍庫に入る1L角型×4本〜"] as const;
+const meritPills = ["1皿（50ml）約100円（税別）", "小型冷凍庫に入る1L角型×4本から"] as const;
 
 export default function DessertAboutSection() {
   return (
@@ -42,10 +42,10 @@ export default function DessertAboutSection() {
           <div>
             <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">お店での出し方</p>
             <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-              食後の小皿から、フロート、焼き菓子添えまで。
+              食後の一皿、フロート、焼き菓子の添えに。
             </h2>
           </div>
-          <p className="text-ink-muted text-xs">※福岡の直営店での提供実例</p>
+          <p className="text-ink-muted text-xs">※福岡市のスイーツ店「SoyStories」での提供例</p>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4">

@@ -2,22 +2,22 @@ import Image from "next/image";
 
 const VALUE_ITEMS = [
   {
-    title: "氷っぽくない、なめらかな口どけ",
-    body: "国産米粉を使った独自製法。営業中の出し入れでもシャリシャリになりません。",
+    title: "氷っぽさのない、なめらかな口どけ",
+    body: "国産米粉を使った独自製法。シャリシャリ感のない、きめ細かな舌ざわりです。",
     imageSrc: "/images/gelato_spoon_moment.jpg",
-    imageAlt: "米粉独自製法によるなめらかなSoyStoriesのクラフトアイス実物",
+    imageAlt: "国産米粉を使った独自製法で作る、なめらかなSoyStoriesのクラフトアイス",
   },
   {
-    title: "濃厚なのに、食後はすっきり",
-    body: "甘酒と白みそでコクを出しつつ、乳脂肪はゼロ。お食事やお菓子の後でも重くならず、普段乳製品を食べる方にも好評です。",
+    title: "発酵素材のコクと、軽やかな後味",
+    body: "味に合わせて甘酒や白みそを使い、コクを出しています。乳脂肪はゼロ。しっかりしたお食事の後でも重くなりません。",
     imageSrc: "/images/koji_amazake_ac.jpg",
     imageAlt: "国産米と米麹甘酒の発酵素材",
   },
   {
     title: "乳・卵・小麦を持ち込まない専用工房",
-    body: "福岡の専用工房で手づくり（※ナッツ類使用製品はあり）。乳・卵・小麦アレルギーの方にも安心してお召し上がりいただけ、海外のヴィーガンのお客様にもそのままお出しできます。",
+    body: "福岡市の自社工房で手づくり。全11種、乳・卵・小麦・白砂糖不使用です。ヴィーガンのお客様にも、同じ一皿をお出しできます。※工房ではナッツ類を扱っています。",
     imageSrc: "/images/gelato_cup_tower.jpg",
-    imageAlt: "専用工房で作るSoyStoriesの100mlクラフトアイス実物",
+    imageAlt: "専用工房で作るSoyStoriesの100mlカップのクラフトアイス",
   },
 ] as const;
 
@@ -29,7 +29,7 @@ export default function CoreValueSection() {
           選ばれる3つの理由
         </p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          植物性とは思えないコクと、すっきりした後味。
+          口どけ、コク、後味。素材と製法のこだわり
         </h2>
 
         <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">

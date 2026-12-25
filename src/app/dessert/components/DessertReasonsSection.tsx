@@ -2,22 +2,22 @@ import Image from "next/image";
 
 const coreValues = [
   {
-    title: "氷っぽくない、なめらかな口どけ",
-    body: "国産米粉を使った独自製法。営業中の出し入れでもシャリシャリになりません。",
+    title: "氷っぽさのない、なめらかな口どけ",
+    body: "国産米粉を使った独自製法です。シャリシャリした氷っぽさを抑え、なめらかに仕上げています。",
     image: "/images/gelato_spoon_moment.jpg",
-    alt: "米粉製法によるなめらかなSoyStoriesのクラフトアイス実物",
+    alt: "スプーンですくったSoyStoriesのクラフトアイス",
   },
   {
-    title: "濃厚なのに、食後はすっきり",
-    body: "甘酒と白みそでコクを出しつつ、乳脂肪はゼロ。お食事やお菓子の後でも重くなりません。",
+    title: "発酵素材のコクと、軽い後味",
+    body: "味に合わせて甘酒や白みそを使い、コクを出しています。乳脂肪はゼロ。お食事の後でも重くなりません。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "国産米と米麹甘酒の発酵素材",
   },
   {
     title: "乳・卵・小麦を持ち込まない専用工房",
-    body: "福岡の専用工房で手づくり（※ナッツ類使用製品はあり）。乳・卵・小麦アレルギーの方にも安心してお召し上がりいただけ、海外のヴィーガンのお客様にもそのままお出しできます。",
+    body: "福岡市の自社工房で手づくり。全11種とも乳・卵・小麦・白砂糖不使用で、ヴィーガンのお客様にもお出しできます。ナッツ類は工房で使用しています。",
     image: "/images/cup_seal_houjicha_real.jpg",
-    alt: "専用工房で作るSoyStoriesのクラフトアイス実物カップ",
+    alt: "専用工房で作るSoyStoriesのクラフトアイスのカップ",
   },
 ] as const;
 
@@ -27,7 +27,7 @@ export default function DessertReasonsSection() {
       <div className="mx-auto max-w-5xl px-6">
         <p className="text-brand mb-1.5 text-xs font-bold tracking-wide">選ばれる3つの理由</p>
         <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-          植物性とは思えないコクと、すっきりした後味。
+          しっかりしたコクと、軽やかな後味。
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

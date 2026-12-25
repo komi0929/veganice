@@ -23,44 +23,44 @@ const flavors: {
   },
   {
     name: "抹茶",
-    story: "抹茶のほろ苦さに甘酒のコク",
+    story: "抹茶のほろ苦さと甘酒のコク",
     image: "/images/flavors/matcha.png",
     badge: "人気 2位",
   },
   {
     name: "ショコラ",
-    story: "カカオが濃い生チョコのような食感",
+    story: "カカオが濃く、生チョコのような食感",
     image: "/images/flavors/chocolate.png",
     badge: "人気 3位",
   },
   {
     name: "バニラココナッツ",
-    story: "ココナッツが香るさっぱりした甘さ",
+    story: "ココナッツが香る、さっぱりした甘さ",
     image: "/images/flavors/vanilla_coconut.png",
   },
   {
     name: "ほうじ茶",
-    story: "香ばしい茶葉の香りと軽い後味",
+    story: "茶葉の香ばしさと軽い後味",
     image: "/images/flavors/houjicha.png",
   },
   {
     name: "アールグレイ",
-    story: "ベルガモットと紅茶の華やかな香り",
+    story: "ベルガモットが華やかに香る紅茶",
     image: "/images/flavors/earl_gray.png",
   },
   {
     name: "マンゴー",
-    story: "完熟マンゴーの濃厚でなめらかな甘み",
+    story: "完熟マンゴーの濃い甘み",
     image: "/images/flavors/mango.png",
   },
   {
     name: "ミックスベリー",
-    story: "苺と木苺の甘酸っぱい果実味",
+    story: "苺と木苺の甘酸っぱさ",
     image: "/images/flavors/berry_mix.png",
   },
   {
     name: "もも",
-    story: "国産白桃のやさしい香りと果汁感",
+    story: "国産白桃のやさしい香り",
     image: "/images/flavors/peach.png",
   },
   {
@@ -77,27 +77,27 @@ const flavors: {
 
 const b2bTerms = [
   {
-    label: "卸価格・ロット",
+    label: "卸価格・最小ロット",
     value:
-      "バルク：1L ¥2,000・2L ¥4,000（税別・最小4L〜味自由）／ 100ml個食カップ：¥300（税別・60個〜）",
+      "業務用バルク：1L ¥2,000・2L ¥4,000（税別）。味は自由に選べて、合計4Lから。100ml個食カップ：¥300（税別）、60個から。",
   },
   {
-    label: "1Lあたり杯数",
-    value: "#18（50ml）で約20杯＝1杯 約100円 ／ #12（80ml）で約12杯＝1杯 約167円",
+    label: "1Lあたりの杯数",
+    value: "ディッシャー#18（50ml）で約20杯、1杯 約100円。#12（80ml）なら約12杯、1杯 約167円。",
   },
   {
-    label: "不使用素材",
-    value: "乳・卵・小麦・白砂糖 不使用（全11種共通）",
+    label: "不使用の素材",
+    value: "乳・卵・小麦・白砂糖（全11種共通）",
   },
   {
-    label: "アレルゲン管理",
+    label: "アレルゲン",
     value:
-      "卵・乳・小麦を持ち込まない専用工房製（持ち込みはナッツ類のみ。味により大豆・アーモンド・もも・りんごを含む）",
+      "卵・乳・小麦を持ち込まない専用工房製。持ち込みはナッツ類のみです。味により大豆・アーモンド・もも・りんごを含みます。",
   },
   {
     label: "送料・お支払い",
     value:
-      "福岡発クール冷凍便（税込：試食着払い60サイズ ¥1,215〜2,615 ／ 本注文80サイズ ¥1,771〜3,168・100サイズ ¥2,189〜3,586）・翌月末請求書払い",
+      "福岡からクール冷凍便でお届け。送料（税込）は80サイズ ¥1,771〜3,168、100サイズ ¥2,189〜3,586。試食は60サイズの着払いで ¥1,215〜2,615。お支払いは翌月末の請求書払いです。",
   },
 ];
 
@@ -123,18 +123,18 @@ export default function ProductsSection() {
         <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-brand mb-2 font-sans text-xs font-semibold tracking-[0.2em] uppercase">
-              Product Lineup
+              商品ラインナップ
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              全11フレーバー同価格。4L（1L×4本など）から自由に組み合わせ。
+              定番11種、どの味も同じ価格
             </h2>
           </div>
           <p className="text-ink-muted font-sans text-xs">
-            ※各カードをタップで全原材料・栄養成分を表示
+            ※味をタップすると、全原材料と栄養成分が見られます
           </p>
         </div>
 
-        {/* フレーバーグリッド */}
+        {/* フレーバー */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
           {flavors.map((flavor, index) => {
             const spec = getFlavorSpec(flavor.name);
@@ -186,7 +186,7 @@ export default function ProductsSection() {
           })}
         </div>
 
-        {/* 容器写真＋お取引条件コンパクトカード */}
+        {/* 容器と取引条件 */}
         <div className="mt-10 rounded-3xl border border-stone-200/80 bg-white p-5 shadow-2xs sm:p-7">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="grid grid-cols-2 gap-3 lg:col-span-4">

@@ -6,7 +6,7 @@ const usageCards = [
     title: "お茶や珈琲に、もう一品",
     price: "約50ml＝原価 約100円（税別・1Lで約20皿）",
     caption:
-      "飲み物だけのご注文にも、抹茶やバニラの一皿をおすすめできます（写真はアフォガート風の盛り付け例）。",
+      "お飲み物だけのご注文にも、抹茶やバニラの一皿をおすすめできます（写真はアフォガート風の盛り付け例）。",
     image: "/images/serving/serving_affogato.jpg",
     imagePosition: "object-center",
     linkLabel: null,
@@ -16,7 +16,7 @@ const usageCards = [
     title: "パフェやフロートのアイスを変更",
     price: "約80ml＝原価 約167円（税別・1Lで約12皿）",
     caption:
-      "メニューに「ヴィーガンアイスに変更できます」と添えるだけ。グループに1人ヴィーガンの方がいても、ご案内しやすくなります。",
+      "メニューに「ヴィーガンアイスに変更できます」と一言添えてください。グループにヴィーガンの方が1人いても、ご案内しやすくなります。",
     image: "/images/serving/serving_float.jpg",
     imagePosition: "object-[center_32%]",
     linkLabel: null,
@@ -26,7 +26,7 @@ const usageCards = [
     title: "持ち帰りや食べ歩きに、100mlカップ",
     price: "1個 300円（税別・60個〜／参考売価 600円）",
     caption:
-      "盛り付けなしで、そのままお渡しできます。お店でご用意いただいたシールを貼り、オリジナル商品として販売することも可能です（1味60個から）。シールをご用意いただく分、1個 税別286円と割安です。",
+      "盛り付けなしで、そのままお渡しできるカップ。お店でご用意いただいたシールを弊社で貼れば、オリジナル商品として販売できます（1味60個から）。シールをお持ちいただく分、1個 税別286円と割安です。",
     image: "/images/cup_seal_houjicha_real.jpg",
     imagePosition: "object-center",
     linkLabel: "オリジナル天面シールのカップを見る",

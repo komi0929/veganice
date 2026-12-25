@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 export const metadata: Metadata = {
   title: "運営会社・特定商取引法に基づく表記",
   description:
-    "SoyStoriesを運営する株式会社ヒトコトの会社情報と特定商取引法に基づく表記。所在地、連絡先、お取引条件をご案内します。",
+    "福岡市でスイーツ店「SoyStories」と自社アイス工房を営む、株式会社ヒトコトの会社情報と特定商取引法に基づく表記。所在地、連絡先、お取引条件を掲載しています。",
   alternates: { canonical: "https://www.soystories.cafe/company" },
 };
 
@@ -14,9 +14,12 @@ export default function CompanyPage() {
     <>
       <Header />
       <main className="container mx-auto max-w-3xl px-5 py-24 md:px-8">
-        <h1 className="mb-8 font-serif text-2xl font-bold sm:text-3xl">
+        <h1 className="mb-4 font-serif text-2xl font-bold sm:text-3xl">
           運営会社・特定商取引法に基づく表記
         </h1>
+        <p className="text-ink-light mb-8 text-sm leading-relaxed md:text-base">
+          株式会社ヒトコトは、福岡市でスイーツ店「SoyStories」を営む会社です。同じ市内の自社工房でヴィーガンアイスを作り、お店での販売のほか、飲食店や宿泊施設への卸、オリジナルアイスの製造（OEM）も行っています。
+        </p>
 
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           <table className="w-full border-collapse text-left text-sm md:text-base">
@@ -54,10 +57,10 @@ export default function CompanyPage() {
               <tr className="border-b border-gray-100">
                 <th className="text-ink w-1/3 bg-gray-50 px-6 py-4 font-bold">販売価格</th>
                 <td className="text-ink-light px-6 py-4">
-                  各ご案内ページに記載の卸価格・OEM料金に基づきます（例：業務用バルク 1L
-                  税別2,000円／2L 税別4,000円、定番100mlカップ 税別300円、OEMプラン① 100mlカップ
+                  各ページに記載の卸価格・OEM料金のとおりです（例：業務用バルク 1L 税別2,000円／2L
+                  税別4,000円、定番100mlカップ 税別300円、OEMプラン① 100mlカップ
                   税別286円、OEMプラン② 開発費
-                  税別30,000円〔試作2回までの原材料費を含み、試作品の送料と梱包費は別途〕）。無料試食サンプルは商品代無料です。
+                  税別30,000円〔試作2回までの原材料費を含み、試作品の送料と梱包費は別途〕）。無料試食サンプルの商品代はかかりません。
                 </td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -81,7 +84,7 @@ export default function CompanyPage() {
               <tr className="border-b border-gray-100">
                 <th className="text-ink w-1/3 bg-gray-50 px-6 py-4 font-bold">商品の引渡時期</th>
                 <td className="text-ink-light px-6 py-4">
-                  通常の業務用卸はご注文確定後5営業日前後、無料試食サンプルは原則お申し込みの翌日に発送いたします。OEM製造はご合意・資材受領後、約2週間〜1か月が目安となります。
+                  業務用卸は、通常ご注文確定後5営業日前後で発送します。無料試食サンプルの発送は、原則お申し込みの翌日。OEM製造は、内容のご合意と資材の受け取りから約2週間〜1か月が目安です。
                 </td>
               </tr>
               <tr className="border-b border-gray-100">
@@ -89,15 +92,15 @@ export default function CompanyPage() {
                   返品・交換・キャンセル
                 </th>
                 <td className="text-ink-light px-6 py-4">
-                  冷凍食品の性質上、出荷後のお客様都合による返品・交換はお受けできません。配送中の破損・溶け・品違いや当社責による不良があった場合は、到着後速やかにご連絡いただければ当社負担にて代替品を発送いたします。
+                  冷凍食品のため、出荷後のお客様都合による返品・交換はお受けできません。配送中の破損・溶け、品違い、当社の責任による不良があった場合は、到着後速やかにご連絡ください。当社負担で代替品をお送りします。
                 </td>
               </tr>
               <tr className="border-b border-gray-100">
                 <th className="text-ink w-1/3 bg-gray-50 px-6 py-4 font-bold">事業内容</th>
                 <td className="text-ink-light px-6 py-4">
                   <ul className="list-disc space-y-1 pl-5">
-                    <li>ヴィーガン＆グルテンフリー スイーツ・クラフトアイスの製造・販売</li>
-                    <li>飲食店・宿泊施設向け業務用卸売および小ロットOEM製造</li>
+                    <li>ヴィーガン＆グルテンフリーのスイーツ・アイスの製造・販売</li>
+                    <li>飲食店・宿泊施設への業務用卸、小ロットのOEM製造</li>
                   </ul>
                 </td>
               </tr>

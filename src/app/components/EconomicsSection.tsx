@@ -6,29 +6,29 @@ import Link from "next/link";
 const servingScenes = [
   {
     badge: "カフェ・菓子店に",
-    title: "タルトや焼き菓子の添えに",
-    caption: "温かいお菓子やドーナツの添え・サンドに。",
+    title: "タルトや焼き菓子の添え",
+    caption: "温かい焼き菓子に添えたり、ドーナツにはさんだり。",
     image: "/images/serving/serving_waffle_cup.jpg",
     objectPosition: "object-[center_45%]",
   },
   {
     badge: "レストラン・定食に",
-    title: "食後の小皿・アフォガートに",
-    caption: "しっかりしたお食事の後でも重くならない一皿。",
+    title: "食後の小皿・アフォガート",
+    caption: "乳脂肪ゼロの軽い後味。お食事の後にも重くなりません。",
     image: "/images/serving/serving_affogato.jpg",
     objectPosition: "object-center",
   },
   {
     badge: "ドリンク・パフェに",
-    title: "ソーダや珈琲のフロートに",
+    title: "ソーダやコーヒーのフロート",
     caption: "マンゴーやベリー、バニラで季節のドリンクに。",
     image: "/images/serving/serving_float.jpg",
     objectPosition: "object-[center_35%]",
   },
   {
     badge: "ホテル・旅館に",
-    title: "会席のデザート・海外客対応に",
-    caption: "抹茶・ほうじ茶・白桃など、皆様と同じ器で。",
+    title: "会席や宿泊プランのデザート",
+    caption: "抹茶・ほうじ茶・ももなど。海外からのヴィーガンのお客様にも。",
     image: "/images/serving/serving_monaka.jpg",
     objectPosition: "object-[center_70%]",
   },
@@ -41,13 +41,15 @@ export default function EconomicsSection() {
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">
-              お店での出し方
+              お店での出し方と原価の目安
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              焼き菓子の添えから、食後のデザートまで。
+              焼き菓子の添えから、食後のデザートまで
             </h2>
           </div>
-          <p className="text-ink-muted font-sans text-xs font-medium">1皿 50ml 約100円〜</p>
+          <p className="text-ink-muted font-sans text-xs font-medium">
+            アイスの原価 1皿50mlで約100円（税別・業務用1L／2Lの場合）
+          </p>
         </div>
 
         <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -81,7 +83,7 @@ export default function EconomicsSection() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-stone-200/70 bg-white px-4 py-3 font-sans text-xs sm:px-5">
-          <span className="text-ink-light font-medium">業態別のご案内ページ：</span>
+          <span className="text-ink-light font-medium">お店の業態に合わせたご案内：</span>
           <div className="flex flex-wrap gap-x-4 gap-y-1 font-bold">
             <Link href="/cafe" className="text-brand hover:underline">
               カフェ・菓子店向け →

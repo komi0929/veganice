@@ -23,9 +23,9 @@ const PLANS: ReadonlyArray<Plan> = [
     id: "seal_only",
     format: "cup",
     number: "プラン①",
-    title: "オリジナル天面シールのカップ",
+    title: "定番の味に、貴店デザインのシール",
     description:
-      "定番の11種類から味を選び、フタ（天面）に貴店オリジナルのシールを貼る100mlカップです。",
+      "味は定番の11種類から。フタに貼る丸いシール（天面シール）を貴店のデザインにした、100mlのカップアイスです。",
     image: "/images/oem_lid_your_design.jpg",
     alt: "フタに貴店デザインのシールを貼った100mlカップアイスの見本",
     facts: [
@@ -35,24 +35,24 @@ const PLANS: ReadonlyArray<Plan> = [
         lines: [`カップ1個 税別${P.cupOemPriceExTax}円`],
         note: `税込 約${P.cupOemPriceTaxIncl}円`,
       },
-      { label: "数量", lines: [`1つの味につき${P.cupMinLot}個から`] },
-      { label: "貴店でご用意", lines: ["天面シール（デザインと印刷）"] },
+      { label: "最小ロット", lines: [`1つの味につき${P.cupMinLot}個`] },
+      { label: "ご用意いただくもの", lines: ["天面シール（デザインと印刷）"] },
     ],
   },
   {
     id: "custom_recipe",
     format: "both",
     number: "プラン②",
-    title: "貴店の素材でつくる味",
+    title: "貴店の素材でつくる、オリジナルの味",
     description:
-      "果物・お茶・コーヒーなど、貴店の素材を使った専用レシピを開発します。100mlカップと業務用2Lでお作りできます。",
+      "果物やお茶、コーヒーなど、貴店の素材に合わせてレシピから開発します。仕上がりは100mlカップと業務用2Lの2種類。",
     image: "/images/strawberry_harvest_ac.jpg",
     alt: "オリジナルの味の素材になる、かごに盛ったいちご",
     facts: [
       {
         label: "開発費",
         lines: ["税別30,000円"],
-        note: "試作2回までの作業費と原材料費を含みます。試作品の送料と梱包費（税別200円）は別途です。",
+        note: "試作2回までの作業費と原材料費込み。試作品の送料と梱包費（税別200円）は別途かかります。",
       },
       {
         label: "価格",
@@ -62,8 +62,14 @@ const PLANS: ReadonlyArray<Plan> = [
         ],
         note: `税込 約${P.cupOemPriceTaxIncl}円／${yen(P.bulk2LPriceTaxIncl)}円`,
       },
-      { label: "数量", lines: [`カップ${P.cupMinLot}個から、または2L×${P.bulkOemMinTubs}本から`] },
-      { label: "貴店でご用意", lines: ["主役の素材（カップの場合は天面シールも）"] },
+      {
+        label: "最小ロット",
+        lines: [`カップ${P.cupMinLot}個、または2L×${P.bulkOemMinTubs}本`],
+      },
+      {
+        label: "ご用意いただくもの",
+        lines: ["主役の素材（カップの場合は天面シールも）"],
+      },
     ],
   },
 ];
@@ -141,7 +147,7 @@ export default function OemCoursesSection() {
         </div>
 
         <p className="text-ink-light mt-5 text-sm leading-relaxed">
-          SoyStoriesの商品をそのまま仕入れたい方は、
+          SoyStoriesのアイスをそのまま仕入れたい方は、
           <Link href="/wholesale" className="text-brand font-bold underline underline-offset-4">
             定番アイスの卸
           </Link>

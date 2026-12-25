@@ -58,7 +58,7 @@ export default function HeroSection() {
           >
             <span>レストラン・カフェ・菓子店・宿泊施設向け</span>
             <span className="opacity-50">｜</span>
-            <span>業務用 植物性クラフトアイス</span>
+            <span>業務用アイスの卸</span>
           </motion.p>
 
           <motion.h1
@@ -66,11 +66,11 @@ export default function HeroSection() {
             className="font-serif leading-[1.4] font-bold tracking-wider text-white sm:leading-[1.3]"
           >
             <span className="block text-[1.65rem] leading-[1.5] sm:text-3xl md:text-5xl lg:text-6xl">
-              同じテーブルで
+              コクがあるのに、
               <br className="sm:hidden" />
-              「おいしいね」と
+              後味は軽やか。
               <br />
-              言い合えるデザートを。
+              植物性クラフトアイス
             </span>
           </motion.h1>
 
@@ -78,7 +78,7 @@ export default function HeroSection() {
             variants={itemVariants}
             className="max-w-xl font-sans text-[0.88rem] leading-[1.8] text-gray-100 sm:text-base md:text-lg"
           >
-            乳・卵・小麦・白砂糖を使わない植物性クラフトアイスです。しっかりしたコクがありながら食後はすっきりと軽く、コースや定食のデザート、焼き菓子の添え、フロートにそのままお使いいただけます。
+            福岡市のスイーツ店「SoyStories」が、同じ市内の自社工房で作るヴィーガンアイスです。国産米粉を使った独自製法で、氷っぽさのないなめらかな口どけ。乳・卵・小麦・白砂糖は使いません。食後のデザートにも、焼き菓子の添えやフロートにも。
           </motion.p>
 
           {/* CTA */}
@@ -99,16 +99,15 @@ export default function HeroSection() {
           {/* Trust badges & Pricing */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/20 pt-5"
+            className="flex flex-col items-start gap-y-2 border-t border-white/20 pt-5"
           >
             <span className="font-sans text-xs font-bold text-white sm:text-sm">
-              業務用 1L ¥2,000・2L ¥4,000（4L〜）／ 100mlカップ ¥300（60個〜）※税別
+              卸価格（税別）：業務用 1L ¥2,000・2L ¥4,000（合計4Lから）／ 100mlカップ
+              ¥300（60個から）
             </span>
-            <span className="text-white/30" aria-hidden="true">
-              ·
-            </span>
-            <span className="font-sans text-xs text-white/80 sm:text-sm">
-              直営店 Google ★4.7（270件以上）・HappyCow 5.0
+            <span className="font-sans text-xs leading-relaxed text-white/80 sm:text-sm">
+              福岡のお店の評価：Google ★4.7（270件以上・アイス以外のメニューも含む）／ HappyCow
+              5.0（ヴィーガン対応のお店を探せる世界的な口コミサイト）
             </span>
           </motion.div>
         </motion.div>

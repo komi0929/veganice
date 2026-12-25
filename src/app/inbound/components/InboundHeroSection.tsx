@@ -27,7 +27,7 @@ export default function InboundHeroSection() {
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.75] sm:text-[15px]">
-            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が、自社工房で作る業務用アイスです。動物性の材料を使わず、国産米粉でなめらかに。今のメニューはそのままに、ヴィーガンのお客様にも出せる一品が増えます。
+            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が、自社工房で作る業務用アイス。動物性の材料は使わず、国産米粉でなめらかに仕上げました。乳脂肪ゼロで、後味は軽やか。今のメニューはそのままに、ヴィーガンのお客様にも出せる一品が増えます。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -79,6 +79,9 @@ export default function InboundHeroSection() {
                 <br />
                 SoyStoriesの評価　Google {WHOLESALE_FACTS.googleRating}（
                 {WHOLESALE_FACTS.googleReviewCount}）
+              </p>
+              <p className="text-ink-muted mt-0.5 font-sans text-[11px]">
+                ※アイス以外のメニューも含む、お店全体の評価
               </p>
               <p className="text-ink mt-0.5 font-sans text-[11.5px] font-bold">
                 「今まで食べた抹茶の中で最高の味！」海外から来店されたお客様の口コミ

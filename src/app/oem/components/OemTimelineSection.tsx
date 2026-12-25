@@ -1,19 +1,19 @@
 const TIMELINE_STEPS = [
   {
     title: "ご相談",
-    body: "フォームからお送りください。通常2〜3営業日以内にメールでお返事します。",
+    body: "まずはフォームからご連絡ください。通常2〜3営業日以内に、メールでお返事します。",
   },
   {
     title: "お電話で打ち合わせ",
-    body: "使い方・数量・ご希望の時期を伺い、お見積りをご案内します。",
+    body: "使い方や数量、ご希望の時期をお聞きして、お見積りをお出しします。",
   },
   {
     title: "ご発注・準備",
-    body: "プラン①は天面シールをご手配ください。プラン②は試作品をお送りし、味を決めます。",
+    body: "プラン①は、天面シールのご手配を。プラン②は、お送りする試作品を食べて味を決めていきます。",
   },
   {
     title: "製造・お届け",
-    body: "全国へ冷凍便でお届けします。2回目からは専用ページでご注文いただけます。",
+    body: "全国へ冷凍便でお届け。2回目からは専用ページで注文できます。",
   },
 ] as const;
 
@@ -25,7 +25,7 @@ export default function OemTimelineSection() {
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
           お届けまでの流れ
         </h2>
-        <p className="text-ink-light mt-2 text-sm">ご相談から初回のお届けまで、最短約1か月です。</p>
+        <p className="text-ink-light mt-2 text-sm">ご相談から初回のお届けまで、最短で約1か月。</p>
 
         <ol className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {TIMELINE_STEPS.map((item, index) => (

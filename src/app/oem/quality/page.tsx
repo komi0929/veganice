@@ -2,19 +2,19 @@ import OemPillar, { pillarCard, pillarHeading, pillarMetadata } from "../compone
 
 const info = {
   path: "/oem/quality",
-  label: "アイスOEMの品質管理・食品表示・冷凍配送",
-  title: "専用工房の原料管理・側面法定表示・冷凍配送ガイド｜アイスOEM | SoyStories",
+  label: "ヴィーガンアイスOEMの品質・製法と食品表示・冷凍配送",
+  title: "ヴィーガンアイスの品質と製法・食品表示・冷凍配送｜小ロットOEM | SoyStories",
   description:
-    "SoyStoriesのアイスOEMにおける専用工房の原料管理、100mlカップの側面食品表示と天面シール仕様、ヤマト冷凍便の地域別送料、小ロット製造の納期と支払い条件をご案内します。",
+    "福岡市のスイーツ店「SoyStories」が、同じ市内の自社アイス工房でつくるヴィーガンアイス。乳脂肪ゼロの軽やかな後味と、国産米粉を使ったなめらかな口どけが持ち味です。業務用2Lは税別4,000円で4Lから、100mlカップは税別286円で1味60個から。原料管理、食品表示、送料、納期をまとめました。",
 };
 
 export const metadata = pillarMetadata(info);
 
 const sections = [
-  ["ingredients", "専用工房と原料管理"],
-  ["label", "側面ラベルと天面シール"],
-  ["shipping", "ヤマト冷凍便の送料"],
-  ["lead-time", "納期と請求条件"],
+  ["ingredients", "おいしさと専用工房"],
+  ["label", "食品表示とシール"],
+  ["shipping", "冷凍便の送料"],
+  ["lead-time", "納期・お支払い"],
 ] as const;
 
 const shippingRates = [
@@ -29,24 +29,23 @@ const shippingRates = [
 
 const faq = [
   {
-    question: "支給原料の受け入れに事前の書類提出は必要ですか？",
+    question: "使いたい素材を送る前に、書類の提出は必要ですか？",
     answer:
-      "特別な事前書類のご用意は不要です。まずは使いたい素材や状態をお知らせいただければ、内容に応じて当社で確認のうえ進め方をご案内します。",
+      "特別な書類は要りません。まずは使いたい素材と、その状態をお知らせください。内容を確認し、進め方をご案内します。",
   },
   {
-    question: "100mlカップの食品表示はどこに貼り、誰が用意しますか？",
+    question: "100mlカップの食品表示とシールは、誰が用意しますか？",
     answer:
-      "カップ側面の法定一括表示ラベルはSoyStoriesが作成・貼付します。天面シール（直径72mmの円形）は、お客様でご用意ください。",
+      "カップ側面の食品表示ラベルは、SoyStoriesが作成して貼ります。ふたに貼る天面シールは、貴店でご用意ください。仕上がりは直径72mmの正円、塗り足し込みで直径78mm、文字やロゴは直径66mm以内が目安です。素材は耐水フィルム系、糊は−20℃対応の冷凍用をおすすめします。表面の保護加工は基本的に要りません。",
   },
   {
     question: "冷凍便の送料はいくらですか？",
     answer:
-      "福岡発のヤマト冷凍便は、配送先とサイズで変わります。例えば関東・信越は、無料試食サンプル着払い（60サイズ通常料金）が税込1,735円、本注文（契約運賃・梱包資材費込）は80サイズ2,288円、100サイズ2,706円、120サイズ3,542円です。",
+      "福岡発のヤマト冷凍便で、お届け先とサイズによって変わります。たとえば関東・信越なら、無料サンプル（60サイズ・着払い）の送料が税込1,735円。本注文は梱包資材費込みで、80サイズ2,288円、100サイズ2,706円、120サイズ3,542円です。",
   },
   {
-    question: "小ロットOEMの初回納品にはどのくらいかかりますか？",
-    answer:
-      "ご相談への初回提案は通常2〜3営業日以内で、ご相談から初回量産のお届けまでは最短約1か月です。",
+    question: "小ロットOEMの初回納品には、どのくらいかかりますか？",
+    answer: "ご相談から最短で約1か月です。最初のご提案は、通常2〜3営業日以内にお送りします。",
   },
 ];
 
@@ -57,52 +56,61 @@ export default function QualityPage() {
       sections={sections}
       faq={faq}
       secondary={{ href: "/oem/compare", label: "業務用ヴィーガンアイスの選び方を見る" }}
-      ctaText="支給予定の原料、希望の納品時期、カップやバルクの希望をお知らせください。"
+      ctaText="使いたい素材、ご希望の納品時期、カップか業務用2Lかをお知らせください。"
     >
       <section id="ingredients" className={pillarCard}>
-        <h2 className={pillarHeading}>専用工房と支給原料の受け入れ条件</h2>
+        <h2 className={pillarHeading}>軽やかな後味と、なめらかな口どけ</h2>
         <p className="mt-4 leading-relaxed">
-          卵・乳・小麦・白砂糖を持ち込まない専用工房で製造しています。特定原材料等のうち工房に持ち込みがあるのはナッツ類のみで、ナッツ使用商品には「ナッツ使用」と明記します。
+          土台は国産豆乳。乳脂肪ゼロなので、食後の後味が軽やかです。国産米粉を使った独自製法で、氷っぽさのないなめらかな口どけに仕上げています。味によっては甘酒や白みそも使い、発酵素材ならではのコクを加えます。
         </p>
-        <p className="mt-3 leading-relaxed">{faq[0].answer}</p>
+        <h3 className="mt-6 font-bold">卵・乳・小麦を持ち込まない専用工房</h3>
+        <p className="mt-2 leading-relaxed">
+          つくっているのは、福岡市にある自社のアイス専用工房です。定番11種は、すべて乳・卵・小麦・白砂糖不使用。アレルギー表示の対象品目のうち、工房に持ち込むのはナッツ類だけです。ナッツを使う商品には「ナッツ使用」と明記します。
+        </p>
+        <h3 className="mt-6 font-bold">貴店の素材を使う場合</h3>
+        <p className="mt-2 leading-relaxed">{faq[0].answer}</p>
       </section>
 
       <section id="label" className={pillarCard}>
-        <h2 className={pillarHeading}>100mlカップの側面食品表示と天面シール</h2>
+        <h2 className={pillarHeading}>100mlカップの食品表示とシール</h2>
         <dl className="mt-4 space-y-4">
           <div>
-            <dt className="font-bold">カップ側面の法定一括表示ラベル</dt>
-            <dd className="mt-1 leading-relaxed">SoyStoriesが作成し、カップ側面に貼付します。</dd>
+            <dt className="font-bold">側面の食品表示ラベル</dt>
+            <dd className="mt-1 leading-relaxed">
+              SoyStoriesが作成し、カップに貼ってお届けします。
+            </dd>
           </div>
           <div>
-            <dt className="font-bold">天面シール（直径72mmの円形）</dt>
+            <dt className="font-bold">ふたに貼る天面シール</dt>
             <dd className="mt-1 leading-relaxed">
-              OEMプラン①では、お客様で印刷してご用意ください。仕上がりは正円φ72mm、塗り足し込みの直径は78mm、文字・ロゴの安全圏はφ66mm以内です。耐水フィルム系の素材と冷凍用の糊（−20℃対応）をおすすめします。表面の保護加工は基本不要です。
+              定番の味を貴店のデザインで販売するプランでは、シールのデザインと印刷を貴店でお願いしています。サイズや素材の目安は、下の「よくある質問」をご覧ください。
             </dd>
           </div>
         </dl>
       </section>
 
       <section id="shipping" className={pillarCard}>
-        <h2 className={pillarHeading}>ヴィーガンアイスの冷凍配送と送料</h2>
+        <h2 className={pillarHeading}>全国への冷凍配送と送料</h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm whitespace-nowrap">
             <caption className="mb-2 text-left">
-              福岡発
-              ヤマト冷凍便送料（税込：試食60サイズは着払い通常料金／本注文80・100・120サイズは契約運賃・梱包資材費込）
+              福岡発・ヤマト冷凍便の送料（税込）。60サイズは無料サンプル用の着払い料金、80〜120サイズは本注文用で梱包資材費込み。
             </caption>
             <thead className="bg-[#f7f3ec]">
               <tr>
                 <th scope="col" className="p-3">
-                  配送地域
+                  お届け先
                 </th>
-                {["60（着払い）", "80（〜4L）", "100（〜10L/60〜120個）", "120（〜12L）"].map(
-                  (size) => (
-                    <th key={size} scope="col" className="p-3 text-right">
-                      {size}
-                    </th>
-                  )
-                )}
+                {[
+                  "60（サンプル・着払い）",
+                  "80（〜4L）",
+                  "100（〜10L／カップ60〜120個）",
+                  "120（〜12L）",
+                ].map((size) => (
+                  <th key={size} scope="col" className="p-3 text-right">
+                    {size}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
@@ -124,15 +132,17 @@ export default function QualityPage() {
       </section>
 
       <section id="lead-time" className={pillarCard}>
-        <h2 className={pillarHeading}>小ロット製造の納期と卸の請求条件</h2>
+        <h2 className={pillarHeading}>納期・価格・お支払い</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
-          <li>通常卸は5営業日前後でヤマト冷凍便にて発送します。</li>
-          <li>OEMの初回提案は通常2〜3営業日以内、初回量産のお届けはご相談から最短約1か月です。</li>
-          <li>無料サンプルは原則、お申し込みの翌日に発送します。</li>
+          <li>無料サンプルは、原則お申し込みの翌日に発送。</li>
+          <li>定番の味の卸は、ご注文から5営業日前後で発送します。</li>
           <li>
-            業務用2Lバルクは税別4,000円（税込4,320円）、最小4L〜。必要な時だけ都度ご注文いただけます。
+            OEM（貴店オリジナル商品の製造）は、通常2〜3営業日以内に最初のご提案。初回のお届けまでは、ご相談から最短で約1か月です。
           </li>
-          <li>業務用卸のお支払いは納品月末締め・翌月末払い（銀行振込）です。</li>
+          <li>
+            業務用2Lバルクは税別4,000円（税込4,320円）、最小4Lから。必要な時に、その都度ご注文ください。
+          </li>
+          <li>卸のお支払いは、納品月末締め・翌月末払いの銀行振込です。</li>
         </ul>
       </section>
     </OemPillar>

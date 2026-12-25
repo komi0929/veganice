@@ -14,7 +14,7 @@ import OemFloatingCTA from "../components/OemFloatingCTA";
 
 const PLAN_TITLE = "オリジナルのヴィーガンアイスを60個から｜小ロットOEM製造";
 const PLAN_DESC =
-  "定番の味に貴店オリジナルの天面シールを貼るカップ（開発費0円・60個から）と、貴店の素材でつくる味（開発費 税別30,000円・カップ60個または業務用2L×3本から）。乳・卵・小麦・白砂糖不使用のヴィーガンアイスを小ロットでお作りします。";
+  "乳脂肪ゼロで後味の軽いヴィーガンアイスを、福岡市の自社工房で小ロット製造。定番の味に貴店のシールを貼るカップは開発費0円・60個から。貴店の素材でつくる味は開発費 税別30,000円、カップ60個または業務用2L×3本から。";
 
 export const metadata: Metadata = {
   title: PLAN_TITLE,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: "/images/gelato_circle_lineup.jpg",
         width: 1200,
         height: 630,
-        alt: "SoyStories オリジナル・ヴィーガンアイスの小ロットOEM",
+        alt: "SoyStoriesのヴィーガンアイス",
       },
     ],
   },
@@ -97,11 +97,11 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
           <div className="mx-auto max-w-5xl px-6">
             {storeName && (
               <p className="bg-brand/10 text-brand mb-3 inline-block rounded-full px-4 py-1 text-xs font-bold">
-                {storeName} 様 向け オリジナルアイスのご案内
+                {storeName} 様へのご案内
               </p>
             )}
             <p className="text-brand text-xs font-bold tracking-wide">
-              乳・卵・小麦・白砂糖不使用のアイスOEM
+              福岡市のスイーツ店「SoyStories」のアイスOEM
             </p>
             <h1 className="text-ink mt-2 font-serif text-[27px] leading-[1.4] font-bold tracking-[-0.02em] sm:text-4xl">
               <span className="block">貴店オリジナルの</span>
@@ -109,12 +109,24 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
               <span className="block">60個から。</span>
             </h1>
             <p className="text-ink-light mt-3 max-w-3xl text-[15px] leading-[1.85] sm:text-base">
-              <span className="block">定番の味に、貴店のシールを貼る。</span>
-              <span className="block">貴店の素材で、新しい味をつくる。</span>
-              <span className="block">どちらも小ロットで承ります。</span>
+              <span className="block">
+                乳脂肪ゼロの軽やかな後味と、国産米粉を使ったなめらかな口どけ。
+              </span>
+              <span className="block">
+                同じ市内の自社工房で、乳・卵・小麦・白砂糖を使わずにつくります。
+              </span>
+              <span className="block">定番の味でも、貴店の素材を使った新しい味でも。</span>
             </p>
-            <p className="text-ink mt-3 text-xs font-bold sm:text-sm">
-              福岡の直営店実績：Google ★4.7（口コミ270件以上）・海外評価 HappyCow ★5.0
+            <p className="text-ink mt-3 text-sm font-bold sm:text-base">
+              定番の味：100mlカップ 税別286円・1味60個から／業務用2L 税別4,000円・4Lから
+            </p>
+            <p className="text-ink-light mt-2 text-xs leading-relaxed sm:text-sm">
+              <span className="block">
+                Googleマップ ★4.7（270件以上・アイス以外も含むお店全体の評価）
+              </span>
+              <span className="block">
+                HappyCow ★5.0（ヴィーガン対応のお店を探せる世界的な口コミサイト）
+              </span>
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold">
               <a
@@ -133,7 +145,7 @@ export default async function OemPlanPage({ searchParams }: OemPlanPageProps) {
                 href={fullOemHref}
                 className="text-brand underline underline-offset-4 hover:opacity-80"
               >
-                選ばれる理由・直営店実績も含めて見る
+                おいしさの理由とお店の実績を見る
               </Link>
             </div>
           </div>

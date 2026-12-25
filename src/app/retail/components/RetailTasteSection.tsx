@@ -3,7 +3,7 @@ import Image from "next/image";
 const points = [
   {
     title: "氷っぽさのない、なめらかな口どけ",
-    body: "植物性のアイスは、どうしてもシャリシャリしがち。国産の米粉を使った独自の製法で、なめらかな口どけに仕上げました。",
+    body: "植物性のアイスは、どうしてもシャリシャリしがち。そこで国産の米粉を使い、独自の製法でなめらかに仕上げました。",
     image: "/images/gelato_spoon_moment.jpg",
     alt: "スプーンですくった、なめらかなアイス",
     quote:
@@ -12,7 +12,7 @@ const points = [
   },
   {
     title: "甘酒と白みそで引き出したコク",
-    body: "牛乳なしでは物足りなくなりやすい、バニラや抹茶。豆乳をベースに、甘酒と白みそを合わせて深みを出しました。いちばん人気の「UMAMIバニラ」も、この作り方です。",
+    body: "バニラや抹茶は、牛乳なしだと物足りなくなりやすい味。豆乳に甘酒と白みそを合わせ、深みを出しました。いちばん人気の「UMAMIバニラ」も、この作り方です。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "コクを出すために使う甘酒と米",
     quote: "UMAMIバニラの濃厚な美味しさに驚きました。抹茶もマンゴーも香り良かったです。",
@@ -20,7 +20,7 @@ const points = [
   },
   {
     title: "濃厚なのに、後味はすっきり",
-    body: "乳脂肪を含まないので、食べ終わりは軽やか。甘みには、白砂糖ではなく、きび糖や甜菜糖などを使っています。",
+    body: "乳脂肪がゼロなので、食べ終わりは軽やか。甘みは白砂糖を使わず、きび糖や甜菜糖などでつけています。",
     image: "/images/hero_white_cups_real.jpg",
     alt: "ベリー、抹茶、ショコラなどのカップアイス",
     quote:
@@ -38,7 +38,7 @@ export default function RetailTasteSection() {
           <span className="inline-block">しっかり濃厚</span>
         </h2>
         <p className="text-ink mt-3.5 max-w-3xl font-sans text-[15px] leading-[1.95]">
-          味や食感は、無料サンプルを食べていただいたお店の方からもご好評をいただいています。アンケートでは、29店中17店が「滑らかな口どけ」を良かった点に挙げてくださいました。
+          無料サンプルを食べたお店の方にも、味と食感をほめていただいています。アンケートでは、29店中17店が良かった点に「滑らかな口どけ」を挙げてくださいました。
         </p>
         <div className="mt-8 grid grid-cols-1 gap-11 md:grid-cols-3 md:gap-8">
           {points.map((point) => (

@@ -12,9 +12,9 @@ const CAFE_PRESET_FLAVORS: readonly SampleFlavorName[] = [
 ];
 
 const badges = [
-  "商品代 0円（クール便送料のみ着払い）",
-  "原則お申し込みの翌日に発送",
-  "最小4L〜（個食カップは60個〜）必要な時だけ注文可能",
+  "商品代0円（クール便の送料のみ着払い）",
+  "原則、お申し込みの翌日に発送",
+  "ご注文は必要なときに4Lから（100mlカップは60個から）",
 ] as const;
 
 export default function CafeSampleSection() {
@@ -28,7 +28,7 @@ export default function CafeSampleSection() {
               無料試食サンプル（6個）
             </p>
             <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-              まずはお菓子や珈琲と合わせてご試食ください。
+              まずは6個、お店のお菓子や珈琲と一緒に
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {badges.map((b) => (
@@ -48,7 +48,7 @@ export default function CafeSampleSection() {
           <div className="relative hidden h-24 w-36 shrink-0 overflow-hidden rounded-2xl border border-stone-200/80 bg-white md:block">
             <Image
               src="/images/cup_seal_choco_real.jpg"
-              alt="無料試食サンプル100mlカップ"
+              alt="無料試食サンプルの100mlカップ"
               fill
               sizes="144px"
               className="object-cover"
@@ -63,13 +63,13 @@ export default function CafeSampleSection() {
           companyPlaceholder="例：カフェ〇〇 ／ 米粉ドーナツ〇〇 ／ 焼菓子店〇〇"
           emailPlaceholder="example@cafe.jp"
           addressPlaceholder="都道府県・市区町村・番地・建物名"
-          deliveryDescription="受取可能な曜日・時間をお知らせください。"
-          deliveryNotePlaceholder="例：火曜定休・15時以降は不在など"
+          deliveryDescription="受け取りやすい曜日・時間をお知らせください。"
+          deliveryNotePlaceholder="例：火曜定休、15時以降は不在"
           notesLabel="業態・試したい使い方・ご質問"
-          notesPlaceholder="例：焼き菓子の添えアイスや100mlカップ販売を検討中です。"
-          inquiryPlaceholder="取引条件や100mlカップ・オリジナル天面シールなどお気軽にご記入ください。"
+          notesPlaceholder="例：焼き菓子に添えるアイスと、100mlカップの販売を検討中"
+          inquiryPlaceholder="取引条件、100mlカップ、オリジナル天面シールのことなど、お気軽にどうぞ。"
           presetTitle="おすすめ6種"
-          presetDescription="焼き菓子添え・フロートで人気の6種（UMAMIバニラ・抹茶・バニラココナッツ・アールグレイ・マンゴー・ミックスベリー）"
+          presetDescription="焼き菓子やフロートに合わせやすい6種（UMAMIバニラ・抹茶・バニラココナッツ・アールグレイ・マンゴー・ミックスベリー）"
           presetFlavors={CAFE_PRESET_FLAVORS}
         />
       </div>

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const hotelReasons = [
   {
-    title: "氷っぽくない、なめらかな口どけ",
+    title: "氷っぽさのない、なめらかな口どけ",
     body: "国産米粉を使った独自の製法。冷凍庫から出し入れしても、なめらかさが続きます。",
     image: "/images/gelato_spoon_moment.jpg",
     alt: "米粉製法によるなめらかなクラフトアイス実物",
@@ -15,7 +15,7 @@ const hotelReasons = [
   },
   {
     title: "乳・卵・小麦を持ち込まない工房",
-    body: "アイス専門の自社工房で製造しています。白砂糖は使わず、甘みは北海道産てんさい糖と奄美産きび砂糖で。",
+    body: "作っているのは、アイス専門の自社工房。白砂糖は使わず、北海道産てんさい糖と奄美産きび砂糖で甘みをつけています。",
     image: "/images/hero_craft_gelato.jpg",
     alt: "乳・卵・小麦を持ち込まない専用工房で作るクラフトアイス全種",
   },

@@ -9,15 +9,15 @@ const menu = [
 const customers = [
   {
     title: "アレルギーのあるお子さんのご家族",
-    body: "乳・卵・小麦を使わないアイスは、なかなか見つからないもの。お子さんへのお土産に買って帰られる方もいらっしゃいます。",
+    body: "乳・卵・小麦を使わないアイスは、なかなか見つからないもの。お子さんへのお土産に買われる方もいます。",
   },
   {
     title: "海外から来られた方",
-    body: "肉や魚のほか、乳製品や卵もとらないヴィーガンの方が、旅先で食べられるスイーツを探して来店されます。",
+    body: "乳製品や卵もとらないヴィーガンの方が、旅先で食べられるスイーツを探して来店されます。",
   },
   {
     title: "ふだんは普通のアイスを食べる方",
-    body: "ヴィーガンではないお客様からも、味で選んでいただいています。下の口コミもぜひご覧ください。",
+    body: "ヴィーガンではない方にも、味で選ばれています。下の口コミもぜひ。",
   },
 ] as const;
 
@@ -28,10 +28,10 @@ export default function RetailStorySection() {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <h2 className="text-ink font-serif text-[23px] leading-normal font-bold sm:text-3xl sm:leading-normal">
             福岡の小さなスイーツ店から
-            <span className="inline-block">生まれたアイスです</span>
+            <span className="inline-block">生まれたアイス</span>
           </h2>
           <p className="text-ink mt-3.5 max-w-3xl font-sans text-[15px] leading-[1.95] sm:text-base sm:leading-[1.95]">
-            お店があるのは、福岡市の中心部。米粉のワッフルやドーナツ、豆乳ソフトなど、乳・卵・小麦を使わないお菓子をそろえています。
+            お店は福岡市の中心部。米粉のワッフルやドーナツ、豆乳ソフトなど、乳・卵・小麦を使わないお菓子が並びます。
           </p>
           <div className="mt-7 grid grid-cols-3 gap-2.5 md:grid-cols-12 md:gap-4">
             <div className="relative col-span-3 aspect-[3/2] overflow-hidden rounded-xl bg-stone-100 md:col-span-6 md:row-span-1 md:aspect-auto">
@@ -78,13 +78,13 @@ export default function RetailStorySection() {
               </h3>
               <div className="text-ink mt-4 space-y-4 font-sans text-[15px] leading-[1.95] sm:text-base sm:leading-[1.95]">
                 <p>
-                  食物アレルギーのあるお子さんを育てるお母さんが、そう言って涙を流されたことがありました。
+                  食物アレルギーのあるお子さんのお母さんが、そう言って涙を流されたことがありました。
                 </p>
                 <p>
-                  SoyStoriesは、もともと別の会社のお店でした。閉店の話が出ていたところを、アレルギーのある子どもたちにとってなくてはならない店だと聞き、2023年5月に私たち株式会社ヒトコトが引き継ぎました。
+                  SoyStoriesは、もともと別の会社のお店です。閉店の話が出ていたとき、アレルギーのある子どもたちになくてはならない店だと聞き、2023年5月に株式会社ヒトコトが引き継ぎました。
                 </p>
                 <p>
-                  そして2026年、同じ福岡市内にアイス専門の自社工房を構えました。ここで作ったアイスは、お店で直売するほか、全国の飲食店にもお届けしています。
+                  2026年には、同じ市内にアイス専門の自社工房を開設。ここで作ったアイスをお店で直売し、全国の飲食店にもお届けしています。
                 </p>
               </div>
               <div className="mt-6 flex items-center gap-4">
@@ -105,7 +105,7 @@ export default function RetailStorySection() {
             </div>
           </div>
           <p className="text-ink-light mt-8 border-t border-stone-300 pt-4 font-sans text-sm leading-[1.85]">
-            工房には乳・卵・小麦を持ち込みません。ナッツは使用しているため、ナッツアレルギーの方への販売は「よくある質問」をご確認ください。
+            工房に乳・卵・小麦は持ち込みません。ナッツは使うため、ナッツアレルギーの方への販売は「よくある質問」をご確認ください。
           </p>
         </div>
       </section>
@@ -113,11 +113,11 @@ export default function RetailStorySection() {
       <section id="store" className="bg-bg-white scroll-mt-14 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <h2 className="text-ink font-serif text-[23px] leading-snug font-bold sm:text-3xl">
-            食事に制限のある方も、
-            <span className="inline-block">ない方も楽しめます</span>
+            食事に制限のある方にも、
+            <span className="inline-block">ない方にも</span>
           </h2>
           <p className="text-ink mt-3.5 max-w-3xl font-sans text-[15px] leading-[1.95]">
-            これまでアイスを選べなかったお客様にも、いつものお客様にも。1つの商品で、どちらにもおすすめいただけます。直売店では、こんな方に選ばれています。
+            アイスを選べなかった方にも、いつものお客様にも、同じ商品をおすすめできます。直売店に来られるのは、こんな方です。
           </p>
           <dl className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
             {customers.map((customer) => (

@@ -18,7 +18,7 @@ import { OEM_COURSES, PRICING_CONSTANTS } from "./data/oemSpecs";
 
 const TITLE = "オリジナルのヴィーガンアイスを60個から｜プラントベースアイスの小ロットOEM製造";
 const DESCRIPTION =
-  "定番の味に貴店オリジナルの天面シールを貼るカップ（開発費0円・60個から）と、貴店の素材でつくる味（開発費 税別30,000円・カップ60個または業務用2L×3本から）。乳・卵・小麦・白砂糖不使用のヴィーガンアイスを小ロットでお作りします。";
+  "福岡市のスイーツ店「SoyStories」が自社工房で作る、乳・卵・小麦・白砂糖不使用のヴィーガンアイス。定番の味に貴店オリジナルの天面シールを貼るカップは開発費0円・60個から。貴店の素材でつくる味は開発費 税別30,000円、カップ60個または業務用2L×3本から承ります。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -97,7 +97,7 @@ const oemJsonLd = [
     ...service(
       "/oem",
       "ヴィーガン・植物性アイスの小ロットOEM受託製造",
-      "オリジナル天面シールのカップや、貴店の素材を使ったヴィーガンアイスを、100mlカップ60個・業務用6Lから受託製造します。"
+      "福岡市のスイーツ店「SoyStories」の自社工房で、貴店オリジナルのヴィーガンアイスをお作りします。100mlカップ60個・業務用6Lから。"
     ),
     hasOfferCatalog: { "@id": offerCatalog["@id"] },
   },
@@ -142,12 +142,12 @@ export default function OemFullPage() {
       <OemHeader isPlanPage={false} />
       <main className="lp-friendly flex-1 pt-14 sm:pt-16">
         <OemHeroSection />
-        <OemCoursesSection />
-        <OemTimelineSection />
-        <OemFlavorsCatalogSection />
         <OemPremiseSection />
         <OemYakuinProofSection />
+        <OemCoursesSection />
+        <OemFlavorsCatalogSection />
         <OemSimulatorSection />
+        <OemTimelineSection />
         <OemFAQSection />
         <Suspense
           fallback={<div className="py-16 text-center text-sm text-gray-500">読み込み中...</div>}

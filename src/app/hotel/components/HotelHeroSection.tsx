@@ -27,7 +27,7 @@ export default function HotelHeroSection() {
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.7] sm:text-[15px]">
-            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が、自社工房で作る業務用アイスです。動物性の材料を使わず、国産米粉でなめらかに。乳脂肪を使わないため後味が軽く、会席やコースのお食事の後にも合います。
+            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が、自社工房で作る業務用アイス。動物性の材料は使わず、国産米粉でなめらかに仕上げました。乳脂肪ゼロで後味が軽く、会席やコースのお食事の後にもよく合います。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -79,6 +79,8 @@ export default function HotelHeroSection() {
               <strong className="text-ink ml-1">
                 Google {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）
               </strong>
+              <br />
+              ※アイス以外のメニューも含む、お店全体の評価
             </p>
           </div>
         </div>

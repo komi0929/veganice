@@ -18,7 +18,8 @@ function StoreGreetingBadge() {
 }
 
 const TRUST_POINTS = [
-  "福岡の直営店で Google ★4.7・海外評価 HappyCow ★5.0",
+  "Googleマップ ★4.7・270件以上（アイス以外も含むお店全体の評価）",
+  "HappyCow ★5.0（ヴィーガン対応のお店を探せる世界的な口コミサイト）",
   "ご相談から初回のお届けまで最短約1か月",
   "お支払いは納品月末締め・翌月末の請求書払い",
 ] as const;
@@ -33,8 +34,9 @@ export default function OemHeroSection() {
             <Suspense fallback={null}>
               <StoreGreetingBadge />
             </Suspense>
-            <p className="text-brand text-xs font-bold tracking-wide">
-              乳・卵・小麦・白砂糖不使用のアイスOEM
+            <p className="text-brand text-xs leading-relaxed font-bold tracking-wide">
+              福岡市のスイーツ店「SoyStories」が
+              <span className="inline-block">自社工房で作るヴィーガンアイス</span>
             </p>
 
             <h1 className="text-ink mt-2.5 font-serif text-[27px] leading-[1.4] font-bold tracking-[-0.02em] sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
@@ -59,24 +61,31 @@ export default function OemHeroSection() {
             </div>
           </div>
 
-          {/* 3. 説明・実績・ボタン（PC左下 ／ スマホは実写直下） */}
+          {/* 3. 説明・価格・実績・ボタン（PC左下 ／ スマホは実写直下） */}
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2">
             <p className="text-ink-light max-w-[65ch] text-[15px] leading-[1.85] sm:text-base">
-              <span className="block">定番の味に、貴店のシールを貼る。</span>
-              <span className="block">貴店の素材で、新しい味をつくる。</span>
-              <span className="block">どちらも小ロットで承ります。</span>
+              <span className="block">なめらかな口どけと、軽やかな後味。</span>
+              <span className="block">乳・卵・小麦・白砂糖は使いません。</span>
+              <span className="block">定番の味を貴店のデザインで。貴店の素材で新しい味も。</span>
+            </p>
+
+            <p className="text-ink mt-4 text-sm leading-relaxed font-bold sm:text-base">
+              100mlカップ 1個 税別286円〜
+              <span className="inline-block">・最小60個から</span>
             </p>
 
             <ul className="mt-4 space-y-2">
               {TRUST_POINTS.map((point) => (
-                <li key={point} className="flex items-center gap-2.5">
+                <li key={point} className="flex items-start gap-2.5">
                   <span
-                    className="bg-brand inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white"
+                    className="bg-brand mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white"
                     aria-hidden="true"
                   >
                     <Check className="h-2.5 w-2.5 stroke-[3]" />
                   </span>
-                  <span className="text-ink text-xs font-bold sm:text-sm">{point}</span>
+                  <span className="text-ink text-xs leading-relaxed font-bold sm:text-sm">
+                    {point}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -98,7 +107,7 @@ export default function OemHeroSection() {
               </button>
             </div>
             <p className="text-ink-muted mt-2 text-xs">
-              サンプルの送料は着払いです（税込1,215〜2,615円）。発送は、年内は12/31まで、年明けは1/3からです。
+              サンプルの送料は着払いです（税込1,215〜2,615円）。年内の発送は12/31まで、年明けは1/3から。
             </p>
           </div>
         </div>

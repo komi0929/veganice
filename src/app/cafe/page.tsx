@@ -3,6 +3,7 @@ import StructuredData, { breadcrumbs, service } from "../components/StructuredDa
 import WholesaleHeader, { type WholesaleNavItem } from "@/app/components/wholesale/WholesaleHeader";
 import WholesaleFooter from "@/app/components/wholesale/WholesaleFooter";
 import WholesaleFloatingCTA from "@/app/components/wholesale/WholesaleFloatingCTA";
+import WholesaleMakerSection from "@/app/components/wholesale/WholesaleMakerSection";
 import WholesaleReviewsSlider from "@/app/components/wholesale/WholesaleReviewsSlider";
 import WholesaleOriginStorySection from "@/app/components/wholesale/WholesaleOriginStorySection";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
@@ -17,7 +18,7 @@ import OemCrossLinkBanner from "@/app/components/OemCrossLinkBanner";
 const PAGE_TITLE = "カフェ・ベーカリー・焼き菓子店の業務用アイス｜乳・卵・小麦・白砂糖不使用";
 const OG_TITLE = `${PAGE_TITLE} | SoyStories`;
 const DESCRIPTION =
-  "焼き菓子やドーナツの添えアイスや、フロート・パフェ・アフォガートに。乳・卵・小麦を持ち込まない専用工房製造、白砂糖不使用。4L（1L×4本など）から組み合わせ自由。100mlカップ（60個〜）にも対応。無料試食サンプル（6個・原則翌日発送）受付中。";
+  "福岡市のスイーツ店「SoyStories」が自社工房で作る、業務用ヴィーガンアイス。乳・卵・小麦・白砂糖不使用で、焼き菓子の添えやフロート、パフェ、アフォガートに。合計4L（1L×4本など）から味の組み合わせ自由、100mlカップは60個から。無料試食サンプル（6個・原則翌日発送）受付中。";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -60,10 +61,11 @@ export const metadata: Metadata = {
 };
 
 const navItems: WholesaleNavItem[] = [
-  { label: "3つの理由", href: "#policy" },
+  { label: "作っているお店", href: "#store" },
+  { label: "アイスの特長", href: "#policy" },
   { label: "お店での出し方", href: "#serving" },
   { label: "11種の味・条件", href: "#flavors" },
-  { label: "直営店と想い", href: "#story" },
+  { label: "はじまりの話", href: "#story" },
   { label: "無料サンプル", href: "#contact-form" },
 ];
 
@@ -79,14 +81,16 @@ export default function CafePage() {
       />
       <main className="flex-1">
         <CafeHeroSection />
+        <WholesaleMakerSection />
         <CafePolicySection />
         <CafeServingSection />
         <CafeFlavorsSection />
-        <WholesaleOriginStorySection variant="cafe" />
+        <WholesaleOriginStorySection variant="cafe" episodeOnly />
         <WholesaleReviewsSlider
-          eyebrow="HappyCow 5.0・Google ★4.7"
-          heading="直営店に寄せられたお客様の声"
-          lead={`福岡の直営店（Google ${WHOLESALE_FACTS.googleRating}・${WHOLESALE_FACTS.googleReviewCount}）では、普段は乳製品のお菓子を召し上がるお客様からも「普通のアイスより好き」と選ばれています。`}
+          eyebrow="お客様の口コミ"
+          heading="福岡のお店に届いた声"
+          lead={`福岡市で営むスイーツ店「SoyStories」に寄せられた口コミです。Googleマップの評価は${WHOLESALE_FACTS.googleRating}（${WHOLESALE_FACTS.googleReviewCount}）。アイス以外のメニューも含めた、お店全体の評価です。`}
+          sourceNote="口コミは、GoogleマップとHappyCow（ヴィーガン対応のお店を探せる世界的な口コミサイト）からの抜粋です。"
           variant="dark"
         />
         <CafeSampleSection />

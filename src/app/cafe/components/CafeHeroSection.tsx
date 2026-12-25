@@ -2,9 +2,9 @@ import Image from "next/image";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 
 const summaryPoints = [
-  "乳・卵・小麦・白砂糖不使用（専用工房製）",
-  "業務用バルク 1L ¥2,000・2L ¥4,000（税別・4L〜味自由）",
-  "100mlカップ ¥300（税別・60個〜）・オリジナル天面シールも対応",
+  "全11種 乳・卵・小麦・白砂糖不使用",
+  "業務用 1L 2,000円・2L 4,000円（税別）｜合計4Lから、味は自由",
+  "100mlカップ 1個300円（税別）｜60個から",
 ] as const;
 
 export default function CafeHeroSection() {
@@ -13,7 +13,7 @@ export default function CafeHeroSection() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 md:grid-cols-12 md:gap-12 md:px-8">
         <div className="md:col-span-7">
           <p className="text-brand font-sans text-xs font-bold tracking-wide">
-            カフェ・ベーカリー・焼き菓子店向け｜業務用クラフトアイス
+            カフェ・ベーカリー・焼き菓子店向け｜業務用ヴィーガンアイス
           </p>
 
           <h1 className="text-ink mt-2.5 font-serif text-[23px] leading-[1.38] font-bold tracking-tight sm:mt-3.5 sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
@@ -27,7 +27,7 @@ export default function CafeHeroSection() {
           </h1>
 
           <p className="text-ink-light mt-3 font-sans text-[13.5px] leading-[1.7] sm:text-[15px]">
-            乳・卵・小麦・白砂糖を使わない植物性クラフトアイスです。お菓子や珈琲の風味を邪魔しないすっきりしたコクで、タルトやワッフルの添え、フロート、アフォガートにそのまま合わせられます。
+            福岡市のスイーツ店「SoyStories」が、市内の自社工房で作るアイスです。国産の豆乳と米粉を使い、氷っぽさのないなめらかな口どけに。乳脂肪ゼロで後味が軽く、タルトやワッフル、珈琲にもよく合います。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -65,19 +65,22 @@ export default function CafeHeroSection() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src="/images/soystories_icecream02358icecream.jpg"
-                alt="SoyStoriesの100mlクラフトアイス実物（苺・抹茶・ほうじ茶・バニラなど）"
+                alt="SoyStoriesの100mlカップアイス"
                 fill
                 priority
                 sizes="(max-width: 768px) 92vw, 420px"
                 className="object-cover object-center"
               />
             </div>
-            <p className="text-ink-muted mt-2 px-2 py-1 text-center font-sans text-xs">
-              福岡の直営店：
-              <strong className="text-ink ml-1">
+            <p className="text-ink-muted mt-2 px-2 py-1 text-center font-sans text-xs leading-relaxed">
+              福岡市のお店「SoyStories」の評価
+              <strong className="text-ink block">
                 Google {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）・
                 HappyCow {WHOLESALE_FACTS.happyCowRating}
               </strong>
+              <span className="mt-1 block text-[11px]">
+                アイス以外のメニューも含めた、お店全体の評価です。HappyCowは、ヴィーガン対応のお店を探せる世界的な口コミサイト。
+              </span>
             </p>
           </div>
         </div>

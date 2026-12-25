@@ -4,15 +4,15 @@ import WholesaleReviewsSlider from "@/app/components/wholesale/WholesaleReviewsS
 export default function OemYakuinProofSection() {
   return (
     <div id="story" className="scroll-mt-16">
-      {/* 実物のGoogleマップ口コミスクリーンショット（厳選9件スライダー） */}
+      {/* 実物のGoogleマップ口コミスクリーンショット（スライダー） */}
       <WholesaleReviewsSlider
-        eyebrow="福岡の直営店 SoyStories"
-        heading="直営店で選ばれている味です"
-        lead="食事制限のある方にも、ない方にも、おいしいと言っていただいています。"
+        eyebrow="福岡市のスイーツ店 SoyStories"
+        heading="福岡のお店に届いた口コミ"
+        lead="自社工房で作るアイスを、福岡市のお店でもお出ししています。Googleマップの評価は★4.7（270件以上）。アイス以外のメニューも含めた、お店全体の評価です。"
         variant="light"
       />
 
-      {/* 直営店の原点エピソード */}
+      {/* お店の原点エピソード */}
       <section className="border-b border-stone-200/70 bg-[#f7f3ec] pb-16 sm:pb-22">
         <div className="mx-auto max-w-5xl px-6">
           <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-7 md:grid-cols-12">
@@ -20,7 +20,7 @@ export default function OemYakuinProofSection() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-100">
                 <Image
                   src="/images/store_actual.png"
-                  alt="福岡の直営店 SoyStories"
+                  alt="福岡市のスイーツ店 SoyStories"
                   fill
                   sizes="(max-width: 768px) 45vw, 200px"
                   className="object-cover"
@@ -49,7 +49,7 @@ export default function OemYakuinProofSection() {
               </div>
               <div className="text-xs leading-[1.8] sm:text-sm">
                 <p className="text-ink">
-                  「はじめて子どもにアイスを食べさせることができた」というお母さんの笑顔が私たちの原点です。制限がある方もない方も、同じテーブルで笑顔になれる味をお届けします。
+                  「はじめて子どもにアイスを食べさせることができた」。お店でそう話してくださったお母さんの笑顔が、私たちの原点です。食事制限のある方もない方も、同じテーブルで笑顔になれる味をお届けします。
                 </p>
                 <p className="text-ink-muted mt-1.5 text-xs">
                   株式会社ヒトコト（SoyStories）代表 小南優作

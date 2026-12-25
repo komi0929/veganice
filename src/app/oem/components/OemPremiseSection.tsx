@@ -10,14 +10,14 @@ const QUALITY_POINTS: ReadonlyArray<{
   alt: string;
 }> = [
   {
-    title: "氷っぽさのない、なめらかな舌触り",
-    body: "国産米粉を使った独自の製法で、植物性アイスに多いシャリシャリ感をなくしました。",
+    title: "氷っぽさのない、なめらかな口どけ",
+    body: "国産豆乳に、国産米粉を使った独自の製法。植物性アイスにありがちなシャリシャリ感のない、なめらかな口あたりです。",
     image: "/images/gelato_spoon_moment.jpg",
     alt: "国産米粉製法によるなめらかなヴィーガンアイス",
   },
   {
-    title: "コクがあって、後味は軽い",
-    body: "バニラや抹茶には甘酒と白みそを使い、コクを出しています。乳脂肪はゼロなので、お食事の後にもさっぱり召し上がれます。",
+    title: "発酵素材のコクと、軽い後味",
+    body: "味に合わせて甘酒や白みそを使い、コクを出しています。乳脂肪はゼロ。お食事の後にも、さっぱりと召し上がれます。",
     image: "/images/koji_amazake_ac.jpg",
     alt: "国産米と米麹甘酒の発酵素材",
   },
@@ -28,10 +28,10 @@ const QUALITY_POINTS: ReadonlyArray<{
         乳・卵・小麦を持ち込まない<span className="whitespace-nowrap">専用工房</span>
       </>
     ),
-    body: "原材料に使わないだけでなく、工房にも持ち込みません。ヴィーガンのお客様にも、そのままお出しいただけます。",
+    body: "乳・卵・小麦は原材料に使わず、工房にも持ち込みません。ヴィーガンのお客様にもお出しできます。なお、ナッツ類は工房で扱っています。",
     image: "/images/serving/serving_monaka.jpg",
     imagePosition: "object-[center_72%]",
-    alt: "食後デザートや海外のお客様対応にも選ばれるヴィーガンアイス提供例",
+    alt: "ヴィーガンアイスと最中の盛り付け例",
   },
 ];
 
@@ -43,6 +43,9 @@ export default function OemPremiseSection() {
         <h2 className="text-ink max-w-3xl font-serif text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-3xl">
           なめらかで、後味の軽い<span className="whitespace-nowrap">ヴィーガンアイス</span>
         </h2>
+        <p className="text-ink-light mt-3 max-w-3xl text-sm leading-[1.85] sm:text-base">
+          福岡市で営むスイーツ店「SoyStories」と、同じ市内にある自社アイス工房。お店で出しているヴィーガンアイスも、貴店にお届けするアイスも、この工房で作っています。
+        </p>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
           {QUALITY_POINTS.map((item) => (

@@ -2,22 +2,22 @@ import Image from "next/image";
 
 const policyPillars = [
   {
-    title: "氷っぽくない、なめらかな口どけ",
-    body: "国産米粉を使った独自製法。出し入れでもシャリシャリになりません。",
+    title: "氷っぽさのない、なめらかな口どけ",
+    body: "国産米粉を使った独自製法。植物性のアイスで気になりやすいシャリシャリ感を抑え、なめらかに仕上げています。",
     image: "/images/gelato_spoon_moment.jpg",
-    alt: "米粉製法によるなめらかなクラフトアイス",
+    alt: "スプーンですくった、なめらかな口どけのアイス",
   },
   {
-    title: "お菓子や珈琲に合う、コクと軽い後味",
-    body: "甘酒・白みそでコクを出しつつ乳脂肪ゼロ。お菓子や珈琲の味を邪魔しません。",
+    title: "発酵素材のコクと、軽い後味",
+    body: "味に合わせて甘酒や白みそを使い、コクを出しています。乳脂肪はゼロ。食後も重たさが残りにくく、お菓子や珈琲の風味を邪魔しません。",
     image: "/images/koji_amazake_ac.jpg",
-    alt: "米麹甘酒と国産米の発酵素材",
+    alt: "コクのもとになる米麹の甘酒",
   },
   {
     title: "乳・卵・小麦を持ち込まない専用工房",
-    body: "福岡の専用工房製造。グルテンフリーや植物性のお菓子と揃えて出せます。",
+    body: "福岡市内の自社工房で、アイスだけを作っています。小麦を使わない焼き菓子や、植物性のお菓子にも。なお、ナッツ類は工房内で使用しています。",
     image: "/images/cup_seal_houjicha_real.jpg",
-    alt: "専用工房で作るクラフトアイス",
+    alt: "自社工房で作るほうじ茶のカップアイス",
   },
 ] as const;
 
@@ -25,11 +25,9 @@ export default function CafePolicySection() {
   return (
     <section id="policy" className="scroll-mt-14 bg-[#f7f3ec] py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-6">
-        <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">
-          選ばれる3つの理由
-        </p>
+        <p className="text-brand mb-1.5 font-sans text-xs font-bold tracking-wider">アイスの特長</p>
         <h2 className="text-ink font-serif text-2xl leading-snug font-bold sm:text-3xl">
-          素材にこだわるお店の味に、自然になじみます。
+          お菓子や珈琲の味を引き立てるアイス
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

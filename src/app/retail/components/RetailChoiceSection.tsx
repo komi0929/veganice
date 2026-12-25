@@ -7,19 +7,19 @@ const choices = [
     alt: "SoyStoriesのシールを貼った完成品のカップアイス",
     imageClass: "object-[72%_center]",
     caption: "SoyStoriesのシールのカップ",
-    body: "SoyStoriesのシールを貼った、直売店と同じカップをお届けします。準備の手間がなく、届いたその日から店頭に並べられます。",
+    body: "直売店に並ぶものと同じ、SoyStoriesのシールを貼ったカップです。準備はいりません。届いたその日から店頭に出せます。",
     price: "税別300円",
     lot: "合計60個から（1味5個単位）",
     href: "#price",
     link: "価格・最小ロットを見る",
   },
   {
-    title: "お店のシールで、御社の商品として販売",
+    title: "お店のシールで、お店の商品として販売",
     image: "/images/retail_seal_trio.jpg",
     alt: "農園のもも、茶舗のほうじ茶、洋菓子店のショコラのシールを貼ったカップアイスのイメージ",
     imageClass: "object-center",
     caption: "シールのデザイン例（イメージ画像）",
-    body: "フタのシールを、お店オリジナルのデザインに。印刷したシールをお送りいただければ、工房で1個ずつ貼ってお届けします。",
+    body: "フタのシールを、お店オリジナルのデザインに。印刷したシールを送っていただければ、工房で1個ずつ貼ってお届けします。",
     price: "税別286円",
     lot: "1味60個から",
     href: "#original",
@@ -35,7 +35,7 @@ export default function RetailChoiceSection() {
           仕入れ方は2通り
         </h2>
         <p className="text-ink mt-3 max-w-3xl font-sans text-[15px] leading-[1.9]">
-          直売店と同じ完成品をそのまま並べる方法と、フタのシールだけをお店のデザインに替える方法があります。中身のアイスはどちらも同じです。
+          直売店と同じ完成品を並べるか、フタのシールだけをお店のデザインに替えるか。中身のアイスはどちらも同じです。
         </p>
         <div className="mt-7 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10">
           {choices.map((choice) => (

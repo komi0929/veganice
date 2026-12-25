@@ -23,7 +23,7 @@ const flavorGroups: {
 }[] = [
   {
     title: "ミルク・カカオ・茶葉系（6種）",
-    note: "食後のデザートや焼き菓子添えに人気の定番6種",
+    note: "食後のデザートや焼き菓子に",
     gridColsClass: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6",
     items: [
       {
@@ -34,57 +34,57 @@ const flavorGroups: {
       },
       {
         name: "抹茶",
-        note: "抹茶のほろ苦さに甘酒のコク",
+        note: "ほろ苦さに甘酒のコク",
         image: "/images/flavors/matcha.png",
         badge: "人気 2位",
       },
       {
         name: "ショコラ",
-        note: "カカオが濃い生チョコのような食感",
+        note: "生チョコのような食感",
         image: "/images/flavors/chocolate.png",
         badge: "人気 3位",
       },
       {
         name: "バニラココナッツ",
-        note: "ココナッツが香るさっぱりした甘さ",
+        note: "さっぱりした甘さ",
         image: "/images/flavors/vanilla_coconut.png",
       },
       {
         name: "ほうじ茶",
-        note: "香ばしい茶葉の香りと軽い後味",
+        note: "香ばしい香りと軽い後味",
         image: "/images/flavors/houjicha.png",
       },
       {
         name: "アールグレイ",
-        note: "ベルガモットと紅茶の華やかな香り",
+        note: "ベルガモットと紅茶の香り",
         image: "/images/flavors/earl_gray.png",
       },
     ],
   },
   {
     title: "フルーツ系（5種・豆乳不使用）",
-    note: "お食事の後やフロートに合う爽やかな果実系5種",
+    note: "食後やフロートに",
     gridColsClass: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
     items: [
       {
         name: "マンゴー",
-        note: "完熟マンゴーの濃厚でなめらかな甘み",
+        note: "濃厚でなめらかな甘み",
         image: "/images/flavors/mango.png",
       },
       {
         name: "ミックスベリー",
-        note: "苺と木苺の甘酸っぱい果実味",
+        note: "苺と木苺の甘酸っぱさ",
         image: "/images/flavors/berry_mix.png",
       },
-      { name: "もも", note: "国産白桃のやさしい香りと果汁感", image: "/images/flavors/peach.png" },
+      { name: "もも", note: "国産白桃のやさしい香り", image: "/images/flavors/peach.png" },
       {
         name: "りんご",
-        note: "国産りんご果汁のみずみずしい甘み",
+        note: "みずみずしい国産果汁",
         image: "/images/flavors/apple.png",
       },
       {
         name: "ドラゴンフルーツ",
-        note: "パインとココナッツを合わせた果実味",
+        note: "パインとココナッツ入り",
         image: "/images/flavors/dragon_fruit.png",
       },
     ],
@@ -93,29 +93,21 @@ const flavorGroups: {
 
 const specs = [
   {
-    label: "仕入れ形態",
-    value: "① 業務用バルク 1L・2L角型（最小4L〜） ／ ② 定番 100ml個食カップ（最小60個〜）",
+    label: "杯数の目安",
+    value: "1Lで約20杯（ディッシャー#18・50ml）／約12杯（#12・80ml、1杯約167円）",
   },
-  {
-    label: "卸価格",
-    value:
-      "バルク：1L ¥2,000・2L ¥4,000（税別）／ 100mlカップ：1個 ¥300（税別）。全11種同価格・味自由",
-  },
-  {
-    label: "杯数目安",
-    value: "1Lあたり 約20杯（#18・50ml＝1杯約100円）／ 約12杯（#12・80ml＝1杯約167円）",
-  },
-  { label: "不使用素材", value: "乳・卵・小麦・白砂糖 不使用（全11種共通）" },
+  { label: "不使用", value: "乳・卵・小麦・白砂糖（全11種）" },
   {
     label: "アレルゲン",
     value:
-      "卵・乳・小麦を持ち込まない専用工房製（持ち込みはナッツ類のみ。味により大豆・アーモンド・もも・りんごを含む）",
+      "卵・乳・小麦を持ち込まない専用工房製（持ち込みはナッツ類のみ）。味により大豆・アーモンド・もも・りんごを含む",
   },
   {
-    label: "送料・支払",
+    label: "送料",
     value:
-      "福岡発冷凍便（税込：試食着払い60サイズ ¥1,215〜2,615 ／ 本注文80サイズ ¥1,771〜3,168・100サイズ ¥2,189〜3,586）・翌月末請求書払い",
+      "福岡から冷凍便（税込）。サンプル着払い60サイズ ¥1,215〜2,615／ご注文80サイズ ¥1,771〜3,168・100サイズ ¥2,189〜3,586",
   },
+  { label: "支払い", value: "月末締め・翌月末払い（請求書）" },
 ];
 
 export default function DessertProductsSection() {
@@ -128,13 +120,13 @@ export default function DessertProductsSection() {
           <div>
             <p className="text-brand mb-2 inline-flex items-center gap-2 text-xs font-bold tracking-wide">
               <span className="bg-brand inline-block h-px w-5" aria-hidden="true" />
-              全11種の味・お取引条件
+              味とお取引条件
             </p>
             <h2 className="text-ink text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
-              全11種同価格。1L×4本から自由に組み合わせ。
+              全11種が同じ価格。1L×4本から、味は自由
             </h2>
           </div>
-          <p className="text-ink-muted text-xs">※カードをタップで全原材料・栄養成分を表示</p>
+          <p className="text-ink-muted text-xs">※カードを押すと全原材料・栄養成分を表示</p>
         </div>
 
         <div className="mt-6 space-y-6">
@@ -205,22 +197,18 @@ export default function DessertProductsSection() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-ink text-sm font-bold sm:text-base">
-                業務用バルク：1L ¥2,000 ／ 2L ¥4,000（税別・最小4L〜）
+                業務用の角型容器：1L ¥2,000／2L ¥4,000（税別・最小4L〜）
               </p>
-              <p className="text-ink-light mt-0.5 text-xs">
-                1皿（50ml）原価 約100円（税別）・味の組み合わせ自由
-              </p>
+              <p className="text-ink-light mt-0.5 text-xs">1杯50mlで約100円（税別）</p>
             </div>
             <div className="border-t border-gray-100 pt-2.5 text-xs sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
-              <p className="text-ink font-bold">
-                物販用「100ml個食カップ（税別¥300・60個〜）」も対応
-              </p>
+              <p className="text-ink font-bold">持ち帰り用100mlカップ ¥300（税別・60個〜）</p>
               <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
                 <Link
                   href="/wholesale"
                   className="text-brand font-bold underline underline-offset-4"
                 >
-                  カップ＆バルク一覧 →
+                  カップ・業務用の一覧 →
                 </Link>
                 <Link
                   href="/oem/plan?src=dessert_products"
@@ -234,7 +222,7 @@ export default function DessertProductsSection() {
 
           <details className="group mt-3 border-t border-gray-100 pt-3">
             <summary className="text-ink flex cursor-pointer list-none items-center justify-between text-xs font-bold [&::-webkit-details-marker]:hidden">
-              詳しいお取引条件・アレルゲン管理を開く
+              取引条件・アレルゲン
               <span
                 className="text-brand transition-transform duration-200 group-open:rotate-180"
                 aria-hidden="true"

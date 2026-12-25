@@ -7,6 +7,7 @@ import DessertHeroSection from "./components/DessertHeroSection";
 import DessertReasonsSection from "./components/DessertReasonsSection";
 import DessertAboutSection from "./components/DessertAboutSection";
 import DessertProductsSection from "./components/DessertProductsSection";
+import WholesaleMakerSection from "@/app/components/wholesale/WholesaleMakerSection";
 import WholesaleOriginStorySection from "@/app/components/wholesale/WholesaleOriginStorySection";
 import WholesaleReviewsSlider from "@/app/components/wholesale/WholesaleReviewsSlider";
 import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
@@ -16,7 +17,7 @@ import OemCrossLinkBanner from "../components/OemCrossLinkBanner";
 
 const TITLE = "飲食店・カフェ・菓子店の業務用クラフトアイス｜乳・卵・小麦・白砂糖不使用";
 const DESCRIPTION =
-  "福岡の専門店SoyStoriesのクラフトアイスを業務用1L・2Lバルク（4L〜）および100mlカップ（60個〜）でお届け。定食・レストランの食後デザートや、カフェのフロート、焼き菓子の添えアイスに。全11種から選べる無料サンプル（6個・原則翌日発送）受付中。";
+  "福岡市のスイーツ店「SoyStories」が自社工房で作る植物性クラフトアイス。業務用1L・2Lバルク（4L〜）と100mlカップ（60個〜）を卸価格でお届けします。レストランや定食の食後に、カフェのフロートに、焼き菓子の添えに。全11種から選べる無料サンプル（6個・原則翌日発送）受付中。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -74,14 +75,15 @@ export default function DessertPage() {
       />
       <main className="lp-friendly flex-1">
         <DessertHeroSection />
+        <WholesaleMakerSection />
         <DessertReasonsSection />
         <DessertAboutSection />
         <DessertProductsSection />
-        <WholesaleOriginStorySection variant="dessert" fontTone="sans" />
+        <WholesaleOriginStorySection variant="dessert" fontTone="sans" episodeOnly />
         <WholesaleReviewsSlider
-          eyebrow="実店舗での評判"
-          heading="「今まで食べたアイスで一番美味しい」世界中から届く本物の声。"
-          lead={`Google ${WHOLESALE_FACTS.googleRating}（${WHOLESALE_FACTS.googleReviewCount}）・HappyCow満点 ${WHOLESALE_FACTS.happyCowRating}。ヴィーガンではないお客様からも「世界中で食べたどんな乳製品よりも美味しい」と評価されています。`}
+          eyebrow="お店に届いた口コミ"
+          heading="福岡のお店で召し上がったお客様の声"
+          lead={`福岡市のスイーツ店「SoyStories」に寄せられた口コミです。Googleマップ ${WHOLESALE_FACTS.googleRating}（${WHOLESALE_FACTS.googleReviewCount}）、ヴィーガン対応のお店を探せる世界的な口コミサイト「HappyCow」${WHOLESALE_FACTS.happyCowRating}。どちらも、アイス以外のメニューも含めたお店全体の評価です。`}
           variant="dark"
         />
         <DessertSampleSection />

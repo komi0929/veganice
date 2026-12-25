@@ -20,6 +20,20 @@ export interface WholesaleReviewsSliderProps {
   sourceNote?: string;
 }
 
+/** 卸の11種にない商品（ストロベリー・ソフトクリーム）への口コミ */
+const NON_WHOLESALE_REVIEW_KEYS = ["lauren_baker", "poonam_parekh"] as const;
+
+/** 投稿者名と画像パスの表記ゆれ（大文字・空白・ハイフン）をそろえて照合する */
+const isWholesaleReview = (review: WholesaleReviewItem): boolean => {
+  const searchable = `${review.who} ${review.image}`.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  return !NON_WHOLESALE_REVIEW_KEYS.some((key) => searchable.includes(key));
+};
+
+const DEFAULT_REVIEWS: readonly WholesaleReviewItem[] = WHOLESALE_REVIEWS.filter(isWholesaleReview);
+
+const DEFAULT_SOURCE_NOTE =
+  "※福岡市のスイーツ店「SoyStories」に届いた、実際のGoogleマップの口コミ画面です。点数は、アイス以外のメニューも含めたお店全体の評価。HappyCowは、ヴィーガン対応のお店を探せる世界的な口コミサイトです。";
+
 export default function WholesaleReviewsSlider({
   eyebrow,
   heading,
@@ -30,6 +44,7 @@ export default function WholesaleReviewsSlider({
   sourceNote,
 }: WholesaleReviewsSliderProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
+  const reviews = items ?? DEFAULT_REVIEWS;
 
   const scrollByCards = (direction: "prev" | "next") => {
     const container = sliderRef.current;
@@ -94,7 +109,7 @@ export default function WholesaleReviewsSlider({
                 isDark ? "text-white/80" : "text-ink-muted"
               }`}
             >
-              Googleの口コミ（{WHOLESALE_FACTS.googleReviewCount}）
+              Googleマップのお店全体の評価（{WHOLESALE_FACTS.googleReviewCount}）
             </p>
           </div>
           <div
@@ -110,19 +125,19 @@ export default function WholesaleReviewsSlider({
                 isDark ? "text-white/80" : "text-ink-muted"
               }`}
             >
-              HappyCow 満点評価
+              HappyCow（ヴィーガン対応店の口コミサイト）で満点
             </p>
           </div>
         </div>
 
         {/* スライダー操作バー */}
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-8 flex items-center justify-between gap-4">
           <p
             className={`font-sans text-xs font-medium ${
               isDark ? "text-white/80" : "text-ink-muted"
             }`}
           >
-            {slideHint ?? "← 横にスライドして実物の口コミを見る（厳選9件）→"}
+            {slideHint ?? `実際の口コミ${reviews.length}件（横にスライド）`}
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -158,7 +173,7 @@ export default function WholesaleReviewsSlider({
         ref={sliderRef}
         className="mx-auto mt-4 flex max-w-5xl snap-x snap-mandatory items-start gap-5 overflow-x-auto scroll-smooth px-6 pb-4"
       >
-        {(items ?? WHOLESALE_REVIEWS).map((review) => (
+        {reviews.map((review) => (
           <figure
             key={review.who}
             className="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-md sm:w-[46%] md:w-[calc(33.333%-14px)]"
@@ -183,7 +198,7 @@ export default function WholesaleReviewsSlider({
             <div className="mx-4 mt-3 mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white">
               <Image
                 src={review.image}
-                alt={`Googleの口コミ実物スクリーンショット：${review.who}`}
+                alt={`Googleマップに投稿された口コミの画面：${review.who}`}
                 width={review.width}
                 height={review.height}
                 className="h-auto w-full object-contain"
@@ -194,20 +209,23 @@ export default function WholesaleReviewsSlider({
         ))}
       </div>
 
-      <div className="mx-auto mt-3 flex max-w-5xl flex-col justify-between gap-2 px-6 sm:flex-row sm:items-center">
-        <p className={`font-sans text-xs ${isDark ? "text-white/65" : "text-ink-muted"}`}>
-          {sourceNote ??
-            "※すべて福岡の直営スイーツ店「SoyStories」に投稿された実際のGoogleマップ口コミ画面です"}
+      <div className="mx-auto mt-3 flex max-w-5xl flex-col justify-between gap-2 px-6 sm:flex-row sm:items-center sm:gap-6">
+        <p
+          className={`font-sans text-xs leading-relaxed ${
+            isDark ? "text-white/65" : "text-ink-muted"
+          }`}
+        >
+          {sourceNote ?? DEFAULT_SOURCE_NOTE}
         </p>
         <a
           href={WHOLESALE_FACTS.googleMapsReviewsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`font-sans text-xs font-bold underline underline-offset-4 ${
+          className={`shrink-0 font-sans text-xs font-bold underline underline-offset-4 ${
             isDark ? "text-white hover:text-white/80" : "text-brand hover:opacity-80"
           }`}
         >
-          Googleマップで全{WHOLESALE_FACTS.googleReviewCount}の口コミを見る ↗
+          Googleマップで口コミ（{WHOLESALE_FACTS.googleReviewCount}）を見る ↗
         </a>
       </div>
     </section>

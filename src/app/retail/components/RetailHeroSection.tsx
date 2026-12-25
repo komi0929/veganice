@@ -29,10 +29,10 @@ export default function RetailHeroSection() {
             <span className="block">驚かれるカップアイス</span>
           </h1>
           <p className="text-ink mt-4 font-sans text-[15px] leading-[1.9] sm:text-base">
-            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が自社工房で作る、動物性の材料を使わないアイスです。乳・卵・小麦・白砂糖も不使用。それなのに、しっかり濃厚で、なめらかです。
+            福岡市のスイーツ店「SoyStories（ソイストーリーズ）」が自社工房で作る、動物性の材料を使わないアイスです。乳・卵はもちろん、小麦と白砂糖も不使用。それでも、しっかり濃厚でなめらか。
           </p>
           <p className="text-ink mt-2.5 font-sans text-[15px] leading-[1.9] sm:text-base">
-            卸価格は1個（100ml）税別300円、合計60個から。全11種類の味を、お店の冷凍ケースでそのまま販売いただけます。
+            卸価格は100mlカップ1個が税別300円、合計60個から。味は全11種類。お店の冷凍ケースに並べて、そのまま販売できます。
           </p>
           <a
             href="#contact-form"

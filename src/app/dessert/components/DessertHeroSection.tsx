@@ -3,9 +3,9 @@ import { WHOLESALE_FACTS } from "@/app/data/wholesaleFacts";
 import { CtaButton } from "./ui";
 
 const summaryPoints = [
-  "乳・卵・小麦・白砂糖不使用（専用工房製）",
-  "業務用バルク 1L ¥2,000・2L ¥4,000（税別・最小4L〜／1皿約100円〜）",
-  "100ml個食カップ ¥300（税別・60個〜）・オリジナル天面シールも対応",
+  "全11種、乳・卵・小麦・白砂糖不使用",
+  "業務用バルク 1L ¥2,000・2L ¥4,000（税別）／最小4Lから",
+  "100mlカップ 1個 ¥300（税別）／60個から",
 ] as const;
 
 export default function DessertHeroSection() {
@@ -15,24 +15,25 @@ export default function DessertHeroSection() {
         {/* テキスト */}
         <div className="md:col-span-7">
           <p className="text-brand text-xs font-bold tracking-wide">
-            レストラン・定食・カフェ・菓子店向け｜業務用クラフトアイス
+            レストラン・定食・カフェ・菓子店向け｜業務用アイスの卸売
           </p>
 
           <h1 className="text-ink mt-2.5 font-bold tracking-tight sm:mt-3.5">
-            <span className="block text-[23px] leading-[1.38] sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
-              「
-              <span className="bg-[linear-gradient(transparent_62%,#f9d9e3_62%)]">
-                普通のアイスより美味しい
-              </span>
-              」と
+            <span className="block text-[15px] leading-[1.6] sm:text-xl sm:leading-[1.6]">
+              福岡市のスイーツ店「SoyStories」が自社工房で作る
             </span>
-            <span className="mt-1 block text-[22px] leading-[1.38] sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
-              選ばれる、業務用クラフトアイス。
+            <span className="mt-1 block text-[23px] leading-[1.38] sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
+              <span className="bg-[linear-gradient(transparent_62%,#f9d9e3_62%)]">
+                食後にも軽やかな、
+              </span>
+            </span>
+            <span className="mt-1 block text-[23px] leading-[1.38] sm:text-4xl sm:leading-[1.36] lg:text-[40px]">
+              植物性クラフトアイス。
             </span>
           </h1>
 
           <p className="text-ink-light mt-3 text-[13.5px] leading-[1.7] sm:text-[15px]">
-            乳・卵・小麦・白砂糖を使わない植物性クラフトアイスです。濃厚なコクと食後の軽い後味で、食事制限のないお客様からも選ばれています。定食・コースの食後から、カフェのフロート、焼き菓子添えまでお使いいただけます。
+            国産豆乳と米粉で作る、なめらかな口どけのヴィーガンアイスです。コクはしっかり、乳脂肪はゼロ。お食事の後でも重くなりません。コースや定食のデザートに、カフェのフロートに、焼き菓子の添えにどうぞ。
           </p>
 
           <ul className="mt-3.5 space-y-1.5 sm:mt-4">
@@ -60,20 +61,25 @@ export default function DessertHeroSection() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src="/images/hero_craft_gelato.jpg"
-                alt="素材を活かしたSoyStoriesの業務用クラフトアイス全種"
+                alt="SoyStoriesの業務用植物性クラフトアイス"
                 fill
                 priority
                 className="object-cover object-center"
                 sizes="(max-width: 768px) 92vw, 420px"
               />
             </div>
-            <p className="text-ink-muted mt-2 px-2 py-1 text-center text-xs">
-              福岡の直営店：
-              <strong className="text-ink ml-1">
-                Google {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}）・
-                HappyCow {WHOLESALE_FACTS.happyCowRating}
-              </strong>
-            </p>
+            <div className="text-ink-muted mt-2 px-2 py-1 text-center text-xs leading-relaxed">
+              <p>
+                福岡市のスイーツ店「SoyStories」の評価
+                <strong className="text-ink block">
+                  Googleマップ {WHOLESALE_FACTS.googleRating}（{WHOLESALE_FACTS.googleReviewCount}
+                  ）・HappyCow {WHOLESALE_FACTS.happyCowRating}
+                </strong>
+              </p>
+              <p className="mt-1 text-[11px]">
+                ※アイス以外のメニューも含めたお店全体の評価です。HappyCowは、ヴィーガン対応のお店を探せる世界的な口コミサイト。
+              </p>
+            </div>
           </div>
         </div>
       </div>
